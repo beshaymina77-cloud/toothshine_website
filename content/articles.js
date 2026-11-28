@@ -24,8 +24,8 @@ module.exports = [
       en: "Tooth decay treatment and preventive fillings in Alexandria",
     },
     excerpt: {
-      ar: "إزاي بنعالج التسوس ونحمي الأسنان: الحشو الوقائي للضروس، الحشو التجميلي بلون السنة، الخامات الحيوية اللي بتحمي العصب، حشو everX اللي بيحاكي تركيب السنة، وإمتى السنة بعد حشو العصب ممكن ما تحتاجش طربوش.",
-      en: "How we treat decay and protect teeth: sealants for molars, tooth-coloured composite, bioactive materials that protect the nerve, everX fibre-reinforced fillings that mimic tooth structure, and when a root-canal-treated tooth may not need a crown.",
+      ar: "علاج التسوس والحشو الوقائي في الإسكندرية: الحشو بلون السنة، والخامات الحيوية اللي بتحمي العصب، وeverX، وإمتى السنة بعد حشو العصب ما تحتاجش طربوش.",
+      en: "Decay treatment and sealants in Alexandria: tooth-coloured fillings, bioactive materials that protect the nerve, everX, and when a root-canal-treated tooth may not need a crown.",
     },
     body: {
       ar: [
@@ -36,6 +36,8 @@ module.exports = [
         ["h2", "الحشو التجميلي (Composite): حشو بلون السنة بيحافظ عليها"],
         ["p", "الكومبوزيت حشو بلون السنة بيلتصق بيها، فمش محتاجين نشيل جزء سليم من السنة علشان نثبته زي الحشو القديم. بنشيل التسوس بس، وبنحط الحشو على طبقات ونشكّله علشان يرجّع شكل السنة الطبيعي ولونها، ويتعمل في نفس الجلسة."],
         ["img", {"srcs": ["assets/img/cases/composite-2-before.webp", "assets/img/cases/composite-2-after.webp"], "labels": ["قبل", "بعد"], "alt": "حشو تجميلي بلون السنة قبل وبعد", "cap": "حشو تجميلي بلون السنة، حالة من المركز.", "tag": "case"}],
+        ["img", {"srcs": ["assets/img/cases/composite-3-before.webp", "assets/img/cases/composite-3-after.webp"], "labels": ["قبل", "بعد"], "alt": "ترميم سنة أمامية مكسورة بالحشو التجميلي قبل وبعد", "cap": "ترميم سنة أمامية مكسورة بالحشو التجميلي، حالة من المركز.", "tag": "case"}],
+        ["img", {"srcs": ["assets/img/cases/composite-veneer-before.webp", "assets/img/cases/composite-veneer-after.webp"], "labels": ["قبل", "بعد"], "alt": "فينير كومبوزيت للأسنان الأمامية قبل وبعد", "cap": "تجميل الأسنان الأمامية بالكومبوزيت (فينير كومبوزيت)، حالة من المركز.", "tag": "case"}],
         ["h2", "الحشو المعدني (الأملجم): لسه بيستخدم؟"],
         ["p", "الحشو المعدني (الأملجم) فضل سنين طويلة من أكتر الحشوات استخدامًا لأنه قوي وعمره طويل. عيبه إن لونه رمادي، ومحتاج نشيل جزء من السنة السليمة علشان يثبت، ومش بيلتصق بالسنة. دلوقتي الحشو بلون السنة بقى الاختيار الأول في أغلب الحالات، والطبيب بيشرح لك الأنسب لحالتك."],
         ["h2", "خامات حيوية بتحمي السنة (Bioactive)"],
@@ -62,6 +64,8 @@ module.exports = [
         ["h2", "Composite: tooth-coloured fillings that preserve the tooth"],
         ["p", "Composite is a tooth-coloured filling that bonds to the tooth, so healthy tooth does not need to be removed to retain it as with older fillings. We remove only the decay, then build the filling in layers to restore the tooth's natural shape and colour, in the same visit."],
         ["img", {"srcs": ["assets/img/cases/composite-2-before.webp", "assets/img/cases/composite-2-after.webp"], "labels": ["Before", "After"], "alt": "Tooth-coloured filling before and after", "cap": "A tooth-coloured filling, a case from our center.", "tag": "case"}],
+        ["img", {"srcs": ["assets/img/cases/composite-3-before.webp", "assets/img/cases/composite-3-after.webp"], "labels": ["Before", "After"], "alt": "A broken front tooth restored with a tooth-coloured filling before and after", "cap": "Restoring a broken front tooth with a tooth-coloured filling, a case from our center.", "tag": "case"}],
+        ["img", {"srcs": ["assets/img/cases/composite-veneer-before.webp", "assets/img/cases/composite-veneer-after.webp"], "labels": ["Before", "After"], "alt": "Composite veneers on the front teeth before and after", "cap": "Front teeth improved with composite (composite veneers), a case from our center.", "tag": "case"}],
         ["h2", "Metal (amalgam) fillings: are they still used?"],
         ["p", "Amalgam was one of the most widely used fillings for many years because it is strong and long-lasting. Its drawbacks are its grey colour, the need to remove some healthy tooth to retain it, and that it does not bond to the tooth. Today tooth-coloured fillings are the first choice in most cases, and the dentist explains what suits your case."],
         ["h2", "Bioactive materials that protect the tooth"],
@@ -90,12 +94,12 @@ module.exports = [
     faqLD: true,
     cover: "assets/img/illustrations/clear-aligner.webp",
     title: {
-      ar: "تقويم الأسنان في الإسكندرية: أنواعه (الثابت والملوّن والشفاف) ومدته ونتايجه",
-      en: "Orthodontics in Alexandria: types of braces (fixed, coloured and clear), duration and results",
+      ar: "تقويم الأسنان في الإسكندرية: أنواعه ومدته ونتايجه",
+      en: "Orthodontics in Alexandria: types, duration and results",
     },
     excerpt: {
-      ar: "دليل شامل لتقويم الأسنان: الفرق بين التقويم الثابت والشفاف، التقويم بياخد قد إيه، السن المناسب، هل هو مؤلم، هل محتاج خلع، النتايج والمثبّت، وإزاي تختار أخصائي التقويم في إسكندرية.",
-      en: "A complete guide to orthodontics: fixed braces versus clear aligners, how long treatment takes, the right age, discomfort, extractions, results and retainers, and how to choose an orthodontist in Alexandria.",
+      ar: "أنواع تقويم الأسنان (الثابت والملوّن والشفاف)، ومدته، والسن المناسب، وهل هو مؤلم، والنتايج والمثبّت. دليل من أخصائي التقويم في مركز أسنان شاين بالإسكندرية.",
+      en: "Types of braces (fixed, coloured and clear aligners), duration, the right age, discomfort, results and retainers. A guide from the orthodontist at Tooth Shine, Alexandria.",
     },
     body: {
       ar: [
@@ -137,6 +141,8 @@ module.exports = [
         ["h2", "مين بيعمل التقويم في مركز أسنان شاين؟"],
         ["p", "مركز أسنان شاين قايم على نظام التخصصات: التقويم بيعمله أخصائي تقويم أسنان، وعلاج الأطفال مع أخصائي أسنان أطفال، والزراعة والتركيبات مع د. بشاي مينا، مؤسس المركز وعضو ITI وESOI. ولو حالتك محتاجة تقويم وبعده تجميل أو زراعة، الخطة كلها بتتعمل في مكان واحد ومتنسقة من الأول."],
         ["img", {"src": "assets/img/dr-beshay-hero.webp", "alt": "د. بشاي مينا، مؤسس مركز أسنان شاين", "cap": "د. بشاي مينا، مؤسس مركز أسنان شاين."}],
+        ["h2", "المصادر"],
+        ["ul", ["الجمعية الأمريكية لتقويم الأسنان (American Association of Orthodontists): توصية أول كشف تقويم للأطفال في حوالي سن 7 سنين."]],
         ["h2", "الخلاصة"],
         ["p", "تقويم الأسنان استثمار في شكل ابتسامتك وصحة أسنانك على المدى الطويل. النوع المناسب ومدته بيتحددوا بعد كشف وأشعة ودراسة حالتك. لو عايز تعرف حالتك محتاجة تقويم ولا لأ، وأنهي نوع، احجز كشف تقويم في فرع سبورتنج أو العجمي."],
       ],
@@ -179,6 +185,8 @@ module.exports = [
         ["h2", "Who provides orthodontic treatment at Tooth Shine?"],
         ["p", "Tooth Shine is built on a specialty system: orthodontics by a specialist orthodontist, children's treatment by a specialist paediatric dentist, and implants and prosthodontics with Dr. Beshay Mina, the founder and a member of ITI and ESOI. If your case needs orthodontics followed by cosmetic work or implants, the whole plan is coordinated in one place from the start."],
         ["img", {"src": "assets/img/dr-beshay-hero.webp", "alt": "Dr. Beshay Mina, founder of Tooth Shine Dental Center", "cap": "Dr. Beshay Mina, founder of Tooth Shine Dental Center."}],
+        ["h2", "Sources"],
+        ["ul", ["American Association of Orthodontists (AAO): recommendation of a first orthodontic check for children at around age 7."]],
         ["h2", "Summary"],
         ["p", "Orthodontic treatment is an investment in your smile and long-term dental health. The right type and duration are decided after an examination, X-rays and case assessment. To find out whether you need braces and which type, book an orthodontic consultation at our Sporting or Agami branch."],
       ],
