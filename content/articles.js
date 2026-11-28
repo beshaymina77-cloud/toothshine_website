@@ -21,8 +21,8 @@ module.exports = [
     faqLD: true,
     cover: "assets/img/illustrations/clear-aligner.webp",
     title: {
-      ar: "تقويم الأسنان: أنواعه (الثابت والملوّن والشفاف) ومدته ونتايجه، دليل شامل من إسكندرية",
-      en: "Orthodontics: types of braces (fixed, coloured and clear), duration and results, a complete guide from Alexandria",
+      ar: "تقويم الأسنان في الإسكندرية: أنواعه (الثابت والملوّن والشفاف) ومدته ونتايجه",
+      en: "Orthodontics in Alexandria: types of braces (fixed, coloured and clear), duration and results",
     },
     excerpt: {
       ar: "دليل شامل لتقويم الأسنان: الفرق بين التقويم الثابت والشفاف، التقويم بياخد قد إيه، السن المناسب، هل هو مؤلم، هل محتاج خلع، النتايج والمثبّت، وإزاي تختار أخصائي التقويم في إسكندرية.",
