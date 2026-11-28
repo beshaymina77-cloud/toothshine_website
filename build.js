@@ -1433,6 +1433,9 @@ const docPerson = (l) => ({ "@type": "Person", "@id": abs("/#beshay-mina"), name
 function mrLine(l, date) {
   return `<p class="mr-line">${icon("check")}<span>${esc(t(XP.reviewed.label, l))} <a href="${P.doctor(l)}">${esc(t(DOC.name, l))}</a>${date ? ` · <time datetime="${date}">${fmtDate(l, date)}</time>` : ""}</span></p>`;
 }
+const DOC_AUTHORED = new Set(["tooth-decay-treatment-preventive-fillings-alexandria", "tooth-decay-filling-or-root-canal", "composite-veneers-cosmetic-fillings-alexandria", "yellow-teeth-whitening-or-veneers", "zirconia-vs-emax"]);
+function byDoctor(a) { return a.service !== "orthodontics" && (DOC_AUTHORED.has(a.slug) || a.service === "dental-implants" || (a.alsoIn || []).includes("dental-implants")); }
+function authorLine(l) { return `<p class="mr-line">${icon("check")}<span>${l === "ar" ? "كتابة" : "Written by"} <a href="${P.doctor(l)}">${esc(t(DOC.name, l))}</a></span></p>`; }
 const stagingNote = (txt) => (STAGING ? `<p class="ph-note">${esc(txt)}</p>` : "");
 function videoBlock(l, kind, slug) {
   const list = XP.videos.filter((v) => (v[kind] || []).includes(slug));
@@ -1554,7 +1557,7 @@ function articlePage(l, a) {
   const blocks = a.body[l]
     .map(([type, v]) => (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "price" ? priceBox(l, v) : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
     .join("\n");
-  const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time></p>${mrLine(l)}`;
+  const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time></p>${byDoctor(a) ? authorLine(l) : mrLine(l)}`;
   const vb = videoBlock(l, "articles", a.slug);
   const same = svc ? svcArts(svc.slug).filter((x) => x.slug !== a.slug) : [];
   const others = [...same, ...articles.filter((x) => x.slug !== a.slug && !same.includes(x))].slice(0, 2);
@@ -1588,7 +1591,7 @@ ${ctaBand(l, svc)}`;
     mainEntityOfPage: abs(P.article(l, a.slug)),
     image: abs("/" + (a.cover || biz.brand.shareImage)),
     author: docPerson(l),
-    reviewedBy: { "@id": abs("/#beshay-mina") },
+    ...(byDoctor(a) ? {} : { reviewedBy: { "@id": abs("/#beshay-mina") } }),
     publisher: { "@type": "Organization", name: t(biz.brand.name, l), logo: { "@type": "ImageObject", url: abs("/assets/img/apple-touch-icon.png") } },
   };
   return layout(l, { page: "article", title: `${t(a.title, l)} | ${t(biz.brand.name, l)}`, desc: t(a.excerpt, l), pathAr: P.article("ar", a.slug), pathEn: P.article("en", a.slug), jsonld: [crumbLD(crumbs), ld, ...vb.ld, ...artFaq(l, a)] }, body, svc);
