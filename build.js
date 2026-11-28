@@ -1419,6 +1419,10 @@ function artFig(l, v) {
   return `<figure class="art-fig${srcs.length > 1 ? " art-fig--" + srcs.length : ""}${v.portrait ? " art-fig--portrait" : ""}"><div class="art-fig-in">${srcs.map(one).join("")}</div><figcaption>${v.cap ? `<span>${esc(v.cap)}</span>` : ""}<span class="fig-tag">${esc(tag)}</span></figcaption></figure>`;
 }
 // Q&A articles (faqLD: true): each ["h2", question?] followed by ["p", answer] becomes FAQPage structured data.
+const DOC_AUTHORED = new Set(["tooth-decay-treatment-preventive-fillings-alexandria", "tooth-decay-filling-or-root-canal", "composite-veneers-cosmetic-fillings-alexandria", "yellow-teeth-whitening-or-veneers", "zirconia-vs-emax"]);
+function byDoctor(a) { return a.service !== "orthodontics" && (DOC_AUTHORED.has(a.slug) || a.service === "dental-implants" || (a.alsoIn || []).includes("dental-implants")); }
+function docAuthorLine(l) { return l === "ar" ? "كتابة د. بشاي مينا" : "Written by Dr. Beshay Mina"; }
+function docAuthorLD(l) { return { "@type": "Person", name: l === "ar" ? "د. بشاي مينا" : "Dr. Beshay Mina", jobTitle: l === "ar" ? "طبيب أسنان، مؤسس مركز أسنان شاين (Tooth Shine)" : "Dentist, founder of Tooth Shine Dental Center", memberOf: [{ "@type": "Organization", name: "International Team for Implantology (ITI)" }, { "@type": "Organization", name: "Egyptian Society of Oral Implantology (ESOI)" }] }; }
 function artFaq(l, a) {
   if (!a.faqLD) return [];
   const b = a.body[l] || a.body.ar, list = [];
@@ -1433,7 +1437,7 @@ function articlePage(l, a) {
   const blocks = a.body[l]
     .map(([type, v]) => (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
     .join("\n");
-  const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time>${a.reviewedBy ? ` · ${t(site.ui.reviewedBy, l)} ${esc(t(a.reviewedBy, l))}` : ""}</p>`;
+  const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time>${byDoctor(a) ? ` · <span class="art-author">${docAuthorLine(l)}</span>` : ""}${a.reviewedBy ? ` · ${t(site.ui.reviewedBy, l)} ${esc(t(a.reviewedBy, l))}` : ""}</p>`;
   const others = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
   const impSvc = services.find((x) => x.slug === "dental-implants");
   const hubNote = impSvc && (a.service === "dental-implants" || (a.alsoIn || []).includes("dental-implants")) ? `<p class="hub-note">${icon("check")}<span>${esc(t(site.ui.hubNote, l).replace("{service}", t(impSvc.title, l)))} <a href="${P.service(l, impSvc.slug)}#guide">${esc(t(site.ui.hubLink, l))}</a></span></p>` : "";
@@ -1464,7 +1468,7 @@ ${ctaBand(l, svc)}`;
     dateModified: a.updated || a.date,
     mainEntityOfPage: abs(P.article(l, a.slug)),
     image: abs("/" + (a.cover || biz.brand.shareImage)),
-    author: a.reviewedBy ? { "@type": "Person", name: t(a.reviewedBy, l) } : { "@type": "Organization", name: t(biz.brand.name, l) },
+    author: byDoctor(a) ? docAuthorLD(l) : a.reviewedBy ? { "@type": "Person", name: t(a.reviewedBy, l) } : { "@type": "Organization", name: t(biz.brand.name, l) },
     publisher: { "@type": "Organization", name: t(biz.brand.name, l), logo: { "@type": "ImageObject", url: abs("/assets/img/apple-touch-icon.png") } },
   };
   return layout(l, { page: "article", title: `${t(a.title, l)} | ${t(biz.brand.name, l)}`, desc: t(a.excerpt, l), pathAr: P.article("ar", a.slug), pathEn: P.article("en", a.slug), jsonld: [crumbLD(crumbs), ld, ...artFaq(l, a)] }, body, svc);
