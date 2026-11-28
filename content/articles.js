@@ -21,8 +21,8 @@ module.exports = [
     faqLD: true,
     cover: "assets/img/illustrations/clear-aligner.webp",
     title: {
-      ar: "تقويم الأسنان في إسكندرية: أنواعه ومدته ونتايجه، وكل اللي محتاج تعرفه قبل ما تبدأ",
-      en: "Orthodontics in Alexandria: types of braces, duration, results and what to know before you start",
+      ar: "تقويم الأسنان: أنواعه (الثابت والملوّن والشفاف) ومدته ونتايجه، دليل شامل من إسكندرية",
+      en: "Orthodontics: types of braces (fixed, coloured and clear), duration and results, a complete guide from Alexandria",
     },
     excerpt: {
       ar: "دليل شامل لتقويم الأسنان: الفرق بين التقويم الثابت والشفاف، التقويم بياخد قد إيه، السن المناسب، هل هو مؤلم، هل محتاج خلع، النتايج والمثبّت، وإزاي تختار أخصائي التقويم في إسكندرية.",
@@ -40,7 +40,7 @@ module.exports = [
         ["h2", "إيه أنواع تقويم الأسنان؟"],
         ["p", "في أنواع كتير للتقويم، والاختيار بيتحدد حسب الحالة ودرجتها وقدرتك على الالتزام، مش حسب الشكل بس:"],
         ["ul", ["التقويم الثابت المعدني: براكت صغيرة بتتلزق على الأسنان وسلك بيتظبط كل فترة. من أكتر الأنواع فعالية ومناسب لأغلب الحالات، حتى الصعبة.", "التقويم الثابت بلون السنة (الخزفي): نفس فكرة الثابت لكن البراكت لونها قريب من لون الأسنان فبتبان أقل.", "التقويم الشفاف (Clear Aligners): قوالب شفافة شبه مش باينة، بتتشال وقت الأكل والتنظيف، وبتتغيّر كل فترة، وحركة الأسنان بتتخطط على الكمبيوتر من الأول.", "الأجهزة المتحركة والوظيفية للأطفال: بتستخدم في سن النمو لتوجيه نمو الفك أو توسيعه في حالات معينة."]],
-        ["p", "في مركز أسنان شاين بنقدّم التقويم الثابت والتقويم الشفاف، والقرار بيتاخد بعد الكشف والأشعة وتسجيل الأسنان بالماسح الضوئي."],
+        ["p", "في مركز أسنان شاين بنقدّم كل أنواع التقويم: التقويم الثابت المعدني (ومعاه أستك ملوّن لو حابب)، والتقويم الثابت بلون السنة، والتقويم الشفاف (Clear Aligners)، وأجهزة الأطفال. والقرار بيتاخد بعد الكشف والأشعة وتسجيل الأسنان بالماسح الضوئي."],
         ["h2", "التقويم الثابت ولا الشفاف: أختار إيه؟"],
         ["p", "التقويم الشفاف مريح وشكله أحسن وبيتشال وقت الأكل، لكنه محتاج التزام إنك تلبسه حوالي 20 إلى 22 ساعة في اليوم، ومناسب لحالات كتير لكن مش لكل الحالات. التقويم الثابت شغال طول الوقت من غير ما يعتمد على التزامك في اللبس، وبيتحكم في الحركات الصعبة أحسن. أخصائي التقويم هو اللي بيقولك أنهي نوع هيوصل لنتيجة أحسن في حالتك، وبيشرح لك مميزات وعيوب كل واحد."],
         ["h2", "تقويم الأسنان بياخد قد إيه؟"],
@@ -82,7 +82,7 @@ module.exports = [
         ["h2", "What types of braces are there?"],
         ["p", "There are several types, and the choice depends on the case, its severity and your ability to comply, not just appearance:"],
         ["ul", ["Fixed metal braces: small brackets bonded to the teeth with a wire adjusted periodically. Highly effective and suitable for most cases, including complex ones.", "Tooth-coloured (ceramic) fixed braces: the same principle, with brackets close to tooth colour so they are less visible.", "Clear aligners: nearly invisible removable trays, taken out to eat and clean, changed in stages, with tooth movement planned on the computer from the start.", "Removable and functional appliances for children: used during growth to guide or expand the jaw in certain cases."]],
-        ["p", "At Tooth Shine we offer fixed braces and clear aligners, chosen after an examination, X-rays and an intraoral scan."],
+        ["p", "At Tooth Shine we offer all types: fixed metal braces (with coloured ties if you like), tooth-coloured fixed braces, clear aligners and children's appliances. The choice is made after an examination, X-rays and an intraoral scan."],
         ["h2", "Fixed braces or clear aligners: which should I choose?"],
         ["p", "Clear aligners are comfortable, look better and come out for meals, but they must be worn about 20 to 22 hours a day, and they suit many cases but not all. Fixed braces work all the time without relying on wear, and control difficult movements better. The orthodontist will tell you which type will achieve a better result in your case, and explain the pros and cons of each."],
         ["h2", "How long does orthodontic treatment take?"],
