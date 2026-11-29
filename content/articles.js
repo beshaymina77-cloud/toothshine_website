@@ -519,6 +519,7 @@ module.exports = [
   },
   {
     slug: "dental-implant-dentist-alexandria-questions",
+    lp: true,
     date: "2026-11-27",
     service: "dental-implants",
     reviewedBy: null,
