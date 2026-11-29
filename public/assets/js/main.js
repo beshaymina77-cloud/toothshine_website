@@ -363,7 +363,7 @@ document.querySelectorAll('.rv blockquote').forEach(function (q) {
     var el = e.target.closest ? e.target.closest("[data-act], [data-lp-book], [data-sheet]") : null;
     if (!el) return;
     var act = el.getAttribute("data-act");
-    var place = el.closest("[data-mbar]") ? "sticky_bar" : el.closest(".lp-hero, .hero") ? "hero" : el.closest("#contact-sheet") ? "branch_sheet" : el.closest(".lp-book, #book, .branches-sec") ? "booking_section" : "inline";
+    var place = el.closest("[data-mbar]") ? "sticky_bar" : el.closest(".lp-hero, .hero") ? "hero" : el.closest("#contact-sheet") ? "branch_sheet" : el.closest(".lp-book, #book, .branches-sec") ? "booking_section" : el.closest(".art-cta") ? "article_cta" : el.closest(".art-book") ? "article_end" : "inline";
     if (act === "wa" || act === "call") {
       var br = el.getAttribute("data-branch") || "";
       track("booking_click", { method: act === "wa" ? "whatsapp" : "phone", branch: br, placement: place });

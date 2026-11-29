@@ -1431,11 +1431,30 @@ function artFaq(l, a) {
   }
   return list.length ? [faqLD(l, list)] : [];
 }
+/* landing-ready layout (a.lp): first real case + first review move up under the intro, booking CTA after them and every 4 questions. Nothing is removed. */
+function lpBody(body) {
+  const caseIdx = body.findIndex((b) => b[0] === "img" && b[1].tag === "case" && b[1].srcs);
+  const quoteIdx = body.findIndex((b) => b[0] === "quote");
+  const moved = [caseIdx, quoteIdx].filter((i) => i >= 0);
+  const rest = body.filter((_, i) => !moved.includes(i));
+  const firstH2 = rest.findIndex((b) => b[0] === "h2");
+  const out = [...rest.slice(0, firstH2), ...moved.map((i) => body[i]), ["cta"]];
+  let q = 0;
+  rest.slice(firstH2).forEach((b) => {
+    if (b[0] === "h2" && /[?؟]$/.test(b[1].trim())) { q++; if (q > 1 && q % 4 === 1) out.push(["cta"]); }
+    out.push(b);
+  });
+  return out;
+}
+function artCta(l, v, svc) {
+  const txt = (v && v[l]) || (l === "ar" ? "عندك سؤال عن حالتك؟ ابعتلنا على واتساب واحجز كشف زراعة مع د. بشاي مينا في الفرع الأقرب ليك." : "Have a question about your case? Message us on WhatsApp and book an implant consultation with Dr. Beshay Mina at the nearest branch.");
+  return `<aside class="art-cta"><p>${icon("whatsapp")}<span>${esc(txt)}</span></p><div class="art-cta-btns">${biz.branches.map((b) => `<a class="btn btn-wa btn-sm" href="${waHref(l, b, svc) || "#"}" target="_blank" rel="noopener" data-act="wa" data-branch="${b.id}" data-service="${svc ? svc.slug : ""}">${icon("whatsapp")}<span>${esc(t(b.name, l))}</span></a>`).join("")}</div></aside>`;
+}
 function articlePage(l, a) {
   const svc = services.find((x) => x.slug === a.service);
   const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(site.ui.articlesNav, l), P.articles(l)], [t(a.title, l), P.article(l, a.slug)]];
-  const blocks = a.body[l]
-    .map(([type, v]) => (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
+  const blocks = (a.lp ? lpBody(a.body[l]) : a.body[l])
+    .map(([type, v]) => (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "cta" ? artCta(l, v, svc) : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
     .join("\n");
   const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time>${byDoctor(a) ? ` · <span class="art-author">${docAuthorLine(l)}</span>` : ""}${a.reviewedBy ? ` · ${t(site.ui.reviewedBy, l)} ${esc(t(a.reviewedBy, l))}` : ""}</p>`;
   const others = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
@@ -1444,7 +1463,7 @@ function articlePage(l, a) {
   const body = `${pageHero(l, crumbs, t(a.title, l), t(a.excerpt, l), meta)}
 <section class="section svc"><div class="wrap svc-grid">
   <article class="prose">${hubNote}${blocks}
-    <aside class="art-book"><h2>${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></h2><p>${esc(t(site.ui.artBookSub, l))}</p><div class="art-book-btns">${biz.branches.map((b) => `<a class="btn btn-wa" href="${waHref(l, b, svc)}" target="_blank" rel="noopener">${icon("whatsapp")}<span>${esc(t(b.name, l))}</span></a>`).join("")}</div></aside>
+    <aside class="art-book"><h2>${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></h2><p>${esc(t(site.ui.artBookSub, l))}</p><div class="art-book-btns">${biz.branches.map((b) => `<a class="btn btn-wa" href="${waHref(l, b, svc)}" target="_blank" rel="noopener" data-act="wa" data-branch="${b.id}" data-service="${svc ? svc.slug : ""}">${icon("whatsapp")}<span>${esc(t(b.name, l))}</span></a>`).join("")}</div></aside>
     <p class="disclaimer">${esc(t(site.ui.disclaimer, l))}</p>
   </article>
   <aside class="svc-aside">

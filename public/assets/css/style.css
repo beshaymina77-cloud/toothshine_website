@@ -1625,3 +1625,9 @@ html[lang="en"] .hero--dr h1.hero-title { line-height: 1.06; letter-spacing: -.0
 .art-quote p { margin: .35rem 0 .5rem; font-size: 1.02rem; line-height: 1.8; }
 .art-quote cite { font-style: normal; font-size: .88rem; opacity: .8; }
 .art-quote-stars { color: #F5A623; letter-spacing: 2px; font-size: .95rem; }
+
+/* in-article booking CTA (landing-ready articles) */
+.art-cta { margin: 22px 0; padding: 14px 16px; border-radius: 16px; background: #f0f7ff; border: 1px solid rgba(1, 84, 186, .16); }
+.art-cta p { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; font-weight: 600; color: var(--navy); }
+.art-cta p .ic { flex: none; width: 22px; height: 22px; color: var(--wa); margin-top: 2px; }
+.art-cta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
