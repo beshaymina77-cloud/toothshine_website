@@ -25,12 +25,12 @@ module.exports = [
       en: "Dental Implants in Alexandria, Egypt for International Patients",
     },
     excerpt: {
-      ar: "جاي من الخليج أو ليبيا لزراعة الأسنان في الإسكندرية؟ تقييم أونلاين قبل السفر، مدة واقعية، وجواز سفر الزرعة بكل تفاصيل زرعتك لطبيبك في بلدك.",
-      en: "Coming to Alexandria, Egypt for dental implants? Online assessment before you fly, an honest timeline, and an Implant Passport for your dentist at home.",
+      ar: "جاي من أوروبا أو أمريكا أو الدول العربية لزراعة الأسنان في الإسكندرية؟ تقييم أونلاين قبل السفر، مدة واقعية، وجواز سفر الزرعة لطبيبك في بلدك.",
+      en: "From Europe, America or the Arab world for dental implants in Alexandria, Egypt? Online assessment, honest timeline, and an Implant Passport.",
     },
     body: {
       en: [
-        ["p", "If you are considering dental implants in Alexandria, Egypt and you live abroad, your biggest worry is usually not the surgery itself. It is what happens after you fly home: who will look after the implant, and will your local dentist know exactly what was placed? This guide explains how Tooth Shine Dental Center in Alexandria plans implant treatment for international patients, and why every implant patient leaves with an Implant Passport."],
+        ["p", "If you are considering dental implants in Alexandria, Egypt and you live abroad, whether in Europe, America or the Arab countries, your biggest worry is usually not the surgery itself. It is what happens after you fly home: who will look after the implant, and will your local dentist know exactly what was placed? This guide explains how Tooth Shine Dental Center in Alexandria plans implant treatment for international patients, and why every implant patient leaves with an Implant Passport."],
         ["p", "Written by Dr. Beshay Mina, founder of Tooth Shine Dental Center (Sporting and Agami branches, Alexandria), member of the International Team for Implantology (ITI) and the Egyptian Society of Oral Implantology (ESOI)."],
         ["img", { src: "assets/img/dr-beshay-hero.webp", alt: "Dr. Beshay Mina, dental implant dentist in Alexandria, Egypt", cap: "Dr. Beshay Mina, founder of Tooth Shine Dental Center." }],
         ["h2", "What is the Implant Passport?"],
@@ -84,7 +84,7 @@ module.exports = [
         ]],
       ],
       ar: [
-        ["p", "لو بتفكر في زراعة الأسنان في الإسكندرية وإنت عايش بره مصر، غالبًا أكبر قلق عندك مش العملية نفسها. القلق الحقيقي: بعد ما ترجع بلدك، مين هيتابع الزرعة؟ وهل الدكتور هناك هيعرف بالظبط إيه اللي اتركب؟ المقال ده بيشرح إزاي مركز أسنان شاين في الإسكندرية بيخطط زراعة الأسنان للقادمين من الخارج، وليه كل مريض زراعة بيمشي ومعاه «جواز سفر الزرعة»."],
+        ["p", "لو بتفكر في زراعة الأسنان في الإسكندرية وإنت عايش بره مصر، في أوروبا أو أمريكا أو الدول العربية، غالبًا أكبر قلق عندك مش العملية نفسها. القلق الحقيقي: بعد ما ترجع بلدك، مين هيتابع الزرعة؟ وهل الدكتور هناك هيعرف بالظبط إيه اللي اتركب؟ المقال ده بيشرح إزاي مركز أسنان شاين في الإسكندرية بيخطط زراعة الأسنان للقادمين من الخارج، وليه كل مريض زراعة بيمشي ومعاه «جواز سفر الزرعة»."],
         ["p", "كتابة د. بشاي مينا، مؤسس مركز أسنان شاين (فرعي سبورتنج والعجمي، الإسكندرية)، وعضو الفريق الدولي لزراعة الأسنان (ITI) والجمعية المصرية لزراعة الأسنان (ESOI)."],
         ["img", { src: "assets/img/dr-beshay-hero.webp", alt: "د. بشاي مينا، دكتور زراعة أسنان في الإسكندرية", cap: "د. بشاي مينا، مؤسس مركز أسنان شاين." }],
         ["h2", "يعني إيه جواز سفر الزرعة (Implant Passport)؟"],
