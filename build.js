@@ -1453,6 +1453,16 @@ function priceBox(l, key) {
   if (!v && !STAGING) return "";
   return `<aside class="price-box"><p class="kicker">${esc(t(XP.priceUi.label, l))}</p>${v ? `<p class="price-v">${esc(v)}</p>` : `<p class="ph-note">${esc(t(XP.priceUi.missing, l))}</p>`}<p class="price-n">${icon("check")}<span>${esc(t(XP.priceUi.note, l))}</span></p></aside>`;
 }
+function docReviews(l) {
+  const GR = biz.googleReviews || { items: [] };
+  const rv = (GR.items || []).filter((r) => !r.noStars && /بشا[يى]|beshay|bashey|bishai/i.test(r.text || "") && !/ليزر|laser/i.test(r.text || "")).slice(0, 8);
+  if (!rv.length) return "";
+  const bs = GR.branchSummary || {};
+  return `<section class="section"><div class="wrap"><section class="svc-reviews reveal" id="reviews"><h2>${icon("star")}${esc(l === "ar" ? "المرضى بيقولوا إيه عن د. بشاي" : "What patients say about Dr. Beshay")}</h2>
+    <div class="svc-rv-sum">${biz.branches.filter((b) => bs[b.id]).map((b) => `<a href="${GR.profiles[b.id]}" target="_blank" rel="noopener"><strong>${esc(bs[b.id].rating)}</strong><span class="stars">★★★★★</span><small>${esc(t(b.name, l))} · ${esc(t(site.home.reviewsBased, l).replace("{count}", bs[b.id].count))}</small></a>`).join("")}</div>
+    <div class="svc-rv-grid">${rv.map((r) => reviewCard(l, r)).join("")}</div>
+  </section></div></section>`;
+}
 function doctorPage(l) {
   const D = XP.doctor;
   const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(DOC.name, l), P.doctor(l)]];
@@ -1477,6 +1487,7 @@ function doctorPage(l) {
     <div class="doc-cta">${btnSheet(l, t(site.ui.chooseBranch, l), null, "btn-primary")}<a class="btn btn-line" href="${P.service(l, "dental-implants")}">${esc(t(site.ui.nav.implants, l))}${icon("arrow", "flip")}</a></div>
   </div>
 </div></section>
+${docReviews(l)}
 <section class="section"><div class="wrap">
   <div class="s-head s-head--row">${sectionHead("", t(D.casesTitle, l), t(site.home.casesNote, l))}<a class="btn btn-line" href="${P.cases(l)}">${esc(t(D.casesAll, l))}${icon("arrow", "flip")}</a></div>
   <div class="cases-grid">${myCases.map((c) => caseCard(l, c, true)).join("")}</div>
