@@ -165,7 +165,7 @@ module.exports = {
     },
     // Copied verbatim from the two Google Maps listings on 2026-11-12 (first name + initial only). Update periodically.
     summary: { rating: "", count: "", asOf: "2026-11" },
-    branchSummary: { sporting: { rating: "4.8", count: "54" }, agami: { rating: "4.9", count: "61" } },
+    branchSummary: { sporting: { rating: "4.9", count: "60" }, agami: { rating: "4.9", count: "65" } },
     writeReview: "",
     // 58 five-star reviews with text, copied verbatim from the two Google Maps listings on 2026-11-12 (first name + initial only).
     // services: [...] puts a review on that service page too. Star-only reviews and a child's review were left out.
