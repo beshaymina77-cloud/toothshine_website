@@ -704,7 +704,7 @@ const reviewTotal = () => { const bs = (biz.googleReviews || {}).branchSummary |
 function reviewCard(l, r) {
   const br = biz.branches.find((b) => b.id === r.branch);
   const sv = services.find((x) => x.slug === ((r.services || [])[0] || r.service));
-  return `<figure class="rv"><div class="rv-top">${r.noStars ? "" : `<span class="stars" aria-label="${r.stars || 5}/5">${"★".repeat(r.stars || 5)}</span>`}<span class="rv-g">${icon("check")}${t(site.home.reviewsBadge, l)}</span></div>
+  return `<figure class="rv"><div class="rv-top">${r.noStars ? `<a class="rv-g" href="${((biz.googleReviews || {}).profiles || {})[r.branch] || "#"}" target="_blank" rel="noopener">${icon("check")}${l === "ar" ? "تقييم حقيقي على Google" : "Real Google review"}</a>` : `<span class="stars" aria-label="${r.stars || 5}/5">${"★".repeat(r.stars || 5)}</span><span class="rv-g">${icon("check")}${t(site.home.reviewsBadge, l)}</span>`}</div>
     <blockquote lang="${r.lang || "ar"}" dir="${(r.lang || "ar") === "ar" ? "rtl" : "ltr"}">${esc(r.text)}</blockquote>
     <figcaption><span class="rv-av" aria-hidden="true">${esc(String(r.name || "?").trim().charAt(0))}</span><span><strong dir="auto">${esc(r.name)}</strong><small>${[sv ? t(sv.title, l) : "", br ? t(br.name, l) : "", r.date && l === "ar" ? r.date : ""].filter(Boolean).map(esc).join(" · ")}</small></span></figcaption></figure>`;
 }
