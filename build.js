@@ -1456,6 +1456,9 @@ function priceBox(l, key) {
 function docReviews(l) {
   const GR = biz.googleReviews || { items: [] };
   const rv = (GR.items || []).filter((r) => !r.noStars && /بشا[يى]|beshay|bashey|bishai/i.test(r.text || "") && !/ليزر|laser/i.test(r.text || "")).slice(0, 8);
+  // doctor's request: the 3rd card is a real review that mentions the electronic anaesthesia device
+  const dev = (GR.items || []).find((r) => !r.noStars && /جهاز البنج|البنج الإلكتروني|البنج الالكتروني|بنج إلكتروني/.test(r.text || "") && !/ليزر|laser/i.test(r.text || ""));
+  if (dev) { const k = rv.indexOf(dev); if (k >= 0) rv.splice(k, 1); else rv.pop(); rv.splice(2, 0, dev); }
   if (!rv.length) return "";
   const bs = GR.branchSummary || {};
   return `<section class="section"><div class="wrap"><section class="svc-reviews reveal" id="reviews"><h2>${icon("star")}${esc(l === "ar" ? "المرضى بيقولوا إيه عن د. بشاي" : "What patients say about Dr. Beshay")}</h2>
@@ -1478,7 +1481,7 @@ function doctorPage(l) {
     ${D.bio.map((x) => `<p>${esc(t(x, l))}</p>`).join("")}
     ${facts.length ? `<ul class="quals">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${STAGING && !facts.length ? `<div class="ph-note"><strong>${l === "ar" ? "ناقص من د. بشاي:" : "Missing from Dr. Beshay:"}</strong> ${D.placeholders.map((x) => esc(t(x, l))).join(" · ")}</div>` : ""}
-    <blockquote class="doc-vision doc-vision--sm"><p>${esc(t(site.home.drVision, l))}</p><p class="hd-sign" dir="ltr" aria-hidden="true">Dr. Beshay Mina</p></blockquote>
+    <blockquote class="doc-vision doc-vision--sm"><p>${esc(t(site.home.drVision, l))}</p><ul class="ticks doc-points">${(l === "ar" ? ["شرح واضح لكل الخيارات قبل أي إجراء", "خطة علاج تختار منها وإنت مطمّن", "كل تخصصات الأسنان في مكان واحد", "أحدث تقنيات طب الأسنان على مستوى العالم"] : ["A clear explanation of every option before any procedure", "A treatment plan you choose with confidence", "Every dental specialty under one roof", "The latest dental technology available worldwide"]).map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul><p class="hd-sign" dir="ltr" aria-hidden="true">Dr. Beshay Mina</p></blockquote>
     <p class="mini-label">${t(site.home.membershipsLabel, l)}</p>
     <ul class="members">${DOC.memberships.map((m) => `<li><span class="m-abbr" dir="ltr">${m.abbr}</span><span>${esc(t(m, l))}</span></li>`).join("")}</ul>
     <p class="mini-label">${t(site.home.interestsLabel, l)}</p>

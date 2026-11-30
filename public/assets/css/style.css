@@ -858,7 +858,9 @@ html[lang="en"] .hero--dr h1.hero-title { line-height: 1.06; letter-spacing: -.0
 [dir="rtl"] .doc-vision { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .doc-vision .hd-kicker { color: var(--blue); }
 .doc-vision p { margin: 0; }
-.doc-vision .hd-sign { color: var(--navy); font-size: 30px; }
+.doc-vision .hd-sign { font: 700 26px/1.2 var(--font-head); color: var(--navy); letter-spacing: .01em; margin-top: 12px; }
+.doc-points { margin: 12px 0 0; }
+.doc-points li { font-weight: 600; }
 @media (max-width: 860px) {
   .hero--dr .hero-grid { display: flex; flex-direction: column; }
   .hero--dr .hero-copy { order: 1; }
