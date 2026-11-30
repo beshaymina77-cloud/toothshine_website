@@ -21,8 +21,8 @@ module.exports = [
     faqLD: true,
     cover: "assets/img/cases/implant-two-3.webp",
     title: {
-      ar: "أفضل زراعة أسنان؟ إجابة دكتور زراعة في إسكندرية",
-      en: "The best dental implant? An Alexandria implant dentist answers",
+      ar: "أفضل نوع زراعة أسنان؟ إجابة دكتور زراعة أسنان في إسكندرية",
+      en: "The best type of dental implant? An Alexandria implant dentist answers",
     },
     excerpt: {
       ar: "مفيش زرعة واحدة هي «الأفضل» لكل الناس. نجاح الزراعة معادلة: زرعة موثوقة، وأشعة مقطعية، وتخطيط رقمي، وخبرة الدكتور. يشرحها د. بشاي مينا.",
@@ -33,7 +33,7 @@ module.exports = [
         ["p", "«أنهي أحسن نوع زراعة؟» من أكتر الأسئلة اللي بتتسأل في العيادة، وفي جوجل كمان. الإجابة الأمينة إن مفيش زرعة واحدة نقدر نقول عليها «الأفضل» وخلاص، من غير ما نبص على باقي العوامل. في المقال ده بنشرح ليه، وإيه اللي فعلًا بيفرق في نتيجة زراعة الأسنان في الإسكندرية أو في أي مكان."],
         ["p", "كتابة د. بشاي مينا، مؤسس مركز أسنان شاين (فرعي سبورتنج والعجمي)، وعضو الفريق الدولي لزراعة الأسنان (ITI) والجمعية المصرية لزراعة الأسنان (ESOI)."],
         ["img", { src: "assets/img/dr-beshay-hero.webp", alt: "د. بشاي مينا، دكتور زراعة أسنان في الإسكندرية", cap: "د. بشاي مينا، مؤسس مركز أسنان شاين." }],
-        ["h2", "أفضل زراعة أسنان؟"],
+        ["h2", "أفضل نوع زراعة أسنان؟"],
         ["p", "مفيش نوع واحد هو الأفضل لكل الناس. نجاح الزراعة معادلة، ونوع الزرعة جزء منها بس: الباقي هو التشخيص بالأشعة المقطعية، والتخطيط الرقمي، وعلم وخبرة الدكتور، واتباع أحدث التوصيات العالمية، وبروتوكول تركيبات علمي، ومتابعة المريض بعد كده."],
         ["p", "يعني ممكن زرعة من شركة عالمية ممتازة تفشل لو اتركبت في مكان غلط أو من غير تخطيط، وممكن نفس الزرعة تعيش سنين طويلة لما المعادلة كلها تتظبط."],
         ["h2", "يعني نوع الزرعة مش مهم؟"],
@@ -84,7 +84,7 @@ module.exports = [
         ["p", "“Which implant is the best?” is one of the most common questions in clinic, and on Google. The honest answer is that no single implant can be called “the best” without looking at everything else. This article explains why, and what really decides the result of dental implant treatment in Alexandria or anywhere."],
         ["p", "Written by Dr. Beshay Mina, founder of Tooth Shine Dental Center (Sporting and Agami branches), member of the International Team for Implantology (ITI) and the Egyptian Society of Oral Implantology (ESOI)."],
         ["img", { src: "assets/img/dr-beshay-hero.webp", alt: "Dr. Beshay Mina, dental implant dentist in Alexandria", cap: "Dr. Beshay Mina, founder of Tooth Shine Dental Center." }],
-        ["h2", "The best dental implant?"],
+        ["h2", "The best type of dental implant?"],
         ["p", "There is no single best implant for everyone. Implant success is an equation, and the implant brand is only one part of it: the rest is diagnosis with a CBCT scan, digital planning, the dentist's training and experience, following current international recommendations, an evidence-based prosthetic protocol, and follow-up."],
         ["p", "An excellent implant from a leading company can fail if it is placed in the wrong position or without planning, and the same implant can last many years when the whole equation is right."],
         ["h2", "So does the implant brand not matter?"],
