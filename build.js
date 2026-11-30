@@ -701,7 +701,7 @@ ${clientData(l, { [lpKey(pg)]: t(pg.waService, l) + " " + t(C.from, l).replace("
    PAGES
    ===================================================================== */
 const reviewTotal = () => { const bs = (biz.googleReviews || {}).branchSummary || {}; return String(Object.values(bs).reduce((n, x) => n + (+x.count || 0), 0) || ""); };
-const rvLink = (l, r) => `<a class="rv-g" href="${((biz.googleReviews || {}).profiles || {})[r.branch] || "#"}" target="_blank" rel="noopener">${icon("check")}${l === "ar" ? "تقييم حقيقي على Google" : "Real Google review"}</a>`;
+const rvLink = (l, r) => `<a class="rv-g" href="${((biz.googleReviews || {}).profiles || {})[r.profile || r.branch] || "#"}" target="_blank" rel="noopener">${icon("check")}${l === "ar" ? "تقييم حقيقي على Google" : "Real Google review"}</a>`;
 function reviewCard(l, r) {
   const br = biz.branches.find((b) => b.id === r.branch);
   const sv = services.find((x) => x.slug === ((r.services || [])[0] || r.service));
