@@ -695,10 +695,11 @@ ${clientData(l, { [lpKey(pg)]: t(pg.waService, l) + " " + t(C.from, l).replace("
    PAGES
    ===================================================================== */
 const reviewTotal = () => { const bs = (biz.googleReviews || {}).branchSummary || {}; return String(Object.values(bs).reduce((n, x) => n + (+x.count || 0), 0) || ""); };
+const rvLink = (l, r) => `<a class="rv-g" href="${((biz.googleReviews || {}).profiles || {})[r.profile || r.branch] || "#"}" target="_blank" rel="noopener">${icon("check")}${l === "ar" ? "تقييم حقيقي على Google" : "Real Google review"}</a>`;
 function reviewCard(l, r) {
   const br = biz.branches.find((b) => b.id === r.branch);
   const sv = services.find((x) => x.slug === ((r.services || [])[0] || r.service));
-  return `<figure class="rv"><div class="rv-top"><span class="stars" aria-label="${r.stars || 5}/5">${"★".repeat(r.stars || 5)}</span><span class="rv-g">${icon("check")}${t(site.home.reviewsBadge, l)}</span></div>
+  return `<figure class="rv"><div class="rv-top">${r.noStars ? "" : `<span class="stars" aria-label="${r.stars || 5}/5">${"★".repeat(r.stars || 5)}</span>`}${r.noStars || r.linkBadge ? rvLink(l, r) : `<span class="rv-g">${icon("check")}${t(site.home.reviewsBadge, l)}</span>`}</div>
     <blockquote lang="${r.lang || "ar"}" dir="${(r.lang || "ar") === "ar" ? "rtl" : "ltr"}">${esc(r.text)}</blockquote>
     <figcaption><span class="rv-av" aria-hidden="true">${esc(String(r.name || "?").trim().charAt(0))}</span><span><strong dir="auto">${esc(r.name)}</strong><small>${[sv ? t(sv.title, l) : "", br ? t(br.name, l) : "", r.date && l === "ar" ? r.date : ""].filter(Boolean).map(esc).join(" · ")}</small></span></figcaption></figure>`;
 }
@@ -707,7 +708,7 @@ function serviceReviews(l, s) {
   if (!GR.items || !GR.items.length) return "";
   const ok = (r) => !/ليزر|laser/i.test(r.text || ""); // the anaesthesia device is not a laser: skip reviews that call it one
   const own = GR.items.filter((r) => ok(r) && (r.services || []).includes(s.slug));
-  const fill = GR.items.filter((r) => ok(r) && !own.includes(r)).slice(0, Math.max(0, 4 - own.length));
+  const fill = GR.items.filter((r) => ok(r) && !r.noStars && !own.includes(r)).slice(0, Math.max(0, 4 - own.length));
   const bs = GR.branchSummary || {};
   const H = site.home;
   return `<section class="svc-reviews reveal" id="reviews"><h2>${icon("star")}${esc(t(own.length ? H.svcReviewsTitle : H.reviewsKicker, l))}</h2>
@@ -779,12 +780,12 @@ function homePage(l) {
       </aside>
       ${carousel(
         GR.items
-          .filter((r) => !/ليزر|laser/i.test(r.text || ""))
+          .filter((r) => !r.noStars && !/ليزر|laser/i.test(r.text || ""))
           .slice(0, 6)
           .map((r) => {
             const br = biz.branches.find((b) => b.id === r.branch);
             const sv = svcOf((r.services || [])[0] || r.service);
-            return `<figure class="rv"><div class="rv-top">${stars(r.stars || 5)}<span class="rv-g">${icon("check")}${t(H.reviewsBadge, l)}</span></div>
+            return `<figure class="rv"><div class="rv-top">${r.noStars ? "" : stars(r.stars || 5)}${r.linkBadge ? rvLink(l, r) : `<span class="rv-g">${icon("check")}${t(H.reviewsBadge, l)}</span>`}</div>
             <blockquote lang="${r.lang || "ar"}" dir="${(r.lang || "ar") === "ar" ? "rtl" : "ltr"}">${esc(r.text)}</blockquote>
             <figcaption><span class="rv-av" aria-hidden="true">${esc(String(r.name || "?").trim().charAt(0))}</span><span><strong dir="auto">${esc(r.name)}</strong><small>${[sv ? t(sv.title, l) : "", br ? t(br.name, l) : ""].filter(Boolean).map(esc).join(" · ")}</small></span></figcaption></figure>`;
           })
@@ -1366,7 +1367,7 @@ function branchPage(l, b) {
   const BP = site.branchPages, X = BP[b.id];
   const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(site.branchesPage.h1, l), P.branches(l)], [t(b.name, l), P.branch(l, b.id)]];
   const GR = biz.googleReviews || { items: [] };
-  const rv = (GR.items || []).filter((r) => r.branch === b.id && !/ليزر|laser/i.test(r.text || "")).slice(0, 6);
+  const rv = (GR.items || []).filter((r) => r.branch === b.id && !r.noStars && !/ليزر|laser/i.test(r.text || "")).slice(0, 6);
   const bs = (GR.branchSummary || {})[b.id];
   const other = biz.branches.filter((x) => x.id !== b.id);
   const svcList = featured.concat(others);
