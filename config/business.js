@@ -52,6 +52,9 @@ module.exports = {
         ar: "سبورتنج على البحر، طريق الجيش، عقار 75، أمام نفق الهايبر",
         en: "75 El Geish Road (sea front), Sporting, Alexandria",
       },
+      // address exactly as on the Google Business Profile (used in schema so Google matches the two)
+      schemaAddress: { ar: "طريق الجيش، أمام جراج نفق هايبر سبورتنج، سبورتنج", en: "El Geish Road, opposite the Hyper Sporting tunnel garage, Sporting" },
+      postalCode: "21617",
       hours: { ar: "من السبت للخميس، من 2 ظهرًا حتى 10 مساءً · الجمعة إجازة", en: "Saturday to Thursday, 2:00 PM – 10:00 PM · Closed on Friday" },
       bookingNote: { ar: "المواعيد بالحجز المسبق", en: "Appointments by prior booking" },
       open: { opens: "14:00", closes: "22:00", closed: ["Friday"] }, // for Google structured data (Friday off, doctor Nov 14 2026)
@@ -79,6 +82,8 @@ module.exports = {
         ar: "طريق إسكندرية مطروح، الكيلو 21، أعلى فرع فودافون، بجوار مدخل شارع التأمين، العجمي",
         en: "Km 21 Alexandria–Matrouh Road, above the Vodafone store, next to El Taameen Street entrance, Agami",
       },
+      schemaAddress: { ar: "طريق إسكندرية مطروح، الكيلو 21، العجمي", en: "Km 21 Alexandria–Matrouh Road, Agami" },
+      postalCode: "21575",
       hours: { ar: "من السبت للخميس، من 12 ظهرًا حتى 11 مساءً · الجمعة من 2 ظهرًا حتى 8 مساءً", en: "Saturday to Thursday, 12:00 PM – 11:00 PM · Friday, 2:00 PM – 8:00 PM" },
       bookingNote: { ar: "المواعيد بالحجز المسبق", en: "Appointments by prior booking" },
       open: { opens: "12:00", closes: "23:00", closed: ["Friday"], special: [{ days: ["Friday"], opens: "14:00", closes: "20:00" }] }, // structured data: daily, Friday 2–8 PM (doctor Nov 14 2026, matches Google profile)

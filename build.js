@@ -370,7 +370,8 @@ function orgLD(l) {
       url: abs(site.branchPages && site.branchPages.enabled ? P.branch(l, b.id) : P.branches(l) + "#" + b.id),
       address: {
         "@type": "PostalAddress",
-        ...(t(b.address, l) ? { streetAddress: t(b.address, l) } : {}),
+        ...(t(b.schemaAddress || b.address, l) ? { streetAddress: t(b.schemaAddress || b.address, l) } : {}),
+        ...(b.postalCode ? { postalCode: b.postalCode } : {}),
         addressLocality: l === "ar" ? `${t(b.area, l)}، الإسكندرية` : `${t(b.area, l)}, Alexandria`,
         addressRegion: l === "ar" ? "الإسكندرية" : "Alexandria",
         addressCountry: "EG",
