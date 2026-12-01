@@ -379,12 +379,12 @@ module.exports = {
     reviewsTitle: { ar: "تقييمات حقيقية على Google لهذا الفرع", en: "Real Google reviews for this branch" },
     otherTitle: { ar: "الفرع التاني", en: "Our other branch" },
     agami: {
-      title: { ar: "مركز أسنان في العجمي – الكيلو 21 | مركز أسنان شاين", en: "Dentist in Agami, Km 21 Alexandria | Tooth Shine Dental Center" },
+      title: { ar: "مركز أسنان في العجمي – الكيلو 21 | Tooth Shine مركز أسنان شاين", en: "Dentist in Agami, Km 21 Alexandria | Tooth Shine Dental Center" },
       meta: {
         ar: "فرع العجمي لمركز أسنان شاين: الكيلو 21 أعلى فرع فودافون بجوار مدخل شارع التأمين. زراعة وتجميل وتقويم وأسنان أطفال. المواعيد بالحجز المسبق على واتساب.",
         en: "Tooth Shine Dental Center, Agami branch: Km 21, above the Vodafone store next to El Taameen Street. Implants, cosmetic dentistry, orthodontics and children's dentistry. Book on WhatsApp.",
       },
-      h1: { ar: "مركز أسنان شاين في العجمي – الكيلو 21", en: "Tooth Shine Dental Center in Agami – Km 21" },
+      h1: { ar: "مركز أسنان شاين (Tooth Shine) في العجمي – الكيلو 21", en: "Tooth Shine Dental Center in Agami – Km 21" },
       lead: {
         ar: "فرع العجمي في الكيلو 21 بيخدم سكان العجمي وأبو يوسف و6 أكتوبر والبيطاش والهانوفيل والمناطق القريبة غرب الإسكندرية، بنفس فريق ومعايير مركز أسنان شاين وبإشراف د. بشاي مينا. وكمان بيستقبل حالات من الكينج مريوط والعامرية وبرج العرب، لأنه على طريق إسكندرية مطروح وسهل الوصول له منهم.",
         en: "Our Agami branch at Km 21 serves Agami, Abu Youssef, 6th of October, Bitash, Hannoville and nearby areas west of Alexandria, with the same team and standards as Tooth Shine and under the supervision of Dr. Beshay Mina. It also welcomes patients from King Mariout, El Amreya and Borg El Arab, as it sits on the Alexandria–Matrouh road and is easy to reach from there.",
@@ -401,12 +401,12 @@ module.exports = {
       ],
     },
     sporting: {
-      title: { ar: "مركز أسنان في سبورتنج – طريق الجيش | مركز أسنان شاين", en: "Dentist in Sporting, El Geish Road Alexandria | Tooth Shine Dental Center" },
+      title: { ar: "مركز أسنان في سبورتنج – طريق الجيش | Tooth Shine مركز أسنان شاين", en: "Dentist in Sporting, El Geish Road Alexandria | Tooth Shine Dental Center" },
       meta: {
         ar: "فرع سبورتنج لمركز أسنان شاين: طريق الجيش عقار 75 أمام نفق الهايبر. زراعة وتجميل وتقويم وأسنان أطفال. المواعيد بالحجز المسبق على واتساب.",
         en: "Tooth Shine Dental Center, Sporting branch: 75 El Geish Road, opposite the Hyper tunnel. Implants, cosmetic dentistry, orthodontics and children's dentistry. Book on WhatsApp.",
       },
-      h1: { ar: "مركز أسنان شاين في سبورتنج – طريق الجيش", en: "Tooth Shine Dental Center in Sporting – El Geish Road" },
+      h1: { ar: "مركز أسنان شاين (Tooth Shine) في سبورتنج – طريق الجيش", en: "Tooth Shine Dental Center in Sporting – El Geish Road" },
       lead: {
         ar: "فرع سبورتنج على البحر في طريق الجيش، قريب من سيدي جابر والإبراهيمية وكليوباترا وكامب شيزار ومحطة الرمل، وبإشراف د. بشاي مينا. ولأنه في وسط إسكندرية، بيستقبل حالات من كل مناطقها: من سموحة وستانلي ولوران وسيدي بشر والمنتزه شرقًا، لحد الشاطبي والمنشية وبحري.",
         en: "Our Sporting branch is on the El Geish sea road, close to Sidi Gaber, Ibrahimia, Cleopatra, Camp Shezar and Raml Station, under the supervision of Dr. Beshay Mina. Being in central Alexandria, it welcomes patients from all over the city, from Smouha, Stanley, Laurent, Sidi Bishr and Montaza in the east to Shatby, Mansheya and Bahary.",
