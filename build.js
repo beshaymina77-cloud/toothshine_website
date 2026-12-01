@@ -10,6 +10,7 @@ const ROOT = __dirname;
 const OUT = path.join(ROOT, "dist");
 const biz = require("./config/business.js");
 const site = require("./content/site.js");
+const XP = require("./content/extra-pages.js");
 // Equipment not yet confirmed by the clinic is hidden everywhere (config/business.js → features)
 const FEAT = biz.features || {};
 const hideTech = Object.keys(FEAT).filter((k) => FEAT[k] === false);
@@ -36,6 +37,7 @@ const P = {
   home: (l) => `${prefix(l)}/`,
   services: (l) => `${prefix(l)}/services/`,
   service: (l, s) => `${prefix(l)}/services/${s}/`,
+  doctor: (l) => `${prefix(l)}/doctor/`,
   branches: (l) => `${prefix(l)}/branches/`,
   branch: (l, id) => `${prefix(l)}/branches/${id}/`,
   articles: (l) => `${prefix(l)}/articles/`,
@@ -162,7 +164,7 @@ function header(l, current, altHref) {
     ["cosmetic", P.service(l, "cosmetic-restorative-dentistry")],
     ["ortho", P.service(l, "orthodontics")],
     ["services", P.services(l)],
-    ["doctor", P.home(l) + "#doctor"],
+    ["doctor", P.doctor(l)],
     ["articles", P.articles(l)],
     ["branches", P.branches(l)],
     ["faq", P.home(l) + "#faq"],
@@ -223,7 +225,7 @@ function footer(l) {
       <li><a href="${P.branches(l)}">${t(n.branches, l)}</a></li>
       <li><a href="${P.home(l)}#faq">${t(n.faq, l)}</a></li>
       <li><a href="${P.articles(l)}">${t(site.ui.articlesNav, l)}</a></li>
-      <li><a href="${P.home(l)}#doctor">${t(n.doctor, l)}</a></li></ul></div>
+      <li><a href="${P.doctor(l)}">${t(n.doctor, l)}</a></li></ul></div>
     ${socialLinks(l)}
   </div>
   <div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} ${esc(t(biz.brand.name, l))}. ${t(site.ui.rights, l)}.</span><span>${esc(t(biz.brand.city, l))}</span></div>
@@ -402,7 +404,7 @@ function orgLD(l) {
       alternateName: t(biz.team[0].name, l === "ar" ? "en" : "ar"),
       jobTitle: t(biz.team[0].role, l),
       image: abs("/" + (biz.team[0].heroPhoto || biz.team[0].photo)),
-      url: abs(P.home(l) + "#doctor"),
+      url: abs(P.doctor(l)),
       knowsAbout: biz.team[0].interests[l],
       memberOf: biz.team[0].memberships.map((m) => ({ "@type": "Organization", name: t(m, "en").replace(/^Member of (the )?/, ""), alternateName: m.abbr })),
     },
@@ -702,6 +704,62 @@ function reviewCard(l, r) {
   return `<figure class="rv"><div class="rv-top">${r.noStars ? "" : `<span class="stars" aria-label="${r.stars || 5}/5">${"★".repeat(r.stars || 5)}</span>`}${r.noStars || r.linkBadge ? rvLink(l, r) : `<span class="rv-g">${icon("check")}${t(site.home.reviewsBadge, l)}</span>`}</div>
     <blockquote lang="${r.lang || "ar"}" dir="${(r.lang || "ar") === "ar" ? "rtl" : "ltr"}">${esc(r.text)}</blockquote>
     <figcaption><span class="rv-av" aria-hidden="true">${esc(String(r.name || "?").trim().charAt(0))}</span><span><strong dir="auto">${esc(r.name)}</strong><small>${[sv ? t(sv.title, l) : "", br ? t(br.name, l) : "", r.date && l === "ar" ? r.date : ""].filter(Boolean).map(esc).join(" · ")}</small></span></figcaption></figure>`;
+}
+const DOC = biz.team[0];
+const docPerson = (l) => ({ "@type": "Person", "@id": abs("/#beshay-mina"), name: t(DOC.name, l), url: abs(P.doctor(l)), jobTitle: t(DOC.role, l), image: abs("/" + (DOC.heroPhoto || DOC.photo)), memberOf: DOC.memberships.map((m) => ({ "@type": "Organization", name: t(m, "en").replace(/^Member of (the )?/, ""), alternateName: m.abbr })) });
+function docReviews(l) {
+  const GR = biz.googleReviews || { items: [] };
+  const rv = (GR.items || []).filter((r) => !r.noStars && /بشا[يى]|beshay|bashey|bishai/i.test(r.text || "") && !/ليزر|laser/i.test(r.text || "")).slice(0, 8);
+  // doctor's request: the 3rd card is a real review that mentions the electronic anaesthesia device
+  const dev = (GR.items || []).find((r) => !r.noStars && /جهاز البنج|البنج الإلكتروني|البنج الالكتروني|بنج إلكتروني/.test(r.text || "") && !/ليزر|laser/i.test(r.text || ""));
+  if (dev) { const k = rv.indexOf(dev); if (k >= 0) rv.splice(k, 1); else rv.pop(); rv.splice(2, 0, dev); }
+  if (!rv.length) return "";
+  const bs = GR.branchSummary || {};
+  return `<section class="section"><div class="wrap"><section class="svc-reviews reveal" id="reviews"><h2>${icon("star")}${esc(l === "ar" ? "المرضى بيقولوا إيه عن د. بشاي" : "What patients say about Dr. Beshay")}</h2>
+    <div class="svc-rv-sum">${biz.branches.filter((b) => bs[b.id]).map((b) => `<a href="${GR.profiles[b.id]}" target="_blank" rel="noopener"><strong>${esc(bs[b.id].rating)}</strong><span class="stars">★★★★★</span><small>${esc(t(b.name, l))} · ${esc(t(site.home.reviewsBased, l).replace("{count}", bs[b.id].count))}</small></a>`).join("")}</div>
+    <div class="svc-rv-grid">${rv.map((r) => reviewCard(l, r)).join("")}</div>
+  </section></div></section>`;
+}
+function doctorPage(l) {
+  const D = XP.doctor;
+  const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(DOC.name, l), P.doctor(l)]];
+  const myCases = biz.cases.slice(0, 6);
+  const reviewedArts = articles.slice(0, 6);
+  const facts = [t(D.education, l), D.experienceYears ? (l === "ar" ? `${D.experienceYears} سنة خبرة` : `${D.experienceYears} years of experience`) : ""].filter(Boolean);
+  const body = `${pageHero(l, crumbs, t(DOC.name, l), t(DOC.role, l))}
+<section class="section doctor"><div class="wrap doctor-grid">
+  <div class="doc-portrait reveal">${DOC.photo ? photo(DOC.photo, t(DOC.name, l), "arch") : ""}</div>
+  <div class="doc-copy reveal">
+    <p class="kicker">${esc(t(D.kicker, l))}</p>
+    <h2>${esc(t(D.bioTitle, l))}</h2>
+    ${D.bio.map((x) => `<p>${esc(t(x, l))}</p>`).join("")}
+    ${facts.length ? `<ul class="quals">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${STAGING && !facts.length ? `<div class="ph-note"><strong>${l === "ar" ? "ناقص من د. بشاي:" : "Missing from Dr. Beshay:"}</strong> ${D.placeholders.map((x) => esc(t(x, l))).join(" · ")}</div>` : ""}
+    <blockquote class="doc-vision doc-vision--sm"><p>${esc(t(site.home.drVision, l))}</p><ul class="ticks doc-points">${(l === "ar" ? ["شرح واضح لكل الخيارات قبل أي إجراء", "خطة علاج تختار منها وإنت مطمّن", "كل تخصصات الأسنان في مكان واحد", "أحدث تقنيات طب الأسنان على مستوى العالم"] : ["A clear explanation of every option before any procedure", "A treatment plan you choose with confidence", "Every dental specialty under one roof", "The latest dental technology available worldwide"]).map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul><p class="hd-sign" dir="ltr" aria-hidden="true">Dr. Beshay Mina</p></blockquote>
+    <p class="mini-label">${t(site.home.membershipsLabel, l)}</p>
+    <ul class="members">${DOC.memberships.map((m) => `<li><span class="m-abbr" dir="ltr">${m.abbr}</span><span>${esc(t(m, l))}</span></li>`).join("")}</ul>
+    <p class="mini-label">${t(site.home.interestsLabel, l)}</p>
+    <ul class="chips">${DOC.interests[l].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    ${(biz.implantSystems || []).length ? `<p class="mini-label">${esc(t(D.systemsTitle, l))}</p><ul class="chips" dir="ltr">${biz.implantSystems.map((x) => `<li>${esc(x.name)}</li>`).join("")}</ul>` : ""}
+    <div class="doc-cta">${btnSheet(l, t(site.ui.chooseBranch, l), null, "btn-primary")}<a class="btn btn-line" href="${P.service(l, "dental-implants")}">${esc(t(site.ui.nav.implants, l))}${icon("arrow", "flip")}</a></div>
+  </div>
+</div></section>
+${docReviews(l)}
+<section class="section"><div class="wrap">
+  <div class="s-head s-head--row">${sectionHead("", t(D.casesTitle, l), t(site.home.casesNote, l))}<a class="btn btn-line" href="${P.home(l)}#cases">${esc(t(D.casesAll, l))}${icon("arrow", "flip")}</a></div>
+  <div class="cases-grid">${myCases.map((c) => caseCard(l, c, true)).join("")}</div>
+</div></section>
+<section class="section related"><div class="wrap"><h2 class="sub-title">${esc(t(D.articlesTitle, l))}</h2><div class="art-grid">${reviewedArts.map((a, i) => articleCard(l, a, i % 3)).join("")}</div></div></section>
+${ctaBand(l, null)}`;
+  const ld = Object.assign({ "@context": "https://schema.org" }, docPerson(l), {
+    alternateName: t(DOC.name, l === "ar" ? "en" : "ar"),
+    description: t(D.bio[0], l),
+    knowsAbout: DOC.interests[l],
+    worksFor: { "@id": abs("/#org") },
+    workLocation: biz.branches.map((b) => ({ "@id": abs(`/#${b.id}`) })),
+    mainEntityOfPage: abs(P.doctor(l)),
+  });
+  return layout(l, { page: "doctor", title: t(D.title, l), desc: t(D.meta, l), pathAr: P.doctor("ar"), pathEn: P.doctor("en"), jsonld: [ld, crumbLD(crumbs)] }, body, null);
 }
 function serviceReviews(l, s) {
   const GR = biz.googleReviews || { items: [] };
@@ -1543,11 +1601,12 @@ for (const l of LANGS) {
   write(P.articles(l), articlesPage(l));
   for (const a of articles) write(P.article(l, a.slug), articlePage(l, a));
   for (const s of services) write(P.service(l, s.slug), servicePage(l, s));
+  write(P.doctor(l), doctorPage(l));
   for (const pg of LP.pages) write(PLP(l, pg.slug), lpPage(l, pg));
 }
 write("404.html", notFound());
 
-urls.push(["home"], ["services"], ["branches"], ...biz.branches.filter((b) => site.branchPages && site.branchPages.enabled && site.branchPages[b.id]).map((b) => ["branch", b.id]), ["articles"], ...services.map((s) => ["service", s.slug]), ...articles.map((a) => ["article", a.slug]));
+urls.push(["home"], ["services"], ["branches"], ...biz.branches.filter((b) => site.branchPages && site.branchPages.enabled && site.branchPages[b.id]).map((b) => ["branch", b.id]), ["articles"], ["doctor"], ...services.map((s) => ["service", s.slug]), ...articles.map((a) => ["article", a.slug]));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
