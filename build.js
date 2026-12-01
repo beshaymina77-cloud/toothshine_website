@@ -1486,7 +1486,7 @@ function mrLine(l, date) {
   return `<p class="mr-line">${icon("check")}<span>${esc(t(XP.reviewed.label, l))} <a href="${P.doctor(l)}">${esc(t(DOC.name, l))}</a>${date ? ` · <time datetime="${date}">${fmtDate(l, date)}</time>` : ""}</span></p>`;
 }
 const DOC_AUTHORED = new Set(["tooth-decay-treatment-preventive-fillings-alexandria", "tooth-decay-filling-or-root-canal", "composite-veneers-cosmetic-fillings-alexandria", "yellow-teeth-whitening-or-veneers", "zirconia-vs-emax"]);
-function byDoctor(a) { return a.service !== "orthodontics" && (DOC_AUTHORED.has(a.slug) || a.service === "dental-implants" || (a.alsoIn || []).includes("dental-implants")); }
+function byDoctor(a) { return a.service !== "orthodontics"; } // every non-orthodontic article is written by Dr. Beshay (doctor, Dec 1 2026)
 function authorLine(l) { return `<p class="mr-line">${icon("check")}<span>${l === "ar" ? "كتابة" : "Written by"} <a href="${P.doctor(l)}">${esc(t(DOC.name, l))}</a></span></p>`; }
 const stagingNote = (txt) => (STAGING ? `<p class="ph-note">${esc(txt)}</p>` : "");
 function videoBlock(l, kind, slug) {

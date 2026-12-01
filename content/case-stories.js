@@ -120,8 +120,9 @@ module.exports = {
   "wisdom-xray": {
     concern: S("ضرس عقل مدفون باين في الأشعة.", "An impacted wisdom tooth seen on the X-ray."),
     steps: [
-      S("أشعة لتحديد وضع الضرس وعلاقته بالأسنان والعصب.", "X-ray to assess the tooth's position and its relation to the nerve."),
-      S("خلع جراحي تحت بنج موضعي.", "Surgical removal under local anaesthesia."),
+      S("أشعة قبل الخلع لتحديد وضع الضرس وعلاقته بالأسنان والعصب.", "X-ray before extraction to assess the tooth's position and its relation to the nerve."),
+      S("بنج موضعي بجهاز البنج الإلكتروني (Pen Anesthesia Pro)، وخلع جراحي.", "Local anaesthesia with the electronic anaesthesia device (Pen Anesthesia Pro), then surgical removal."),
+      S("أشعة بعد الخلع للتأكد إن الضرس وجذوره اتشالوا كاملين.", "An X-ray after extraction to confirm the tooth and roots were fully removed."),
       S("تعليمات العناية بعد الخلع ومتابعة.", "Aftercare instructions and follow-up."),
     ],
     result: S("الضرس اتشال كامل.", "The tooth was removed completely."),
@@ -129,8 +130,9 @@ module.exports = {
   "wisdom-2-before": {
     concern: S("ضرس عقل مدفون باين في الأشعة.", "An impacted wisdom tooth seen on the X-ray."),
     steps: [
-      S("أشعة لتحديد وضع الضرس وعلاقته بالأسنان والعصب.", "X-ray to assess the tooth's position and its relation to the nerve."),
-      S("خلع تحت بنج موضعي.", "Removal under local anaesthesia."),
+      S("أشعة قبل الخلع لتحديد وضع الضرس وعلاقته بالأسنان والعصب.", "X-ray before extraction to assess the tooth's position and its relation to the nerve."),
+      S("بنج موضعي بجهاز البنج الإلكتروني (Pen Anesthesia Pro)، وخلع الضرس.", "Local anaesthesia with the electronic anaesthesia device (Pen Anesthesia Pro), then removal."),
+      S("أشعة بعد الخلع للتأكد إن الضرس وجذوره اتشالوا كاملين.", "An X-ray after extraction to confirm the tooth and roots were fully removed."),
       S("بعد الخلع حطينا الضرس فوق مكانه على الأشعة للتوضيح.", "After removal, the tooth was placed over its position on the X-ray to illustrate."),
     ],
     result: S("الضرس اتشال كامل.", "The tooth was removed completely."),
@@ -138,8 +140,9 @@ module.exports = {
   "wisdom-3-before": {
     concern: S("ضرس عقل مدفون باين في الأشعة.", "An impacted wisdom tooth seen on the X-ray."),
     steps: [
-      S("أشعة لتحديد وضع الضرس وعلاقته بالأسنان والعصب.", "X-ray to assess the tooth's position and its relation to the nerve."),
-      S("خلع تحت بنج موضعي.", "Removal under local anaesthesia."),
+      S("أشعة قبل الخلع لتحديد وضع الضرس وعلاقته بالأسنان والعصب.", "X-ray before extraction to assess the tooth's position and its relation to the nerve."),
+      S("بنج موضعي بجهاز البنج الإلكتروني (Pen Anesthesia Pro)، وخلع الضرس.", "Local anaesthesia with the electronic anaesthesia device (Pen Anesthesia Pro), then removal."),
+      S("أشعة بعد الخلع للتأكد إن الضرس وجذوره اتشالوا كاملين.", "An X-ray after extraction to confirm the tooth and roots were fully removed."),
       S("بعد الخلع حطينا الضرس فوق مكانه على الأشعة للتوضيح.", "After removal, the tooth was placed over its position on the X-ray to illustrate."),
     ],
     result: S("الضرس اتشال كامل.", "The tooth was removed completely."),
