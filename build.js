@@ -1479,9 +1479,9 @@ function artFig(l, v) {
 }
 // Q&A articles (faqLD: true): each ["h2", question?] followed by ["p", answer] becomes FAQPage structured data.
 const DOC_AUTHORED = new Set(["tooth-decay-treatment-preventive-fillings-alexandria", "tooth-decay-filling-or-root-canal", "composite-veneers-cosmetic-fillings-alexandria", "yellow-teeth-whitening-or-veneers", "zirconia-vs-emax"]);
-function byDoctor(a) { return a.service !== "orthodontics" && (DOC_AUTHORED.has(a.slug) || a.service === "dental-implants" || (a.alsoIn || []).includes("dental-implants")); }
-function docAuthorLine(l) { return l === "ar" ? "كتابة د. بشاي مينا" : "Written by Dr. Beshay Mina"; }
-function docAuthorLD(l) { return { "@type": "Person", name: l === "ar" ? "د. بشاي مينا" : "Dr. Beshay Mina", jobTitle: l === "ar" ? "طبيب أسنان، مؤسس مركز أسنان شاين (Tooth Shine)" : "Dentist, founder of Tooth Shine Dental Center", memberOf: [{ "@type": "Organization", name: "International Team for Implantology (ITI)" }, { "@type": "Organization", name: "Egyptian Society of Oral Implantology (ESOI)" }] }; }
+function byDoctor(a) { return a.service !== "orthodontics"; } // every non-orthodontic article is written by Dr. Beshay (doctor, Dec 1 2026)
+function docAuthorLine(l) { return `<a href="${P.doctor(l)}">${l === "ar" ? "كتابة د. بشاي مينا" : "Written by Dr. Beshay Mina"}</a>`; }
+function docAuthorLD(l) { return { "@type": "Person", "@id": abs("/#beshay-mina"), url: abs(P.doctor(l)), name: l === "ar" ? "د. بشاي مينا" : "Dr. Beshay Mina", jobTitle: l === "ar" ? "طبيب أسنان، مؤسس مركز أسنان شاين (Tooth Shine)" : "Dentist, founder of Tooth Shine Dental Center", memberOf: [{ "@type": "Organization", name: "International Team for Implantology (ITI)" }, { "@type": "Organization", name: "Egyptian Society of Oral Implantology (ESOI)" }] }; }
 function artFaq(l, a) {
   if (!a.faqLD) return [];
   const b = a.body[l] || a.body.ar, list = [];
