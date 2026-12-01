@@ -294,7 +294,7 @@ module.exports = {
     { service: "tooth-colored-fillings", title: { ar: "ترميم سنة أمامية مكسورة بالحشو التجميلي", en: "Restoring a broken front tooth with a tooth-coloured filling" },
       images: [{ src: "assets/img/cases/composite-3-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/composite-3-after.webp", label: { ar: "بعد", en: "After" } }] },
     { service: "composite-veneers", title: { ar: "فينير كومبوزيت", en: "Composite veneers" },
-      images: [{ src: "assets/img/cases/composite-veneer-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/composite-veneer-after.webp", label: { ar: "بعد", en: "After" } }] },
+      alsoIn: ["tooth-colored-fillings"], images: [{ src: "assets/img/cases/composite-veneer-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/composite-veneer-after.webp", label: { ar: "بعد", en: "After" } }] },
     { service: "teeth-whitening", title: { ar: "تبييض الأسنان في العيادة", en: "In-clinic whitening" },
       images: [{ src: "assets/img/cases/whitening-1-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/whitening-1-after.webp", label: { ar: "بعد", en: "After" } }] },
     { service: "teeth-whitening", title: { ar: "تبييض الأسنان في العيادة", en: "In-clinic whitening" },

@@ -1089,6 +1089,7 @@ ${ctaBand(l, null)}`;
 function journeyPanel(l, x) {
   const sv = services.find((y) => y.slug === x.service);
   const c = x.caseIndex !== undefined ? biz.cases[x.caseIndex] : x.caseService ? biz.cases.find((k) => k.service === x.caseService) : null;
+  const more = (x.moreCases || []).map((key) => biz.cases.find((k) => String(k.images[0].src).includes(key))).filter((k) => k && k !== c);
   const media = x.x3d ? `<figure class="fig jr-x3d"><a href="#experience" data-open-x3d="${x.x3d}"><img src="/assets/img/3d/${x.x3dPoster}.webp" alt="${esc(t(x.caption, l))}" width="1200" height="800" loading="lazy" decoding="async"><span class="jr-x3d-btn">${icon("cube")}${esc(t(J.open3d, l))}</span></a><figcaption>${esc(t(x.caption, l))}<span class="fig-tag">${esc(t(X.ui.posterTag, l))}</span></figcaption></figure>`
     : x.diagram ? `<figure class="fig g-dg">${diagrams[x.diagram](l)}<figcaption>${esc(t(x.caption, l))}<span class="fig-tag">${l === "ar" ? "رسم توضيحي" : "Diagram"}</span></figcaption></figure>`
     : x.fig ? `<figure class="fig"><img src="/${esc(x.fig.src.replace(".webp", "-600.webp"))}" alt="${esc(t(x.fig.alt, l))}" width="600" height="450" loading="lazy" decoding="async"><figcaption>${esc(t(x.caption, l))}<span class="fig-tag">${l === "ar" ? "صورة توضيحية، وليست حالة مريض" : "Illustration, not a patient case"}</span></figcaption></figure>` : "";
@@ -1102,7 +1103,7 @@ function journeyPanel(l, x) {
       <div class="jr-cta">${btnSheet(l, esc(t(x.cta, l)), sv, "btn-primary btn-lg", "wa")}${sv ? `<a class="btn btn-line" href="${P.service(l, sv.slug)}">${esc(t(J.readMore, l))}${icon("arrow", "flip")}</a>` : ""}</div>
       <p class="jr-note">${icon("shield")}<span>${esc(t(J.journeyNote, l))}</span></p>
     </div>
-    <div class="jr-side">${media}${c ? `<p class="jr-label">${esc(t(J.caseLabel, l))}</p>${caseCard(l, c, false)}` : ""}</div>
+    <div class="jr-side">${media}${c ? `<p class="jr-label">${esc(t(more.length ? J.casesLabel || J.caseLabel : J.caseLabel, l))}</p>${caseCard(l, c, false)}${more.map((k) => caseCard(l, k, false)).join("")}` : ""}</div>
   </div>`;
 }
 
@@ -1129,7 +1130,7 @@ function extraSections(l, s) {
     ${x.note ? `<p class="svc-cases-note">${icon("shield")} ${esc(t(x.note, l))}</p>` : ""}${x.casesLink ? `<p><a class="ip-link" href="#cases">${esc(t(x.casesLink, l))}${icon("arrow", "flip")}</a></p>` : ""}</section>`).join("");
 }
 function serviceCases(l, s) {
-  const list = biz.cases.filter((c) => c.service === s.slug);
+  const list = biz.cases.filter((c) => c.service !== s.slug && (c.alsoIn || []).includes(s.slug)).concat(biz.cases.filter((c) => c.service === s.slug));
   if (!list.length) return "";
   return `<section class="svc-cases reveal" id="cases"><h2>${esc(t(site.home.casesTitle, l))}</h2><p class="svc-cases-note">${esc(t(site.home.casesNote, l))}</p><div class="cases-grid">${list.map((c) => caseCard(l, c, false)).join("")}</div></section>`;
 }
