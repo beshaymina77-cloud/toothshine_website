@@ -378,6 +378,8 @@ function orgLD(l) {
     };
     if (b.phone) o.telephone = "+" + b.phone;
     if (b.mapsUrl) o.hasMap = b.mapsUrl;
+    if (b.gbpName) o.alternateName = [...new Set([b.gbpName, `Tooth Shine – ${t(b.name, "en")}`, `مركز أسنان شاين – ${t(b.name, "ar")}`])].filter((x) => x !== o.name);
+    { const sa = [b.gbpCid ? `https://maps.google.com/?cid=${b.gbpCid}` : "", b.mapsUrl || "", ...(b.sameAs || [])].filter(Boolean); if (sa.length) o.sameAs = sa; }
     if (b.open && b.open.opens) o.openingHoursSpecification = [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].filter((d) => !(b.open.closed || []).includes(d)), opens: b.open.opens, closes: b.open.closes }]
       .concat((b.open.special || []).map((x) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: x.days, opens: x.opens, closes: x.closes })));
     if (b.geo && b.geo.lat) o.geo = { "@type": "GeoCoordinates", latitude: b.geo.lat, longitude: b.geo.lng };
