@@ -62,6 +62,10 @@ module.exports = {
       phone2: "",                           // optional second phone
       phone2Display: "",
       mapsUrl: "https://maps.app.goo.gl/xze4yvREeTgRRHQTA", // Google Maps (Sporting)
+      // exact name + listing id of the Google Business Profile, so Google links this branch to its Maps reviews
+      gbpName: "Tooth Shine Dental Clinic – Sporting | أسنان شاين",
+      gbpCid: "16644469754951354951",
+      sameAs: ["https://www.instagram.com/tooth_shine_dental_center", "https://www.facebook.com/share/14Qw4ejiu8d"],
       mapEmbedUrl: "",                      // optional: Google Maps "Embed a map" src URL
       photo: "",                            // e.g. "assets/img/sporting.jpg"
       geo: { lat: "", lng: "" },            // optional, for Google structured data
@@ -85,6 +89,9 @@ module.exports = {
       phone2: "",
       phone2Display: "",
       mapsUrl: "https://maps.app.goo.gl/2sJYsx1uV9o7Yhkb9",
+      gbpName: "Tooth shine",
+      gbpCid: "16378204116131680633",
+      sameAs: ["https://www.facebook.com/Tooth.shine.dental.center", "https://www.instagram.com/toothshine.dentalcenter"],
       mapEmbedUrl: "",
       photo: "",
       geo: { lat: "31.081461", lng: "29.7394941" },   // Google Maps pin of the Agami profile
