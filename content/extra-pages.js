@@ -153,7 +153,7 @@ module.exports = {
           "التكلفة بتختلف حسب عدد الزرعات ونوعها، والحاجة لترقيع عظم، ونوع التركيبة. بنديك رأي مبدئي بعد ما نشوف الأشعة، والسعر النهائي بيتحدد بعد الكشف. اقرا دليل تكلفة زراعة الأسنان علشان تعرف إيه اللي بيأثر على السعر.",
           "Cost depends on the number and type of implants, whether bone grafting is needed, and the type of crown. We give a first estimate after seeing your X-rays; the final quote is confirmed after the examination. Read our implant cost guide to see what affects the price."
         ),
-        link: "dental-implant-cost-egypt",
+        link: "dental-implant-cost-alexandria",
       },
     ],
     faqs: [

@@ -1640,7 +1640,7 @@ function articlePage(l, a) {
   const svc = services.find((x) => x.slug === a.service);
   const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(site.ui.articlesNav, l), P.articles(l)], [t(a.title, l), P.article(l, a.slug)]];
   const blocks = (a.lp ? lpBody(a.body[l]) : a.body[l])
-    .map(([type, v]) => (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "price" ? priceBox(l, v) : type === "cta" ? artCta(l, v, svc) : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
+    .map(([type, v]) => (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "price" ? priceBox(l, v) : type === "cta" ? artCta(l, v, svc) : type === "links" ? `<ul class="ticks art-links">${v.map((x) => `<li>${icon("arrow", "flip")}<a href="${x.a ? P.article(l, x.a) : x.s ? P.service(l, x.s) : x.b ? P.branch(l, x.b) : x.d ? P.doctor(l) : "#"}">${esc(x.t)}</a></li>`).join("")}</ul>` : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
     .join("\n");
   const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time></p>${byDoctor(a) ? authorLine(l) : mrLine(l)}`;
   const vb = videoBlock(l, "articles", a.slug);
