@@ -348,7 +348,7 @@ module.exports = {
      Fill only confirmed information; empty = not mentioned on the site. */
   payment: {
     methods: { ar: "نقدًا أو بالفيزا", en: "Cash or Visa card" },
-    installments: { ar: "إمكانية التقسيط من خلال valU", en: "Instalments available through valU" },
+    installments: { ar: "إمكانية التقسيط من خلال valU وأمان وسهولة", en: "Instalments available through valU, Aman and Souhoola" },
     consultationFee: { ar: "", en: "" },
   },
 };

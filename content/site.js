@@ -182,7 +182,7 @@ module.exports = {
       { icon: "shield", ar: "عضو ITI و ESOI", en: "ITI & ESOI member" },
       { icon: "pin", ar: "فرعين: سبورتينج والعجمي", en: "2 branches: Sporting & Agami" },
       { icon: "scanner", ar: "ماسح ضوئي وتخطيط رقمي", en: "Intraoral scanner & digital planning" },
-      { icon: "doc", ar: "تقسيط من خلال valU", en: "Instalments via valU" },
+      { icon: "doc", ar: "تقسيط من خلال valU وأمان وسهولة", en: "Instalments via valU, Aman & Souhoola" },
     ],
     pillars: [
       { ar: "شرح واضح قبل أي علاج", en: "Clear explanation before any treatment" },
@@ -478,8 +478,8 @@ module.exports = {
     {
       q: { ar: "إيه طرق الدفع المتاحة؟ وهل في تقسيط؟", en: "Which payment methods are available? Are instalments possible?" },
       a: {
-        ar: "تقدر تدفع نقدًا أو بالفيزا، وفي إمكانية تقسيط من خلال valU. تفاصيل التقسيط بتتوضح لك مع خطة العلاج.",
-        en: "You can pay in cash or by Visa card, and instalments are available through valU. Instalment details are explained with your treatment plan.",
+        ar: "تقدر تدفع نقدًا أو بالفيزا، وفي إمكانية تقسيط من خلال valU وأمان وسهولة. تفاصيل التقسيط بتتوضح لك مع خطة العلاج.",
+        en: "You can pay in cash or by Visa card, and instalments are available through valU, Aman and Souhoola. Instalment details are explained with your treatment plan.",
       },
     },
   ],
