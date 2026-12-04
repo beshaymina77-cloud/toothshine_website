@@ -56,7 +56,7 @@ module.exports = {
   },
   priceUi: {
     label: S("نطاق السعر التقريبي في مركز أسنان شاين", "Approximate price range at Tooth Shine"),
-    note: S("السعر النهائي بيتحدد بعد الكشف والأشعة، وبيتكتب لك قبل ما تبدأ.", "The final price is confirmed after examination and imaging, and given to you in writing before you start."),
+    note: S("السعر النهائي بيتحدد بعد الكشف، وبيتكتب لك قبل ما تبدأ.", "The final price is confirmed after the examination, and given to you in writing before you start."),
     missing: S("مكان السعر: د. بشاي هيحدده", "Price placeholder: to be set by Dr. Beshay"),
   },
 
