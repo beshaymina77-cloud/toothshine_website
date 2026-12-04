@@ -1473,6 +1473,62 @@ ${ctaBand(l, null)}`;
   return layout(l, { page: "articles", title: t(A.title, l), desc: t(A.meta, l), pathAr: P.articles("ar"), pathEn: P.articles("en"), jsonld: [crumbLD(crumbs)] }, body, null);
 }
 
+/* ---------- Dec 3 2026 (doctor): every article gets real Google reviews (never repeated across articles), instalments and an author box ---------- */
+const RV_TOPIC = {
+  "dental-implants": /زرع|زراعة|امبلانت|implant/i, "root-canal-treatment": /عصب|root canal/i, "tooth-colored-fillings": /حشو|filling/i,
+  "composite-veneers": /فينير|كومبوزيت|veneer/i, "cosmetic-restorative-dentistry": /تركيب|فينير|ابتسام|veneer|crown/i, "teeth-whitening": /تبييض|whiten/i,
+  "tooth-extraction": /خلع|ضرس العقل|extract|wisdom/i, "scaling-polishing": /تنظيف|اللثة|لثة/i, orthodontics: /تقويم|braces|aligner/i,
+};
+const RV_GENERAL = /بنج|أجهز|اجهز|تقني|مواعيد|متابع|تعقيم|خايف|بخاف|اشرح|شرح/;
+const ART_RV = (() => {
+  const pool = ((biz.googleReviews || {}).items || []).filter((r) => !r.noStars && (r.stars || 5) === 5 && !/د\. ?منة|دكتوره/.test(r.text));
+  const key = (s) => String(s).replace(/[^\u0621-\u064Aa-zA-Z]/g, "").slice(0, 24);
+  const idxOf = (txt) => pool.findIndex((r) => key(r.text) === key(txt));
+  const used = new Set(), out = {};
+  const src = require("./content/articles.js").slice().sort((a, b) => (a.date < b.date ? -1 : 1)); // older articles keep their quotes
+  src.forEach((a) => {
+    const o = (out[a.slug] = { swap: {}, add: [] });
+    (a.body.ar || []).filter((b) => b[0] === "quote").forEach((b, qi) => {
+      const i = idxOf(b[1].text);
+      if (i < 0) return;
+      if (used.has(i)) o.swap[qi] = true; else used.add(i);
+    });
+  });
+  const pick = (a, strict) => {
+    const topic = RV_TOPIC[a.service], ortho = a.service === "orthodontics";
+    const ok = (r, i) => !used.has(i) && (!ortho || !/بشا[يى]|بيشاي/.test(r.text));
+    const other = (r) => Object.entries(RV_TOPIC).some(([k, re]) => k !== a.service && re.test(r.text));
+    const tiers = [(r) => topic && topic.test(r.text), (r) => RV_GENERAL.test(r.text) && r.text.length > 40 && !other(r), (r) => r.text.length > 40 && !other(r), (r) => r.text.length > 40, (r) => !strict || r.text.length >= 20];
+    for (const f of tiers) { const i = pool.findIndex((r, j) => ok(r, j) && f(r)); if (i >= 0) { used.add(i); return pool[i]; } }
+    return null;
+  };
+  const newest = src.slice().reverse(); // newest articles are promoted now, so they choose first
+  newest.forEach((a) => { const o = out[a.slug]; Object.keys(o.swap).forEach((qi) => { o.swap[qi] = pick(a); }); });
+  const count = (a) => (a.body.ar || []).filter((b) => b[0] === "quote").length + out[a.slug].add.length;
+  [1, 2].forEach((target) => newest.forEach((a) => { if (count(a) < target) { const r = pick(a, target === 2); if (r) out[a.slug].add.push(r); } }));
+  return out;
+})();
+const rvBranch = (l, r) => { const b = biz.branches.find((x) => x.id === (r.profile || r.branch)); return b ? t(b.name, l) : ""; };
+function artReviewQuote(l, r) {
+  const by = l === "ar" ? `${r.name} — ${rvBranch(l, r)}، تقييم حقيقي على Google` : `${r.name} — ${rvBranch(l, r)} branch, real Google review${(r.lang || "ar") === "ar" ? " (in Arabic)" : ""}`;
+  return `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p lang="${r.lang || "ar"}" dir="${(r.lang || "ar") === "ar" ? "rtl" : "ltr"}">${esc(r.text)}</p><cite>${esc(by)}</cite></blockquote>`;
+}
+function artReviews(l, a) {
+  const list = (ART_RV[a.slug] || {}).add || [];
+  if (!list.length) return "";
+  return `<section class="art-rv"><h2>${l === "ar" ? "تجارب مرضى حقيقية من تقييمات Google" : "Real patient experiences from Google reviews"}</h2>${list.map((r) => artReviewQuote(l, r)).join("")}</section>`;
+}
+const INST = { ar: "التقسيط متاح من خلال valU وأمان وسهولة. اعرف خطة العلاج والتكلفة الإجمالية بعد الكشف، وتفاصيل وشروط التقسيط بنوضحها لك في الفرع.", en: "Instalments are available through valU, Aman and Souhoola. Know your plan and total cost after the examination; we explain instalment details and conditions at the branch." };
+function artInstal(l, a) {
+  if (/valU(, Aman| وأمان)/.test(JSON.stringify(a.body[l] || ""))) return "";
+  return `<aside class="art-inst"><p><strong>${l === "ar" ? "تقسيط مريح" : "Instalments"}</strong><span>${esc(INST[l])}</span></p></aside>`;
+}
+function authorBox(l, a) {
+  const bio = XP.doctor.bio[0], mem = DOC.memberships;
+  const lbl = byDoctor(a) ? (l === "ar" ? "كتابة" : "Written by") : (l === "ar" ? "مراجعة طبية" : "Medically reviewed by");
+  return `<aside class="art-abox"><img src="/${esc(DOC.photo)}" alt="${esc(t(DOC.name, l))}" width="88" height="88" loading="lazy" decoding="async"><div><p class="aa-lbl">${lbl}</p><p class="aa-name" dir="ltr">Dr. Beshay Mina</p><p class="aa-role">${esc(t(DOC.role, l))}</p><p>${esc(t(bio, l))}</p><ul class="aa-mem">${mem.map((m) => `<li>${esc(m.abbr)}</li>`).join("")}</ul><a href="${P.doctor(l)}">${l === "ar" ? "اعرف أكتر عن د. بشاي مينا" : "More about Dr. Beshay Mina"}${icon("arrow", "flip")}</a></div></aside>`;
+}
+
 /* article figure: { src | srcs: [..], labels: [..], alt, cap, tag: "case" | "ill" } */
 function artFig(l, v) {
   const srcs = v.srcs || [v.src];
@@ -1515,8 +1571,10 @@ function artCta(l, v, svc) {
 function articlePage(l, a) {
   const svc = services.find((x) => x.slug === a.service);
   const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(site.ui.articlesNav, l), P.articles(l)], [t(a.title, l), P.article(l, a.slug)]];
+  let qn = 0;
+  const swaps = (ART_RV[a.slug] || {}).swap || {};
   const blocks = (a.lp ? lpBody(a.body[l]) : a.body[l])
-    .map(([type, v]) => (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "cta" ? artCta(l, v, svc) : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
+    .map(([type, v]) => type === "quote" && swaps[qn++] ? artReviewQuote(l, swaps[qn - 1]) : (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "cta" ? artCta(l, v, svc) : type === "links" ? `<ul class="ticks art-links">${v.map((x) => `<li>${icon("arrow", "flip")}<a href="${x.a ? P.article(l, x.a) : x.s ? P.service(l, x.s) : x.b ? P.branch(l, x.b) : x.d ? P.doctor(l) : "#"}">${esc(x.t)}</a></li>`).join("")}</ul>` : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
     .join("\n");
   const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time>${byDoctor(a) ? ` · <span class="art-author">${docAuthorLine(l)}</span>` : ""}${a.reviewedBy ? ` · ${t(site.ui.reviewedBy, l)} ${esc(t(a.reviewedBy, l))}` : ""}</p>`;
   const others = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
@@ -1525,7 +1583,10 @@ function articlePage(l, a) {
   const body = `${pageHero(l, crumbs, t(a.title, l), t(a.excerpt, l), meta)}
 <section class="section svc"><div class="wrap svc-grid">
   <article class="prose">${hubNote}${blocks}
+    ${artReviews(l, a)}
+    ${artInstal(l, a)}
     <aside class="art-book"><h2>${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></h2><p>${esc(t(site.ui.artBookSub, l))}</p><div class="art-book-btns">${biz.branches.map((b) => `<a class="btn btn-wa" href="${waHref(l, b, svc)}" target="_blank" rel="noopener" data-act="wa" data-branch="${b.id}" data-service="${svc ? svc.slug : ""}">${icon("whatsapp")}<span>${esc(t(b.name, l))}</span></a>`).join("")}</div></aside>
+    ${authorBox(l, a)}
     <p class="disclaimer">${esc(t(site.ui.disclaimer, l))}</p>
   </article>
   <aside class="svc-aside">

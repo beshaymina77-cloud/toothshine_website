@@ -56,7 +56,7 @@ module.exports = {
   },
   priceUi: {
     label: S("نطاق السعر التقريبي في مركز أسنان شاين", "Approximate price range at Tooth Shine"),
-    note: S("السعر النهائي بيتحدد بعد الكشف والأشعة، وبيتكتب لك قبل ما تبدأ.", "The final price is confirmed after examination and imaging, and given to you in writing before you start."),
+    note: S("السعر النهائي بيتحدد بعد الكشف، وبيتكتب لك قبل ما تبدأ.", "The final price is confirmed after the examination, and given to you in writing before you start."),
     missing: S("مكان السعر: د. بشاي هيحدده", "Price placeholder: to be set by Dr. Beshay"),
   },
 
@@ -153,7 +153,7 @@ module.exports = {
           "التكلفة بتختلف حسب عدد الزرعات ونوعها، والحاجة لترقيع عظم، ونوع التركيبة. بنديك رأي مبدئي بعد ما نشوف الأشعة، والسعر النهائي بيتحدد بعد الكشف. اقرا دليل تكلفة زراعة الأسنان علشان تعرف إيه اللي بيأثر على السعر.",
           "Cost depends on the number and type of implants, whether bone grafting is needed, and the type of crown. We give a first estimate after seeing your X-rays; the final quote is confirmed after the examination. Read our implant cost guide to see what affects the price."
         ),
-        link: "dental-implant-cost-egypt",
+        link: "dental-implant-cost-alexandria",
       },
     ],
     faqs: [
