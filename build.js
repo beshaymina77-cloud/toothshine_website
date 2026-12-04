@@ -1654,7 +1654,7 @@ function artInstal(l, a) {
 function authorBox(l, a) {
   const bio = XP.doctor.bio[0], mem = DOC.memberships;
   const lbl = byDoctor(a) ? (l === "ar" ? "كتابة" : "Written by") : (l === "ar" ? "مراجعة طبية" : "Medically reviewed by");
-  return `<aside class="art-author"><img src="/${esc(DOC.photo)}" alt="${esc(t(DOC.name, l))}" width="88" height="88" loading="lazy" decoding="async"><div><p class="aa-lbl">${lbl}</p><p class="aa-name" dir="ltr">Dr. Beshay Mina</p><p class="aa-role">${esc(t(DOC.role, l))}</p><p>${esc(t(bio, l))}</p><ul class="aa-mem">${mem.map((m) => `<li>${esc(m.abbr)}</li>`).join("")}</ul><a href="${P.doctor(l)}">${l === "ar" ? "اعرف أكتر عن د. بشاي مينا" : "More about Dr. Beshay Mina"}${icon("arrow", "flip")}</a></div></aside>`;
+  return `<aside class="art-abox"><img src="/${esc(DOC.photo)}" alt="${esc(t(DOC.name, l))}" width="88" height="88" loading="lazy" decoding="async"><div><p class="aa-lbl">${lbl}</p><p class="aa-name" dir="ltr">Dr. Beshay Mina</p><p class="aa-role">${esc(t(DOC.role, l))}</p><p>${esc(t(bio, l))}</p><ul class="aa-mem">${mem.map((m) => `<li>${esc(m.abbr)}</li>`).join("")}</ul><a href="${P.doctor(l)}">${l === "ar" ? "اعرف أكتر عن د. بشاي مينا" : "More about Dr. Beshay Mina"}${icon("arrow", "flip")}</a></div></aside>`;
 }
 
 /* article figure: { src | srcs: [..], labels: [..], alt, cap, tag: "case" | "ill" } */
