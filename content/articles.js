@@ -2373,7 +2373,7 @@ module.exports = [
         ["ul", [
           "Assessment first: we check for open decay, gum inflammation or severe sensitivity, and record the current shade.",
           "Cleaning before whitening if needed, because tartar and surface stains reduce the result.",
-          "Isolating the gums with a protective layer, as seen in the "what the session looks like" case.",
+          "Isolating the gums with a protective layer, as seen in the ‘what the session looks like’ case.",
           "Applying and activating the whitening gel in stages during the session.",
           "Comparing the shade after the session, with clear instructions for the following days.",
         ]],
