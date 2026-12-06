@@ -1412,7 +1412,8 @@ function branchExtras(l, b) {
     "Guided by ITI and British guidelines in diagnosis and treatment",
     "A clear explanation of every option before any procedure, and you choose",
   ];
-  const cases = [...biz.cases.filter((c) => c.service === "dental-implants").slice(0, 2), ...biz.cases.filter((c) => c.service === "cosmetic-restorative-dentistry").slice(0, 2)];
+  const pick = { agami: [0, 1, 3, 13], sporting: [2, 4, 5, 6] }[b.id] || [0, 1, 3, 4]; // different real cases on each branch page (doctor, Dec 6 2026)
+  const cases = pick.map((i) => biz.cases[i]).filter(Boolean);
   return `<section class="section doctor"><div class="wrap doctor-grid">
   <div class="doc-portrait reveal">${D.photo ? photo(D.photo, t(D.name, l), "arch") : ""}</div>
   <div class="doc-copy reveal">
