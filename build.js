@@ -1424,6 +1424,53 @@ function branchesPage(l) {
   );
 }
 
+/* Dec 1 2026 (doctor's request): doctor, reasons, technology and real cases on each branch page */
+function branchExtras(l, b) {
+  const D = biz.team[0];
+  const ar = l === "ar";
+  const bn = t(b.name, l);
+  const whyT = ar ? `ليه تختار Tooth Shine في ${bn.replace(/^فرع /, "")}؟` : `Why choose Tooth Shine in ${bn.replace(/ Branch$/, "")}?`;
+  const why = ar ? [
+    "مركز قائم على التخصصات: أخصائي تقويم وأخصائي أسنان أطفال، ود. بشاي مينا للزراعة والتجميل",
+    "أشعة قبل وبعد كل حشو وكل خلع، علشان نتأكد إن الشغل اتعمل صح",
+    "أحدث تقنيات التعقيم لكل أداة ولكل مريض",
+    "أحدث تقنيات طب الأسنان على مستوى العالم: ماسح ضوئي داخل الفم، وتخطيط رقمي للزراعة، وبنج إلكتروني",
+    "بنسترشد بإرشادات ITI والإرشادات البريطانية في التشخيص والعلاج",
+    "شرح واضح لكل الخيارات قبل أي إجراء، وإنت اللي بتختار",
+  ] : [
+    "A specialty-based centre: an orthodontic specialist, a paediatric dentistry specialist, and Dr. Beshay Mina for implants and cosmetic work",
+    "An X-ray before and after every filling and every extraction, to confirm the work is right",
+    "Up-to-date sterilisation for every instrument and every patient",
+    "The latest dental technology available worldwide: intraoral scanning, digital implant planning and electronic anaesthesia",
+    "Guided by ITI and British guidelines in diagnosis and treatment",
+    "A clear explanation of every option before any procedure, and you choose",
+  ];
+  const pick = { agami: [0, 1, 3, 13], sporting: [2, 4, 5, 6] }[b.id] || [0, 1, 3, 4]; // different real cases on each branch page (doctor, Dec 6 2026)
+  const cases = pick.map((i) => biz.cases[i]).filter(Boolean);
+  return `<section class="section doctor"><div class="wrap doctor-grid">
+  <div class="doc-portrait reveal">${D.photo ? photo(D.photo, t(D.name, l), "arch") : ""}</div>
+  <div class="doc-copy reveal">
+    <p class="kicker">${esc(t(XP.doctor.kicker, l))}</p>
+    <h2>${esc(t(D.name, l))}</h2>
+    <p>${esc(t(XP.doctor.bio[0], l))}</p>
+    <p>${esc(t(XP.doctor.bio[1], l))}</p>
+    <ul class="members">${D.memberships.map((m) => `<li><span class="m-abbr" dir="ltr">${m.abbr}</span><span>${esc(t(m, l))}</span></li>`).join("")}</ul>
+    <p><a class="btn btn-line" href="${P.doctor(l)}">${esc(ar ? "اتعرّف على د. بشاي أكتر" : "More about Dr. Beshay")}${icon("arrow", "flip")}</a></p>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  ${sectionHead("", whyT, "")}
+  <ul class="ticks why-list reveal">${why.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
+</div></section>
+${tech.length ? `<section class="section"><div class="wrap">
+  ${sectionHead("", ar ? "إمكانيات العيادة" : "Clinic technology", "")}
+  <ul class="ticks reveal">${tech.map((x) => `<li>${icon("check")}<span><strong>${esc(t(x.title, l))}</strong>: ${esc(t(x.body, l))}</span></li>`).join("")}</ul>
+</div></section>` : ""}
+${cases.length ? `<section class="section"><div class="wrap">
+  ${sectionHead("", ar ? "حالات حقيقية من شغل د. بشاي" : "Real cases by Dr. Beshay", t(site.home.casesNote, l))}
+  <div class="cases-grid">${cases.map((c) => caseCard(l, c, false)).join("")}</div>
+</div></section>` : ""}`;
+}
 function branchPage(l, b) {
   const BP = site.branchPages, X = BP[b.id];
   const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(site.branchesPage.h1, l), P.branches(l)], [t(b.name, l), P.branch(l, b.id)]];
@@ -1442,6 +1489,7 @@ function branchPage(l, b) {
   ${sectionHead("", t(BP.servicesTitle, l), t(BP.servicesLead, l))}
   <ul class="ticks">${svcList.map((s) => `<li>${icon("check")}<a href="${P.service(l, s.slug)}">${esc(t(s.title, l))}</a></li>`).join("")}</ul>
 </div></section>
+${branchExtras(l, b)}
 ${rv.length ? `<section class="section"><div class="wrap"><section class="svc-reviews reveal" id="reviews"><h2>${icon("star")}${esc(t(BP.reviewsTitle, l))}</h2>
   ${bs ? `<div class="svc-rv-sum"><a href="${GR.profiles[b.id]}" target="_blank" rel="noopener"><strong>${esc(bs.rating)}</strong><span class="stars">★★★★★</span><small>${esc(t(b.name, l))} · ${esc(t(site.home.reviewsBased, l).replace("{count}", bs.count))}</small></a></div>` : ""}
   <div class="svc-rv-grid">${rv.map((r) => reviewCard(l, r)).join("")}</div></section></div></section>` : ""}
