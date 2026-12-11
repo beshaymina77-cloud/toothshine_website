@@ -1710,3 +1710,13 @@ html[lang="en"] .hero--dr h1.hero-title { line-height: 1.06; letter-spacing: -.0
 .bk-contact .ab-name small { display: block; color: var(--muted); font-size: 13.5px; }
 .bk-faq { max-width: 860px; }
 @media (max-width: 760px) { .bk-steps, .bk-grid { grid-template-columns: 1fr; } }
+/* Dec 11 2026: "احجز موعدك" always visible in the sticky header, mobile too */
+.header-book { display: inline-flex; align-items: center; gap: 6px; }
+.header-book .ic { width: 16px; height: 16px; }
+@media (max-width: 1020px) { .header-book { display: inline-flex; padding: 0 12px; min-height: 38px; font-size: 14px; } }
+@media (max-width: 380px) { .header-book .ic { display: none; } .header-book { padding: 0 10px; } }
+body { overflow-x: clip; } /* hidden turned body into a scroll box and broke the sticky header */
+.header-book .hb-short { display: none; }
+@media (max-width: 420px) { .header-book .hb-long, .header-book .ic { display: none; } .header-book .hb-short { display: inline; } .header-actions { gap: 6px; } .lang span { display: none; } }
+@media (min-width: 1021px) and (max-width: 1400px) { .header-book .hb-long, .header-book .ic { display: none; } .header-book .hb-short { display: inline; } }
+@media (min-width: 1021px) and (max-width: 1400px) { .header-in { gap: 12px; } .nav a { padding: 9px 8px; font-size: 14.5px; } .nav ul { gap: 0; } .lang span { display: none; } .lang { padding: 9px 10px; } }

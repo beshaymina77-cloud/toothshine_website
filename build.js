@@ -183,7 +183,7 @@ function header(l, current, altHref) {
     </nav>
     <div class="header-actions">
       <a class="lang" href="${altHref}" hreflang="${l === "ar" ? "en" : "ar"}" lang="${l === "ar" ? "en" : "ar"}" data-lang-switch="${l === "ar" ? "en" : "ar"}" aria-label="${t(site.ui.langLabel, l)}">${icon("globe")}<span>${t(site.ui.langName, l)}</span></a>
-      <a class="btn btn-primary btn-sm header-book" href="${P.branches(l)}" data-sheet data-service="">${t(site.ui.book, l)}</a>
+      <a class="btn btn-primary btn-sm header-book" href="${P.book(l)}" data-act="book-page">${icon("clock")}<span class="hb-long">${l === "ar" ? "احجز موعدك" : "Book now"}</span><span class="hb-short">${l === "ar" ? "احجز" : "Book"}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu><span class="sr">${t(site.ui.menu, l)}</span>${icon("menu", "i-open")}${icon("close", "i-close")}</button>
     </div>
   </div>
@@ -261,10 +261,10 @@ function sheet(l) {
 
 function mobileBar(l, s) {
   return `<div class="mbar" data-mbar>
-  <a class="mbar-btn mbar-wa" href="${P.branches(l)}" data-sheet data-mode="wa" data-service="${s ? s.slug : ""}">${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></a>
+  <a class="mbar-btn mbar-wa" href="${P.book(l)}" data-act="book-page">${icon("whatsapp")}<span>${l === "ar" ? "احجز موعدك" : "Book now"}</span></a>
   <a class="mbar-btn" href="${P.branches(l)}" data-sheet data-mode="call" data-service="${s ? s.slug : ""}">${icon("phone")}<span>${t(site.ui.call, l)}</span></a>
 </div>
-<a class="fab-book" href="${P.branches(l)}" data-sheet data-mode="wa" data-service="${s ? s.slug : ""}" data-fab>${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></a>`;
+<a class="fab-book" href="${P.book(l)}" data-act="book-page" data-fab>${icon("whatsapp")}<span>${l === "ar" ? "احجز موعدك" : "Book now"}</span></a>`;
 }
 
 function clientData(l, extraSvc) {
