@@ -277,8 +277,8 @@ module.exports = {
 
     doctorKicker: { ar: "تعرّف على الطبيب", en: "Meet the dentist" },
     doctorBio: {
-      ar: "د. بشاي مينا هو مؤسس ومالك مركز أسنان شاين في الإسكندرية، وبيركّز في عمله على زراعة الأسنان والتركيبات الثابتة وتجميل الأسنان. رؤيته إن علاج الأسنان يبدأ بفهم المريض قبل أي إجراء: تشخيص دقيق، وشرح واضح لكل الخيارات، وخطة علاج يختار منها المريض وهو مطمّن. وهدف المركز إن كل تخصصات الأسنان تبقى في مكان واحد، بفريق متكامل وتقنيات رقمية، علشان كل مريض ياخد علاج مدروس يدوم معاه.",
-      en: "Dr. Beshay Mina is the founder and owner of Tooth Shine Dental Center in Alexandria, focusing on implant dentistry, fixed prosthodontics and cosmetic dentistry. He believes treatment starts with understanding the patient before any procedure: an accurate diagnosis, a clear explanation of every option, and a plan the patient can choose with confidence. The center's goal is to bring every dental specialty together in one place, with an integrated team and digital tools, so each patient receives well-planned treatment built to last.",
+      ar: "د. بشاي مينا هو مؤسس مركز أسنان شاين في الإسكندرية، وبيركّز في عمله على زراعة الأسنان والتركيبات الثابتة وتجميل الأسنان. رؤيته إن علاج الأسنان يبدأ بفهم المريض قبل أي إجراء: تشخيص دقيق، وشرح واضح لكل الخيارات، وخطة علاج يختار منها المريض وهو مطمّن. وهدف المركز إن كل تخصصات الأسنان تبقى في مكان واحد، بفريق متكامل وتقنيات رقمية، علشان كل مريض ياخد علاج مدروس يدوم معاه.",
+      en: "Dr. Beshay Mina is the founder of Tooth Shine Dental Center in Alexandria, focusing on implant dentistry, fixed prosthodontics and cosmetic dentistry. He believes treatment starts with understanding the patient before any procedure: an accurate diagnosis, a clear explanation of every option, and a plan the patient can choose with confidence. The center's goal is to bring every dental specialty together in one place, with an integrated team and digital tools, so each patient receives well-planned treatment built to last.",
     },
     interestsLabel: { ar: "الاهتمامات المهنية", en: "Clinical focus" },
     membershipsLabel: { ar: "العضويات المهنية", en: "Professional memberships" },

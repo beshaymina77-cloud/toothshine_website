@@ -117,7 +117,7 @@ module.exports = {
     {
       id: "beshay-mina",
       name: { ar: "د. بشاي مينا", en: "Dr. Beshay Mina" },
-      role: { ar: "مؤسس ومالك مركز أسنان شاين", en: "Founder & Owner, Tooth Shine Dental Center" },
+      role: { ar: "مؤسس مركز أسنان شاين", en: "Founder, Tooth Shine Dental Center" },
       interests: {
         ar: ["تجميل الأسنان", "التركيبات الثابتة", "زراعة الأسنان"],
         en: ["Cosmetic dentistry", "Fixed prosthodontics", "Implant dentistry"],
