@@ -529,3 +529,29 @@ document.querySelectorAll('.rv blockquote').forEach(function (q) {
   window.addEventListener("hashchange", openTarget);
   openTarget();
 })();
+
+/* ---------- Dec 11 2026: fold long home sections; "اعرف أكتر" opens them (content stays in the page for Google) ---------- */
+(function () {
+  var ar = document.documentElement.lang !== "en";
+  document.querySelectorAll(".fold-sec").forEach(function (sec) {
+    var wrap = sec.querySelector(":scope > .wrap");
+    if (!wrap) return;
+    var limit = parseInt(getComputedStyle(sec).getPropertyValue("--fold-h"), 10) || 760;
+    if (wrap.scrollHeight < limit + 220) return;
+    var bg = getComputedStyle(sec).backgroundColor;
+    if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") sec.style.setProperty("--fold-bg", bg);
+    sec.classList.add("is-folded");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-line fold-btn";
+    b.textContent = ar ? "اعرف أكتر" : "Read more";
+    b.addEventListener("click", function () { sec.classList.remove("is-folded"); b.remove(); });
+    wrap.insertAdjacentElement("afterend", b);
+    if (location.hash && sec.querySelector(location.hash)) { sec.classList.remove("is-folded"); b.remove(); }
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var tgt = document.querySelector(a.getAttribute("href")); if (!tgt) return;
+    var sec = tgt.closest(".fold-sec.is-folded"); if (!sec) return;
+    sec.classList.remove("is-folded"); var b = sec.querySelector(":scope > .fold-btn"); if (b) b.remove();
+  }, true);
+})();

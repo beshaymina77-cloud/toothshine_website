@@ -1720,3 +1720,14 @@ body { overflow-x: clip; } /* hidden turned body into a scroll box and broke the
 @media (max-width: 420px) { .header-book .hb-long, .header-book .ic { display: none; } .header-book .hb-short { display: inline; } .header-actions { gap: 6px; } .lang span { display: none; } }
 @media (min-width: 1021px) and (max-width: 1400px) { .header-book .hb-long, .header-book .ic { display: none; } .header-book .hb-short { display: inline; } }
 @media (min-width: 1021px) and (max-width: 1400px) { .header-in { gap: 12px; } .nav a { padding: 9px 8px; font-size: 14.5px; } .nav ul { gap: 0; } .lang span { display: none; } .lang { padding: 9px 10px; } }
+
+/* Dec 11 2026: calmer home — feature strip + long sections folded behind "اعرف أكتر" (content stays in the page) */
+.feat-strip { padding: 18px 0 6px; }
+.fs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.fs-list a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 16px 10px; border-radius: 18px; background: #f4f8fe; border: 1px solid rgba(1, 84, 186, .12); color: var(--navy); font: 600 14.5px/1.45 var(--font-head); text-decoration: none; height: 100%; }
+.fs-list .ic { width: 28px; height: 28px; color: var(--blue); }
+@media (max-width: 760px) { .fs-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .fs-list li { flex: 0 0 42%; scroll-snap-align: start; } }
+.fold-sec.is-folded > .wrap { max-height: var(--fold-h, 760px); overflow: hidden; position: relative; }
+.fold-sec.is-folded > .wrap::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--fold-bg, #fff)); pointer-events: none; }
+.fold-btn { display: flex; margin: 14px auto 0; }
+@media (max-width: 760px) { .fold-sec { --fold-h: 620px; } }

@@ -856,7 +856,7 @@ function homePage(l) {
     : "";
 
   const implSvc = svcOf("dental-implants");
-  const whyImplant = `<section class="section why-impl" id="why-implants"><div class="wrap">
+  const whyImplant = `<section class="section why-impl fold-sec" id="why-implants"><div class="wrap">
     ${sectionHead(t(J.whyKicker, l), t(J.whyTitle, l), t(J.whyLead, l))}
     <div class="wi-layout">
       <ol class="wi-grid">${J.whyItems.map((x, i) => `<li class="wi-card reveal" style="--d:${(i % 3) * 70}ms"><span class="wi-ic">${icon(x.icon)}</span><h3>${esc(t(x.title, l))}</h3><p>${esc(t(x.body, l))}</p></li>`).join("")}</ol>
@@ -868,7 +868,7 @@ function homePage(l) {
     </div>
   </div></section>`;
   const orthoArts = articles.filter((a) => a.service === "orthodontics");
-  const ortho = `<section class="section ortho-sig" id="clear-aligners"><div class="wrap os-grid">
+  const ortho = `<section class="section ortho-sig fold-sec" id="clear-aligners"><div class="wrap os-grid">
     <div class="os-copy reveal">
       <p class="kicker">${esc(t(J.orthoKicker, l))}</p>
       <h2>${esc(t(J.orthoTitle, l))}</h2>
@@ -883,7 +883,7 @@ function homePage(l) {
     </div>
   </div></section>`;
   const devPhoto = (biz.photos.equipment || {}).anesthesia;
-  const comfort = `<section class="section comfort-sig" id="comfort"><div class="wrap cs-grid">
+  const comfort = `<section class="section comfort-sig fold-sec" id="comfort"><div class="wrap cs-grid">
     <div class="cs-media reveal">${devPhoto ? deviceVisual(l) : `<div class="cs-art" aria-hidden="true"><span class="cs-ring"></span>${icon("pen", "cs-pen")}<span class="cs-flow"><i></i><i></i><i></i></span></div>`}</div>
     <div class="cs-copy reveal" style="--d:80ms">
       <p class="kicker">${esc(t(J.comfortKicker, l))}</p>
@@ -908,6 +908,14 @@ function homePage(l) {
     <div class="ask-direct"><a class="btn btn-light btn-lg" href="#book">${icon("whatsapp")}<span>${esc(t(J.direct, l))}</span></a><a class="hero-founder" href="#doctor"><span class="hf-label">${esc(t(H.heroFounder, l))}</span><strong>${esc(t(doc.name, l))}</strong><span class="hf-members" dir="ltr">${doc.memberships.map((m) => esc(m.abbr)).join(" · ")}</span></a></div>
   </div>
 </section>
+
+<section class="feat-strip" aria-label="${l === "ar" ? "مميزات المركز" : "Why Tooth Shine"}"><div class="wrap"><ul class="fs-list">${[
+  ["center", "كل تخصص بأخصائي", "A specialist for every field", "#doctor"],
+  ["shield", "أحدث تقنيات التعقيم", "Up-to-date sterilisation", "#why-implants"],
+  ["scanner", "تخطيط رقمي وماسح ضوئي", "Digital planning & scanner", "#digital"],
+  ["pen", "بنج إلكتروني أخف", "Gentler electronic anaesthesia", "#comfort"],
+  ["doc", "تقسيط valU وأمان وسهولة", "Instalments: valU, Aman, Souhoola", P.book(l)],
+].map(([ic, ar, en, h]) => `<li><a href="${h}">${icon(ic)}<span>${l === "ar" ? ar : en}</span></a></li>`).join("")}</ul></div></section>
 
 <section class="section doctor doctor--early" id="doctor">
   <div class="wrap doctor-grid">
@@ -938,7 +946,7 @@ function homePage(l) {
     : ""}
 </section>
 
-<section class="section signature" id="signature"><div class="wrap">
+<section class="section signature fold-sec" id="signature"><div class="wrap">
   ${sectionHead(l === "ar" ? "أهم خدماتنا" : "Our main treatments", l === "ar" ? "زراعة الأسنان وتجميل الأسنان" : "Dental implants and cosmetic dentistry", "")}
   <div class="sig-grid">${SIG.map((g) => { const c = biz.cases.find((k) => String(k.images[0].src).includes(g.case)); return `<article class="sig-card reveal">
     ${c ? `<div class="ip-pair${g.stack ? " ip-pair--stack" : ""}">${c.images.slice(0, 2).map((m, i) => `<div class="ip-pair-ph"><img src="/${esc(m.src)}" srcset="/${esc(m.src.replace(".webp", "-600.webp"))} 600w, /${esc(m.src)} 1200w" sizes="(max-width: 860px) 46vw, 300px" alt="${esc(t(c.title, l))}: ${esc(t(m.label, l))}" width="1200" height="800" loading="lazy" decoding="async"><span class="ba-tag ${i ? "ba-tag--a" : "ba-tag--b"}">${esc(t(m.label, l))}</span></div>`).join("")}</div><p class="sig-real">${icon("check")}<span>${l === "ar" ? "حالة حقيقية من المركز، بموافقة المريض" : "A real case from our centre, with the patient's consent"}</span></p>` : ""}
@@ -962,9 +970,12 @@ function homePage(l) {
 
 ${cases}
 
+${reviews}
+${testimonials}
+
 ${whyImplant}
 
-<section class="section digital" id="digital">
+<section class="section digital fold-sec" id="digital">
   <div class="wrap">
     ${sectionHead(t(J.digitalKicker, l), t(J.digitalTitle, l), t(J.digitalLead, l))}
     <ol class="dg-steps">${J.digitalSteps.map((x, i) => `<li class="reveal" style="--d:${i * 70}ms"><span class="dg-n">${i + 1}</span>${icon(x.icon)}<strong>${esc(t(x.title, l))}</strong><span>${esc(t(x.body, l))}</span></li>`).join("")}</ol>
@@ -975,11 +986,9 @@ ${whyImplant}
 ${comfort}
 
 
-${reviews}
-${testimonials}
 ${latestVideos}
 
-<section class="section services-sec" id="services">
+<section class="section services-sec fold-sec" id="services">
   <div class="wrap">
     ${sectionHead(t(H.servicesKicker, l), t(H.servicesTitle, l), t(H.servicesLead, l), "s-head--split")}
     <div class="svc-tabs reveal" data-tabs>
