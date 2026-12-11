@@ -968,6 +968,8 @@ function homePage(l) {
   </div>
 </section>
 
+${latestVideos}
+
 ${cases}
 
 ${reviews}
@@ -986,7 +988,6 @@ ${whyImplant}
 ${comfort}
 
 
-${latestVideos}
 
 <section class="section services-sec fold-sec" id="services">
   <div class="wrap">
@@ -1765,7 +1766,7 @@ const BK = {
   title: { ar: "احجز موعدك في مركز أسنان شاين – سبورتنج والعجمي", en: "Book your appointment at Tooth Shine – Sporting & Agami" },
   meta: { ar: "احجز كشف أسنان في مركز أسنان شاين بالإسكندرية في 3 خطوات: اختار الفرع والخدمة والميعاد المناسب، والفرع يأكد لك على واتساب. فرع سبورتنج وفرع العجمي الكيلو 21.", en: "Book a dental visit at Tooth Shine, Alexandria, in 3 steps: choose the branch, service and preferred time, and the branch confirms on WhatsApp. Sporting and Agami Km 21 branches." },
   h1: { ar: "احجز موعدك", en: "Book your appointment" },
-  lead: { ar: "3 خطوات بسيطة، من غير حساب ولا كلمة سر. الطلب بيروح لواتساب الفرع اللي تختاره، والفرع بيرد عليك يأكد الميعاد.", en: "Three simple steps, no account or password. Your request goes to the WhatsApp of the branch you choose, and the branch replies to confirm." },
+  lead: { ar: "اختار الفرع والخدمة والميعاد المناسب ليك، وفريق الفرع هيتواصل معاك على واتساب لتأكيد الحجز.", en: "Choose your branch, service and preferred time, and the branch team will contact you on WhatsApp to confirm your booking." },
   steps: [
     { ar: "اختار الفرع والخدمة", en: "Choose branch and service", d: { ar: "سبورتنج أو العجمي. مش متأكد من الخدمة؟ اختار «كشف وتشخيص».", en: "Sporting or Agami. Not sure which service? Choose check-up." } },
     { ar: "اختار الميعاد المناسب واكتب بياناتك", en: "Pick a time and add your details", d: { ar: "اليوم والوقت اللي يناسبوك، واسمك ورقم موبايلك.", en: "Your preferred day and time, your name and mobile." } },
@@ -1774,7 +1775,7 @@ const BK = {
   visitTitle: { ar: "في أول زيارة هيحصل إيه؟", en: "What happens at your first visit?" },
   visit: [
     { ar: "كشف كامل على الأسنان واللثة، وأشعة لو الحالة محتاجة.", en: "A full check of teeth and gums, with X-rays if needed." },
-    { ar: "د. بشاي أو الأخصائي بيشرحلك حالتك بلغة بسيطة، والاختيارات المتاحة.", en: "Dr. Beshay or the specialist explains your case in plain language and the available options." },
+    { ar: "د. بشاي أو الأخصائي بيشرحلك حالتك والاختيارات المتاحة.", en: "Dr. Beshay or the specialist explains your condition and the available options." },
     { ar: "بتعرف خطة العلاج وتكلفة كل اختيار قبل ما تبدأ أي علاج، وتقرر براحتك.", en: "You get the plan and the cost of each option before any treatment, and decide in your own time." },
     { ar: "تقدر تقسّط من خلال valU وأمان وسهولة، والتفاصيل بتتوضح في الفرع.", en: "Instalments are available through valU, Aman and Souhoola; details at the branch." },
   ],
@@ -1782,7 +1783,6 @@ const BK = {
   contactTitle: { ar: "تفضّل تكلّمنا على طول؟", en: "Prefer to talk to us directly?" },
   faqTitle: { ar: "أسئلة عن الحجز", en: "Booking questions" },
   faqs: [
-    { q: { ar: "محتاج أعمل حساب أو كلمة سر؟", en: "Do I need an account or password?" }, a: { ar: "لأ. بتكتب اسمك ورقمك بس، والطلب بيتبعت على واتساب الفرع.", en: "No. Just your name and number; the request goes to the branch on WhatsApp." } },
     { q: { ar: "إيه اللي بيحصل بعد ما أبعت الطلب؟", en: "What happens after I send the request?" }, a: { ar: "واتساب بيفتح برسالة جاهزة فيها بياناتك، تبعتها، والفرع بيرد عليك يأكد أقرب ميعاد متاح. الميعاد مش بيتأكد إلا بعد رد الفرع.", en: "WhatsApp opens with a ready message containing your details; send it and the branch replies to confirm the nearest available slot. The appointment is confirmed only once the branch replies." } },
     { q: { ar: "المواعيد بالحجز المسبق؟", en: "Do I need to book in advance?" }, a: { ar: "أيوه، المواعيد بالحجز المسبق علشان ميبقاش فيه انتظار. ولو عندك ألم شديد قولّنا في الرسالة.", en: "Yes, visits are by appointment to avoid waiting. If you are in severe pain, say so in your message." } },
     { q: { ar: "مواعيد الفروع إيه؟", en: "What are the branch hours?" }, a: { ar: "سبورتنج: من السبت للخميس من 2 الضهر لـ 10 بالليل، والجمعة إجازة. العجمي: من السبت للخميس من 12 الضهر لـ 11 بالليل، والجمعة من 2 لـ 8 بالليل.", en: "Sporting: Saturday–Thursday 2 PM–10 PM, closed Friday. Agami: Saturday–Thursday 12 PM–11 PM, Friday 2 PM–8 PM." } },
