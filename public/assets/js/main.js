@@ -236,7 +236,8 @@ document.querySelectorAll('.rv blockquote').forEach(function (q) {
     var br = f.querySelector("input[name=branch]:checked");
     if (!br) return;
     var text = (window.tsWaSource ? window.tsWaSource(svc ? svc.value : "") + "\n" : "") + tpl.replace("{name}", name).replace("{phone}", phone)
-      .replace("{service}", svc ? svc.value : "").replace("{branch}", br.getAttribute("data-name"));
+      .replace("{service}", svc ? svc.value : "").replace("{branch}", br.getAttribute("data-name"))
+      .replace("{when}", [f.querySelector("input[name=day]:checked"), f.querySelector("input[name=period]:checked")].filter(Boolean).map(function (x) { return x.value; }).join("، "));
     if (window.dataLayer) window.dataLayer.push({ event: "booking_whatsapp", service: svc && svc.value, branch: br.getAttribute("data-name") });
     if (typeof window.tsTrack === "function") window.tsTrack("booking_click", { method: "whatsapp", branch: br.getAttribute("data-name"), placement: "booking_form" });
     if (window.tsConv) window.tsConv();

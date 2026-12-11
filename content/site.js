@@ -148,9 +148,15 @@ module.exports = {
       privacy: { ar: "البيانات بتتبعت من موبايلك لواتساب الفرع مباشرة، ومش بتتسجل على الموقع.", en: "Your details go from your phone straight to the branch's WhatsApp; nothing is stored on this website." },
       errName: { ar: "اكتب اسمك", en: "Please enter your name" },
       errPhone: { ar: "اكتب رقم موبايل صحيح", en: "Please enter a valid mobile number" },
+      pageLink: { ar: "صفحة الحجز: الخطوات والأسئلة الشائعة", en: "Booking page: steps and FAQs" },
+      day: { ar: "اليوم المناسب ليك", en: "Preferred day" },
+      days: [{ ar: "أقرب ميعاد", en: "Earliest available" }, { ar: "النهارده", en: "Today" }, { ar: "بكرة", en: "Tomorrow" }, { ar: "خلال الأسبوع", en: "This week" }],
+      period: { ar: "الوقت المناسب", en: "Preferred time" },
+      periods: [{ ar: "أي وقت", en: "Any time" }, { ar: "بعد الضهر", en: "Afternoon" }, { ar: "بالليل", en: "Evening" }],
+      whenNote: { ar: "ده الميعاد اللي يناسبك، والفرع هيرد عليك على واتساب يأكد أقرب ميعاد متاح.", en: "This is your preference; the branch replies on WhatsApp to confirm the nearest available slot." },
       msg: {
-        ar: "مرحبًا، أنا {name}، ورقمي {phone}.\nعايز أحجز موعد: {service}\nالفرع: {branch}",
-        en: "Hello, my name is {name} and my number is {phone}.\nI'd like to book: {service}\nBranch: {branch}",
+        ar: "مرحبًا، أنا {name}، ورقمي {phone}.\nعايز أحجز موعد: {service}\nالفرع: {branch}\nالميعاد المناسب ليا: {when}",
+        en: "Hello, my name is {name} and my number is {phone}.\nI'd like to book: {service}\nBranch: {branch}\nPreferred time: {when}",
       },
       options: [
         { id: "exam", ar: "كشف وتشخيص", en: "Check-up & diagnosis" },

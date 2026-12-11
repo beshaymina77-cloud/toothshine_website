@@ -44,6 +44,7 @@ const P = {
   doctor: (l) => `${prefix(l)}/doctor/`,
   cases: (l) => `${prefix(l)}/cases/`,
   expat: (l) => `${prefix(l)}/dental-implants-egypt/`,
+  book: (l) => `${prefix(l)}/book/`,
 };
 const abs = (p) => biz.siteUrl.replace(/\/$/, "") + p;
 const featured = services.filter((s) => s.featured).sort((a, b) => (a.rank || 99) - (b.rank || 99));
@@ -738,6 +739,23 @@ const SIG = [
     tags: [{ ar: "فينير E.max", en: "E.max veneers" }, { ar: "فينير كومبوزيت", en: "Composite veneers" }, { ar: "تبييض", en: "Whitening" }, { ar: "تركيبات زيركونيا", en: "Zirconia crowns" }],
     cta: { ar: "احجز استشارة تجميل", en: "Book a cosmetic consultation" }, more: { ar: "صفحة تجميل الأسنان", en: "Cosmetic dentistry page" } },
 ];
+function bookForm(l, opts = {}) {
+  const H = site.home;
+  return `<form class="book-card reveal" data-book novalidate>
+    <div class="book-head"><p class="kicker">${esc(t(H.book.kicker, l))}</p><h2>${esc(t(H.book.title, l))}</h2><p>${esc(t(H.book.lead, l))}</p>${opts.page ? "" : `<p class="book-more"><a href="${P.book(l)}">${esc(t(H.book.pageLink, l))}${icon("arrow", "flip")}</a></p>`}<p class="appt-note appt-note--sm">${icon("clock")}<span>${esc(t(H.apptNote, l))}</span></p></div>
+    <fieldset class="book-field"><legend>${esc(t(H.book.service, l))}</legend><div class="chips-pick">${H.book.options.map((o, i) => `<label><input type="radio" name="service" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div></fieldset>
+    <fieldset class="book-field"><legend>${esc(t(H.book.branch, l))}</legend><div class="chips-pick">${biz.branches.filter((x) => x.whatsapp).map((x, i) => `<label><input type="radio" name="branch" value="${esc(x.whatsapp)}" data-name="${esc(t(x.name, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(x.name, l))}</span></label>`).join("")}</div></fieldset>
+    <fieldset class="book-field"><legend>${esc(t(H.book.day, l))}</legend><div class="chips-pick">${H.book.days.map((o, i) => `<label><input type="radio" name="day" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div></fieldset>
+    <fieldset class="book-field"><legend>${esc(t(H.book.period, l))}</legend><div class="chips-pick">${H.book.periods.map((o, i) => `<label><input type="radio" name="period" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div><p class="book-note">${esc(t(H.book.whenNote, l))}</p></fieldset>
+    <div class="book-inputs">
+      <label class="book-in"><span>${esc(t(H.book.name, l))}</span><input type="text" name="name" autocomplete="name" required maxlength="60"><em class="book-err">${esc(t(H.book.errName, l))}</em></label>
+      <label class="book-in"><span>${esc(t(H.book.phone, l))}</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01x xxxx xxxx" required maxlength="20"><em class="book-err">${esc(t(H.book.errPhone, l))}</em></label>
+    </div>
+    <button class="btn btn-primary btn-lg book-submit" type="submit">${icon("whatsapp")}<span>${esc(t(H.book.submit, l))}</span></button>
+    <p class="book-privacy">${icon("shield")}<span>${esc(t(H.book.privacy, l))}</span></p>
+    <script type="application/json" data-book-msg>${JSON.stringify(t(H.book.msg, l)).replace(/</g, "\\u003c")}</script>
+  </form>`;
+}
 function homePage(l) {
   const H = site.home;
   const doc = biz.team[0];
@@ -1010,18 +1028,7 @@ ${ortho}
 ${offers}
 
 <section class="book-sec" id="book"><div class="wrap">
-  <form class="book-card reveal" data-book novalidate>
-    <div class="book-head"><p class="kicker">${esc(t(H.book.kicker, l))}</p><h2>${esc(t(H.book.title, l))}</h2><p>${esc(t(H.book.lead, l))}</p><p class="appt-note appt-note--sm">${icon("clock")}<span>${esc(t(H.apptNote, l))}</span></p></div>
-    <fieldset class="book-field"><legend>${esc(t(H.book.service, l))}</legend><div class="chips-pick">${H.book.options.map((o, i) => `<label><input type="radio" name="service" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div></fieldset>
-    <fieldset class="book-field"><legend>${esc(t(H.book.branch, l))}</legend><div class="chips-pick">${biz.branches.filter((x) => x.whatsapp).map((x, i) => `<label><input type="radio" name="branch" value="${esc(x.whatsapp)}" data-name="${esc(t(x.name, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(x.name, l))}</span></label>`).join("")}</div></fieldset>
-    <div class="book-inputs">
-      <label class="book-in"><span>${esc(t(H.book.name, l))}</span><input type="text" name="name" autocomplete="name" required maxlength="60"><em class="book-err">${esc(t(H.book.errName, l))}</em></label>
-      <label class="book-in"><span>${esc(t(H.book.phone, l))}</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01x xxxx xxxx" required maxlength="20"><em class="book-err">${esc(t(H.book.errPhone, l))}</em></label>
-    </div>
-    <button class="btn btn-primary btn-lg book-submit" type="submit">${icon("whatsapp")}<span>${esc(t(H.book.submit, l))}</span></button>
-    <p class="book-privacy">${icon("shield")}<span>${esc(t(H.book.privacy, l))}</span></p>
-    <script type="application/json" data-book-msg>${JSON.stringify(t(H.book.msg, l)).replace(/</g, "\\u003c")}</script>
-  </form>
+  ${bookForm(l)}
 </div></section>
 
 <section class="section branches-sec" id="branches">
@@ -1744,6 +1751,59 @@ ${ctaBand(l, svc)}`;
   return layout(l, { page: "article", title: `${t(a.title, l)} | ${t(biz.brand.name, l)}`, desc: t(a.excerpt, l), pathAr: P.article("ar", a.slug), pathEn: P.article("en", a.slug), jsonld: [crumbLD(crumbs), ld, ...vb.ld, ...artFaq(l, a)] }, body, svc);
 }
 
+/* ---------- Dec 11 2026: dedicated booking page /book/ (doctor asked for the best booking features; adapted, not copied) ---------- */
+const BK = {
+  title: { ar: "احجز موعدك في مركز أسنان شاين – سبورتنج والعجمي", en: "Book your appointment at Tooth Shine – Sporting & Agami" },
+  meta: { ar: "احجز كشف أسنان في مركز أسنان شاين بالإسكندرية في 3 خطوات: اختار الفرع والخدمة والميعاد المناسب، والفرع يأكد لك على واتساب. فرع سبورتنج وفرع العجمي الكيلو 21.", en: "Book a dental visit at Tooth Shine, Alexandria, in 3 steps: choose the branch, service and preferred time, and the branch confirms on WhatsApp. Sporting and Agami Km 21 branches." },
+  h1: { ar: "احجز موعدك", en: "Book your appointment" },
+  lead: { ar: "3 خطوات بسيطة، من غير حساب ولا كلمة سر. الطلب بيروح لواتساب الفرع اللي تختاره، والفرع بيرد عليك يأكد الميعاد.", en: "Three simple steps, no account or password. Your request goes to the WhatsApp of the branch you choose, and the branch replies to confirm." },
+  steps: [
+    { ar: "اختار الفرع والخدمة", en: "Choose branch and service", d: { ar: "سبورتنج أو العجمي. مش متأكد من الخدمة؟ اختار «كشف وتشخيص».", en: "Sporting or Agami. Not sure which service? Choose check-up." } },
+    { ar: "اختار الميعاد المناسب واكتب بياناتك", en: "Pick a time and add your details", d: { ar: "اليوم والوقت اللي يناسبوك، واسمك ورقم موبايلك.", en: "Your preferred day and time, your name and mobile." } },
+    { ar: "الفرع يأكد لك على واتساب", en: "The branch confirms on WhatsApp", d: { ar: "بنرد عليك بأقرب ميعاد متاح ونأكده معاك.", en: "We reply with the nearest available slot and confirm it with you." } },
+  ],
+  visitTitle: { ar: "في أول زيارة هيحصل إيه؟", en: "What happens at your first visit?" },
+  visit: [
+    { ar: "كشف كامل على الأسنان واللثة، وأشعة لو الحالة محتاجة.", en: "A full check of teeth and gums, with X-rays if needed." },
+    { ar: "د. بشاي أو الأخصائي بيشرحلك حالتك بلغة بسيطة، والاختيارات المتاحة.", en: "Dr. Beshay or the specialist explains your case in plain language and the available options." },
+    { ar: "بتعرف خطة العلاج وتكلفة كل اختيار قبل ما تبدأ أي علاج، وتقرر براحتك.", en: "You get the plan and the cost of each option before any treatment, and decide in your own time." },
+    { ar: "تقدر تقسّط من خلال valU وأمان وسهولة، والتفاصيل بتتوضح في الفرع.", en: "Instalments are available through valU, Aman and Souhoola; details at the branch." },
+  ],
+  reviewsTitle: { ar: "قبل ما تحجز: آراء مرضانا على Google", en: "Before you book: our patients on Google" },
+  contactTitle: { ar: "تفضّل تكلّمنا على طول؟", en: "Prefer to talk to us directly?" },
+  faqTitle: { ar: "أسئلة عن الحجز", en: "Booking questions" },
+  faqs: [
+    { q: { ar: "محتاج أعمل حساب أو كلمة سر؟", en: "Do I need an account or password?" }, a: { ar: "لأ. بتكتب اسمك ورقمك بس، والطلب بيتبعت على واتساب الفرع.", en: "No. Just your name and number; the request goes to the branch on WhatsApp." } },
+    { q: { ar: "إيه اللي بيحصل بعد ما أبعت الطلب؟", en: "What happens after I send the request?" }, a: { ar: "واتساب بيفتح برسالة جاهزة فيها بياناتك، تبعتها، والفرع بيرد عليك يأكد أقرب ميعاد متاح. الميعاد مش بيتأكد إلا بعد رد الفرع.", en: "WhatsApp opens with a ready message containing your details; send it and the branch replies to confirm the nearest available slot. The appointment is confirmed only once the branch replies." } },
+    { q: { ar: "المواعيد بالحجز المسبق؟", en: "Do I need to book in advance?" }, a: { ar: "أيوه، المواعيد بالحجز المسبق علشان ميبقاش فيه انتظار. ولو عندك ألم شديد قولّنا في الرسالة.", en: "Yes, visits are by appointment to avoid waiting. If you are in severe pain, say so in your message." } },
+    { q: { ar: "مواعيد الفروع إيه؟", en: "What are the branch hours?" }, a: { ar: "سبورتنج: من السبت للخميس من 2 الضهر لـ 10 بالليل، والجمعة إجازة. العجمي: من السبت للخميس من 12 الضهر لـ 11 بالليل، والجمعة من 2 لـ 8 بالليل.", en: "Sporting: Saturday–Thursday 2 PM–10 PM, closed Friday. Agami: Saturday–Thursday 12 PM–11 PM, Friday 2 PM–8 PM." } },
+    { q: { ar: "إيه طرق الدفع؟ وفيه تقسيط؟", en: "How can I pay? Are instalments available?" }, a: { ar: "نقدًا أو بالفيزا، والتقسيط متاح من خلال valU وأمان وسهولة. تفاصيل وشروط التقسيط بنوضحها لك في الفرع.", en: "Cash or Visa card, and instalments through valU, Aman and Souhoola. We explain the details and conditions at the branch." } },
+    { q: { ar: "مش عارف محتاج أنهي خدمة، أعمل إيه؟", en: "I don't know which service I need. What should I choose?" }, a: { ar: "اختار «كشف وتشخيص»، والدكتور هيحدد اللي محتاجه بعد الكشف.", en: "Choose check-up and diagnosis; the dentist decides what you need after the examination." } },
+    { q: { ar: "بياناتي بتتحفظ على الموقع؟", en: "Are my details stored on the website?" }, a: { ar: "لأ. البيانات بتتبعت من موبايلك لواتساب الفرع مباشرة، ومش بتتسجل على الموقع. ومتبعتش صور أشعة أو تفاصيل طبية في أول رسالة.", en: "No. Your details go from your phone straight to the branch's WhatsApp and are not stored on the site. Please don't send X-rays or medical details in the first message." } },
+  ],
+};
+function bookPage(l) {
+  const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(BK.h1, l), P.book(l)]];
+  const revs = ((biz.googleReviews || {}).items || []).filter((r) => !r.noStars && String(r.text).length > 90).slice(0, 3);
+  const body = `${pageHero(l, crumbs, t(BK.h1, l), t(BK.lead, l))}
+<section class="section bk-steps-sec"><div class="wrap">
+  <ol class="bk-steps reveal">${BK.steps.map((x, i) => `<li><span class="bk-num">${i + 1}</span><strong>${esc(t(x, l))}</strong><small>${esc(t(x.d, l))}</small></li>`).join("")}</ol>
+</div></section>
+<section class="book-sec book-sec--page" id="book"><div class="wrap">
+  ${bookForm(l, { page: true })}
+</div></section>
+<section class="section"><div class="wrap bk-grid">
+  <div class="bk-visit reveal"><h2>${esc(t(BK.visitTitle, l))}</h2><ul class="ticks">${BK.visit.map((x) => `<li>${icon("check")}<span>${esc(t(x, l))}</span></li>`).join("")}</ul>
+    <p><a href="${P.doctor(l)}">${l === "ar" ? "اعرف أكتر عن د. بشاي مينا" : "More about Dr. Beshay Mina"}${icon("arrow", "flip")}</a></p></div>
+  <div class="bk-contact reveal"><h2>${esc(t(BK.contactTitle, l))}</h2>${biz.branches.map((b) => `<div class="aside-branch"><div class="ab-name"><strong>${esc(t(b.name, l))}</strong><small>${esc(t(b.hours, l))}</small></div><div class="ab-actions">${btnWA(l, b, null, "btn-sm")}${btnCall(l, b, "btn-sm")}${btnMap(l, b, "btn-sm")}</div></div>`).join("")}</div>
+</div></section>
+${revs.length ? `<section class="section reviews-sec"><div class="wrap"><h2 class="sub-title">${esc(t(BK.reviewsTitle, l))}</h2><div class="svc-rv-grid">${revs.map((r) => reviewCard(l, r)).join("")}</div></div></section>` : ""}
+<section class="section faq-sec"><div class="wrap bk-faq"><h2 class="sub-title">${esc(t(BK.faqTitle, l))}</h2>
+  ${faqList(l, BK.faqs, "bk")}
+</div></section>`;
+  return layout(l, { page: "book", title: t(BK.title, l), desc: t(BK.meta, l), pathAr: P.book("ar"), pathEn: P.book("en"), jsonld: [crumbLD(crumbs), faqLD(l, BK.faqs)] }, body, null);
+}
+
 function notFound() {
   const l = "ar";
   const body = `<section class="page-hero nf"><div class="wrap">
@@ -1795,12 +1855,13 @@ for (const l of LANGS) {
   for (const s of services) write(P.service(l, s.slug), servicePage(l, s));
   for (const pg of LP.pages) write(PLP(l, pg.slug), lpPage(l, pg));
   write(P.doctor(l), doctorPage(l));
+  write(P.book(l), bookPage(l));
   write(P.cases(l), casesPage(l));
   write(P.expat(l), expatPage(l));
 }
 write("404.html", notFound());
 
-urls.push(["home"], ["services"], ["branches"], ...biz.branches.filter((b) => site.branchPages && site.branchPages.enabled && site.branchPages[b.id]).map((b) => ["branch", b.id]), ["articles"], ["doctor"], ["cases"], ["expat"], ...services.map((s) => ["service", s.slug]), ...articles.map((a) => ["article", a.slug]));
+urls.push(["home"], ["services"], ["branches"], ...biz.branches.filter((b) => site.branchPages && site.branchPages.enabled && site.branchPages[b.id]).map((b) => ["branch", b.id]), ["articles"], ["doctor"], ["book"], ["cases"], ["expat"], ...services.map((s) => ["service", s.slug]), ...articles.map((a) => ["article", a.slug]));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
