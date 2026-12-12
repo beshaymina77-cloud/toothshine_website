@@ -946,7 +946,7 @@ function homePage(l) {
     : ""}
 </section>
 
-<section class="section signature fold-sec" id="signature"><div class="wrap">
+<section class="section signature" id="signature"><div class="wrap">
   ${sectionHead(l === "ar" ? "أهم خدماتنا" : "Our main treatments", l === "ar" ? "زراعة الأسنان وتجميل الأسنان" : "Dental implants and cosmetic dentistry", "")}
   <div class="sig-grid">${SIG.map((g) => { const c = biz.cases.find((k) => String(k.images[0].src).includes(g.case)); return `<article class="sig-card reveal">
     ${c ? `<div class="ip-pair${g.stack ? " ip-pair--stack" : ""}">${c.images.slice(0, 2).map((m, i) => `<div class="ip-pair-ph"><img src="/${esc(m.src)}" srcset="/${esc(m.src.replace(".webp", "-600.webp"))} 600w, /${esc(m.src)} 1200w" sizes="(max-width: 860px) 46vw, 300px" alt="${esc(t(c.title, l))}: ${esc(t(m.label, l))}" width="1200" height="800" loading="lazy" decoding="async"><span class="ba-tag ${i ? "ba-tag--a" : "ba-tag--b"}">${esc(t(m.label, l))}</span></div>`).join("")}</div><p class="sig-real">${icon("check")}<span>${l === "ar" ? "حالة حقيقية من المركز، بموافقة المريض" : "A real case from our centre, with the patient's consent"}</span></p>` : ""}
