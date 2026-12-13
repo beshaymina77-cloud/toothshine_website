@@ -18,8 +18,8 @@ module.exports = {
     bioTitle: S("نبذة عن د. بشاي", "About Dr. Beshay"),
     bio: [
       S(
-        "د. بشاي مينا هو مؤسس ومالك مركز أسنان شاين في الإسكندرية، والمركز ليه فرعين في سبورتنج والعجمي. اهتمامه الأساسي زراعة الأسنان والتركيبات الثابتة وتجميل الأسنان.",
-        "Dr. Beshay Mina is the founder and owner of Tooth Shine Dental Center in Alexandria, with branches in Sporting and Agami. His main interests are implant dentistry, fixed prosthodontics and cosmetic dentistry."
+        "د. بشاي مينا هو مؤسس مركز أسنان شاين في الإسكندرية، والمركز ليه فرعين في سبورتنج والعجمي. اهتمامه الأساسي زراعة الأسنان والتركيبات الثابتة وتجميل الأسنان.",
+        "Dr. Beshay Mina is the founder of Tooth Shine Dental Center in Alexandria, with branches in Sporting and Agami. His main interests are implant dentistry, fixed prosthodontics and cosmetic dentistry."
       ),
       S(
         "د. بشاي عضو في الفريق الدولي لزراعة الأسنان (ITI) وعضو في الجمعية المصرية لزراعة الأسنان. في الزراعة بيبدأ بالتخطيط الرقمي: أشعة مقطعية وماسح ضوئي داخل الفم، وبيحدد شكل السنة النهائية الأول، وبعدين مكان الزرعة. وفي الحالات المناسبة بيستخدم الدليل الجراحي والزراعة بدون شق والزراعة الفورية.",

@@ -160,6 +160,22 @@
     if (tabs.length) select(tabs[0]);
   });
 
+  /* ---------- latest videos: load Instagram's official embed script only when the section is near ---------- */
+  var igBox = $("[data-ig-embeds]");
+  if (igBox) {
+    var igLoad = function () {
+      if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+      var sc = doc.createElement("script");
+      sc.src = "https://www.instagram.com/embed.js";
+      sc.async = true;
+      doc.body.appendChild(sc);
+    };
+    if ("IntersectionObserver" in window) {
+      var igIo = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { igIo.disconnect(); igLoad(); } }, { rootMargin: "600px 0px" });
+      igIo.observe(igBox);
+    } else igLoad();
+  }
+
   /* ---------- carousels ---------- */
   $$("[data-carousel]").forEach(function (c) {
     var track = $(".car-track", c);
@@ -220,7 +236,8 @@ document.querySelectorAll('.rv blockquote').forEach(function (q) {
     var br = f.querySelector("input[name=branch]:checked");
     if (!br) return;
     var text = (window.tsWaSource ? window.tsWaSource(svc ? svc.value : "") + "\n" : "") + tpl.replace("{name}", name).replace("{phone}", phone)
-      .replace("{service}", svc ? svc.value : "").replace("{branch}", br.getAttribute("data-name"));
+      .replace("{service}", svc ? svc.value : "").replace("{branch}", br.getAttribute("data-name"))
+      .replace("{when}", [f.querySelector("input[name=day]:checked"), f.querySelector("input[name=period]:checked")].filter(Boolean).map(function (x) { return x.value; }).join("، "));
     if (window.dataLayer) window.dataLayer.push({ event: "booking_whatsapp", service: svc && svc.value, branch: br.getAttribute("data-name") });
     if (typeof window.tsTrack === "function") window.tsTrack("booking_click", { method: "whatsapp", branch: br.getAttribute("data-name"), placement: "booking_form" });
     if (window.tsConv) window.tsConv();
@@ -511,4 +528,30 @@ document.querySelectorAll('.rv blockquote').forEach(function (q) {
   }
   window.addEventListener("hashchange", openTarget);
   openTarget();
+})();
+
+/* ---------- Dec 11 2026: fold long home sections; "اعرف أكتر" opens them (content stays in the page for Google) ---------- */
+(function () {
+  var ar = document.documentElement.lang !== "en";
+  document.querySelectorAll(".fold-sec").forEach(function (sec) {
+    var wrap = sec.querySelector(":scope > .wrap");
+    if (!wrap) return;
+    var limit = parseInt(getComputedStyle(sec).getPropertyValue("--fold-h"), 10) || 760;
+    if (wrap.scrollHeight < limit + 220) return;
+    var bg = getComputedStyle(sec).backgroundColor;
+    if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") sec.style.setProperty("--fold-bg", bg);
+    sec.classList.add("is-folded");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-line fold-btn";
+    b.textContent = ar ? "اعرف أكتر" : "Read more";
+    b.addEventListener("click", function () { sec.classList.remove("is-folded"); b.remove(); });
+    wrap.insertAdjacentElement("afterend", b);
+    if (location.hash && sec.querySelector(location.hash)) { sec.classList.remove("is-folded"); b.remove(); }
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var tgt = document.querySelector(a.getAttribute("href")); if (!tgt) return;
+    var sec = tgt.closest(".fold-sec.is-folded"); if (!sec) return;
+    sec.classList.remove("is-folded"); var b = sec.querySelector(":scope > .fold-btn"); if (b) b.remove();
+  }, true);
 })();

@@ -117,7 +117,7 @@ module.exports = {
     {
       id: "beshay-mina",
       name: { ar: "د. بشاي مينا", en: "Dr. Beshay Mina" },
-      role: { ar: "مؤسس ومالك مركز أسنان شاين", en: "Founder & Owner, Tooth Shine Dental Center" },
+      role: { ar: "مؤسس مركز أسنان شاين", en: "Founder, Tooth Shine Dental Center" },
       interests: {
         ar: ["تجميل الأسنان", "التركيبات الثابتة", "زراعة الأسنان"],
         en: ["Cosmetic dentistry", "Fixed prosthodontics", "Implant dentistry"],
@@ -294,7 +294,7 @@ module.exports = {
     { service: "tooth-colored-fillings", title: { ar: "ترميم سنة أمامية مكسورة بالحشو التجميلي", en: "Restoring a broken front tooth with a tooth-coloured filling" },
       images: [{ src: "assets/img/cases/composite-3-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/composite-3-after.webp", label: { ar: "بعد", en: "After" } }] },
     { service: "composite-veneers", title: { ar: "فينير كومبوزيت", en: "Composite veneers" },
-      images: [{ src: "assets/img/cases/composite-veneer-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/composite-veneer-after.webp", label: { ar: "بعد", en: "After" } }] },
+      alsoIn: ["tooth-colored-fillings"], images: [{ src: "assets/img/cases/composite-veneer-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/composite-veneer-after.webp", label: { ar: "بعد", en: "After" } }] },
     { service: "teeth-whitening", title: { ar: "تبييض الأسنان في العيادة", en: "In-clinic whitening" },
       images: [{ src: "assets/img/cases/whitening-1-before.webp", label: { ar: "قبل", en: "Before" } }, { src: "assets/img/cases/whitening-1-after.webp", label: { ar: "بعد", en: "After" } }] },
     { service: "teeth-whitening", title: { ar: "تبييض الأسنان في العيادة", en: "In-clinic whitening" },
@@ -320,6 +320,15 @@ module.exports = {
        name:  { ar: "أ. سارة", en: "Sarah" },          // only with permission
        instagram: "https://www.instagram.com/reel/..." } */
   testimonials: [],
+
+  /* ---------------- LATEST VIDEOS ("آخر فيديوهاتنا") ----------------
+     Videos the doctor picked from our own Instagram / Facebook.
+     Paste the post link only (official embed, no tokens, no widgets):
+     { url: "https://www.instagram.com/reel/CODE/" }   or
+     { url: "https://www.facebook.com/reel/1234567890/" }
+     The section stays hidden while the list is empty. Newest first.
+     Videos showing patients: only with the patient's consent. */
+  latestVideos: [], // doctor (Dec 11): replace with his best videos (Sporting intro, fear of the dentist, most expensive implant, Spanish patient)
 
   /* ---------------- TRUST NUMBERS (optional) ----------------
      Shown under the homepage headline ONLY when filled.

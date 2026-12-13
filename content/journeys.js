@@ -20,6 +20,7 @@ module.exports = {
   },
   optionsLabel: { ar: "الاختيارات الممكنة", en: "Possible options" },
   caseLabel: { ar: "حالة حقيقية من العيادة", en: "A real case from the clinic" },
+  casesLabel: { ar: "حالات حقيقية من العيادة", en: "Real cases from the clinic" },
   readMore: { ar: "اعرف أكتر", en: "Learn more" },
   open3d: { ar: "افتح النموذج ثلاثي الأبعاد", en: "Open the 3D model" },
   lpLink: { ar: "صفحة مخصوصة للي بيخاف من علاج الأسنان", en: "A page for anyone nervous about dental treatment" },
@@ -68,6 +69,8 @@ module.exports = {
       fig: { src: "assets/img/illustrations/porcelain-veneer.webp", alt: { ar: "صورة توضيحية لتركيب فينير خزفي", en: "Illustration of a ceramic veneer being placed" } },
       caption: { ar: "الفينير: قشرة رفيعة على السطح الأمامي للسنة.", en: "A veneer: a thin shell on the front of the tooth." },
       caseIndex: 3,
+      // doctor (Dec 1 2026): show 3–4 real cases here, composite veneers + whitening included
+      moreCases: ["composite-veneer", "whitening-1", "rehab-1"],
     },
     {
       id: "crooked",

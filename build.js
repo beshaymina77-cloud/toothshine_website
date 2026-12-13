@@ -10,7 +10,6 @@ const ROOT = __dirname;
 const OUT = path.join(ROOT, "dist");
 const biz = require("./config/business.js");
 const site = require("./content/site.js");
-const XP = require("./content/extra-pages.js");
 // Equipment not yet confirmed by the clinic is hidden everywhere (config/business.js → features)
 const FEAT = biz.features || {};
 const hideTech = Object.keys(FEAT).filter((k) => FEAT[k] === false);
@@ -23,6 +22,7 @@ const icons = require("./src/icons.js");
 const diagrams = require("./src/diagrams.js");
 const J = require("./content/journeys.js");
 const IP = require("./content/implant-page.js");
+const XP = require("./content/extra-pages.js");
 
 const LANGS = ["ar", "en"];
 const VERSION = Date.now().toString(36);
@@ -37,11 +37,14 @@ const P = {
   home: (l) => `${prefix(l)}/`,
   services: (l) => `${prefix(l)}/services/`,
   service: (l, s) => `${prefix(l)}/services/${s}/`,
-  doctor: (l) => `${prefix(l)}/doctor/`,
   branches: (l) => `${prefix(l)}/branches/`,
   branch: (l, id) => `${prefix(l)}/branches/${id}/`,
   articles: (l) => `${prefix(l)}/articles/`,
   article: (l, s) => `${prefix(l)}/articles/${s}/`,
+  doctor: (l) => `${prefix(l)}/doctor/`,
+  cases: (l) => `${prefix(l)}/cases/`,
+  expat: (l) => `${prefix(l)}/dental-implants-egypt/`,
+  book: (l) => `${prefix(l)}/book/`,
 };
 const abs = (p) => biz.siteUrl.replace(/\/$/, "") + p;
 const featured = services.filter((s) => s.featured).sort((a, b) => (a.rank || 99) - (b.rank || 99));
@@ -180,7 +183,7 @@ function header(l, current, altHref) {
     </nav>
     <div class="header-actions">
       <a class="lang" href="${altHref}" hreflang="${l === "ar" ? "en" : "ar"}" lang="${l === "ar" ? "en" : "ar"}" data-lang-switch="${l === "ar" ? "en" : "ar"}" aria-label="${t(site.ui.langLabel, l)}">${icon("globe")}<span>${t(site.ui.langName, l)}</span></a>
-      <a class="btn btn-primary btn-sm header-book" href="${P.branches(l)}" data-sheet data-service="">${t(site.ui.book, l)}</a>
+      <a class="btn btn-primary btn-sm header-book" href="${P.book(l)}" data-act="book-page">${icon("clock")}<span class="hb-long">${l === "ar" ? "احجز موعدك" : "Book now"}</span><span class="hb-short">${l === "ar" ? "احجز" : "Book"}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu><span class="sr">${t(site.ui.menu, l)}</span>${icon("menu", "i-open")}${icon("close", "i-close")}</button>
     </div>
   </div>
@@ -225,7 +228,9 @@ function footer(l) {
       <li><a href="${P.branches(l)}">${t(n.branches, l)}</a></li>
       <li><a href="${P.home(l)}#faq">${t(n.faq, l)}</a></li>
       <li><a href="${P.articles(l)}">${t(site.ui.articlesNav, l)}</a></li>
-      <li><a href="${P.doctor(l)}">${t(n.doctor, l)}</a></li></ul></div>
+      <li><a href="${P.doctor(l)}">${t(n.doctor, l)}</a></li>
+      <li><a href="${P.cases(l)}">${t(XP.cases.h1, l)}</a></li>
+      <li><a href="${P.expat("en")}" hreflang="en" lang="en">Dental implants in Egypt (expats)</a></li></ul></div>
     ${socialLinks(l)}
   </div>
   <div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} ${esc(t(biz.brand.name, l))}. ${t(site.ui.rights, l)}.</span><span>${esc(t(biz.brand.city, l))}</span></div>
@@ -256,10 +261,10 @@ function sheet(l) {
 
 function mobileBar(l, s) {
   return `<div class="mbar" data-mbar>
-  <a class="mbar-btn mbar-wa" href="${P.branches(l)}" data-sheet data-mode="wa" data-service="${s ? s.slug : ""}">${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></a>
+  <a class="mbar-btn mbar-wa" href="${P.book(l)}" data-act="book-page">${icon("whatsapp")}<span>${l === "ar" ? "احجز موعدك" : "Book now"}</span></a>
   <a class="mbar-btn" href="${P.branches(l)}" data-sheet data-mode="call" data-service="${s ? s.slug : ""}">${icon("phone")}<span>${t(site.ui.call, l)}</span></a>
 </div>
-<a class="fab-book" href="${P.branches(l)}" data-sheet data-mode="wa" data-service="${s ? s.slug : ""}" data-fab>${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></a>`;
+<a class="fab-book" href="${P.book(l)}" data-act="book-page" data-fab>${icon("whatsapp")}<span>${l === "ar" ? "احجز موعدك" : "Book now"}</span></a>`;
 }
 
 function clientData(l, extraSvc) {
@@ -708,62 +713,6 @@ function reviewCard(l, r) {
     <blockquote lang="${r.lang || "ar"}" dir="${(r.lang || "ar") === "ar" ? "rtl" : "ltr"}">${esc(r.text)}</blockquote>
     <figcaption><span class="rv-av" aria-hidden="true">${esc(String(r.name || "?").trim().charAt(0))}</span><span><strong dir="auto">${esc(r.name)}</strong><small>${[sv ? t(sv.title, l) : "", br ? t(br.name, l) : "", r.date && l === "ar" ? r.date : ""].filter(Boolean).map(esc).join(" · ")}</small></span></figcaption></figure>`;
 }
-const DOC = biz.team[0];
-const docPerson = (l) => ({ "@type": "Person", "@id": abs("/#beshay-mina"), name: t(DOC.name, l), url: abs(P.doctor(l)), jobTitle: t(DOC.role, l), image: abs("/" + (DOC.heroPhoto || DOC.photo)), memberOf: DOC.memberships.map((m) => ({ "@type": "Organization", name: t(m, "en").replace(/^Member of (the )?/, ""), alternateName: m.abbr })) });
-function docReviews(l) {
-  const GR = biz.googleReviews || { items: [] };
-  const rv = (GR.items || []).filter((r) => !r.noStars && /بشا[يى]|beshay|bashey|bishai/i.test(r.text || "") && !/ليزر|laser/i.test(r.text || "")).slice(0, 8);
-  // doctor's request: the 3rd card is a real review that mentions the electronic anaesthesia device
-  const dev = (GR.items || []).find((r) => !r.noStars && /جهاز البنج|البنج الإلكتروني|البنج الالكتروني|بنج إلكتروني/.test(r.text || "") && !/ليزر|laser/i.test(r.text || ""));
-  if (dev) { const k = rv.indexOf(dev); if (k >= 0) rv.splice(k, 1); else rv.pop(); rv.splice(2, 0, dev); }
-  if (!rv.length) return "";
-  const bs = GR.branchSummary || {};
-  return `<section class="section"><div class="wrap"><section class="svc-reviews reveal" id="reviews"><h2>${icon("star")}${esc(l === "ar" ? "المرضى بيقولوا إيه عن د. بشاي" : "What patients say about Dr. Beshay")}</h2>
-    <div class="svc-rv-sum">${biz.branches.filter((b) => bs[b.id]).map((b) => `<a href="${GR.profiles[b.id]}" target="_blank" rel="noopener"><strong>${esc(bs[b.id].rating)}</strong><span class="stars">★★★★★</span><small>${esc(t(b.name, l))} · ${esc(t(site.home.reviewsBased, l).replace("{count}", bs[b.id].count))}</small></a>`).join("")}</div>
-    <div class="svc-rv-grid">${rv.map((r) => reviewCard(l, r)).join("")}</div>
-  </section></div></section>`;
-}
-function doctorPage(l) {
-  const D = XP.doctor;
-  const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(DOC.name, l), P.doctor(l)]];
-  const myCases = biz.cases.slice(0, 6);
-  const reviewedArts = articles.slice(0, 6);
-  const facts = [t(D.education, l), D.experienceYears ? (l === "ar" ? `${D.experienceYears} سنة خبرة` : `${D.experienceYears} years of experience`) : ""].filter(Boolean);
-  const body = `${pageHero(l, crumbs, t(DOC.name, l), t(DOC.role, l))}
-<section class="section doctor"><div class="wrap doctor-grid">
-  <div class="doc-portrait reveal">${DOC.photo ? photo(DOC.photo, t(DOC.name, l), "arch") : ""}</div>
-  <div class="doc-copy reveal">
-    <p class="kicker">${esc(t(D.kicker, l))}</p>
-    <h2>${esc(t(D.bioTitle, l))}</h2>
-    ${D.bio.map((x) => `<p>${esc(t(x, l))}</p>`).join("")}
-    ${facts.length ? `<ul class="quals">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    ${STAGING && !facts.length ? `<div class="ph-note"><strong>${l === "ar" ? "ناقص من د. بشاي:" : "Missing from Dr. Beshay:"}</strong> ${D.placeholders.map((x) => esc(t(x, l))).join(" · ")}</div>` : ""}
-    <blockquote class="doc-vision doc-vision--sm"><p>${esc(t(site.home.drVision, l))}</p><ul class="ticks doc-points">${(l === "ar" ? ["شرح واضح لكل الخيارات قبل أي إجراء", "خطة علاج تختار منها وإنت مطمّن", "كل تخصصات الأسنان في مكان واحد", "أحدث تقنيات طب الأسنان على مستوى العالم"] : ["A clear explanation of every option before any procedure", "A treatment plan you choose with confidence", "Every dental specialty under one roof", "The latest dental technology available worldwide"]).map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul><p class="hd-sign" dir="ltr" aria-hidden="true">Dr. Beshay Mina</p></blockquote>
-    <p class="mini-label">${t(site.home.membershipsLabel, l)}</p>
-    <ul class="members">${DOC.memberships.map((m) => `<li><span class="m-abbr" dir="ltr">${m.abbr}</span><span>${esc(t(m, l))}</span></li>`).join("")}</ul>
-    <p class="mini-label">${t(site.home.interestsLabel, l)}</p>
-    <ul class="chips">${DOC.interests[l].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-    ${(biz.implantSystems || []).length ? `<p class="mini-label">${esc(t(D.systemsTitle, l))}</p><ul class="chips" dir="ltr">${biz.implantSystems.map((x) => `<li>${esc(x.name)}</li>`).join("")}</ul>` : ""}
-    <div class="doc-cta">${btnSheet(l, t(site.ui.chooseBranch, l), null, "btn-primary")}<a class="btn btn-line" href="${P.service(l, "dental-implants")}">${esc(t(site.ui.nav.implants, l))}${icon("arrow", "flip")}</a></div>
-  </div>
-</div></section>
-${docReviews(l)}
-<section class="section"><div class="wrap">
-  <div class="s-head s-head--row">${sectionHead("", t(D.casesTitle, l), t(site.home.casesNote, l))}<a class="btn btn-line" href="${P.home(l)}#cases">${esc(t(D.casesAll, l))}${icon("arrow", "flip")}</a></div>
-  <div class="cases-grid">${myCases.map((c) => caseCard(l, c, true)).join("")}</div>
-</div></section>
-<section class="section related"><div class="wrap"><h2 class="sub-title">${esc(t(D.articlesTitle, l))}</h2><div class="art-grid">${reviewedArts.map((a, i) => articleCard(l, a, i % 3)).join("")}</div></div></section>
-${ctaBand(l, null)}`;
-  const ld = Object.assign({ "@context": "https://schema.org" }, docPerson(l), {
-    alternateName: t(DOC.name, l === "ar" ? "en" : "ar"),
-    description: t(D.bio[0], l),
-    knowsAbout: DOC.interests[l],
-    worksFor: { "@id": abs("/#org") },
-    workLocation: biz.branches.map((b) => ({ "@id": abs(`/#${b.id}`) })),
-    mainEntityOfPage: abs(P.doctor(l)),
-  });
-  return layout(l, { page: "doctor", title: t(D.title, l), desc: t(D.meta, l), pathAr: P.doctor("ar"), pathEn: P.doctor("en"), jsonld: [ld, crumbLD(crumbs)] }, body, null);
-}
 function serviceReviews(l, s) {
   const GR = biz.googleReviews || { items: [] };
   if (!GR.items || !GR.items.length) return "";
@@ -790,6 +739,23 @@ const SIG = [
     tags: [{ ar: "فينير E.max", en: "E.max veneers" }, { ar: "فينير كومبوزيت", en: "Composite veneers" }, { ar: "تبييض", en: "Whitening" }, { ar: "تركيبات زيركونيا", en: "Zirconia crowns" }],
     cta: { ar: "احجز استشارة تجميل", en: "Book a cosmetic consultation" }, more: { ar: "صفحة تجميل الأسنان", en: "Cosmetic dentistry page" } },
 ];
+function bookForm(l, opts = {}) {
+  const H = site.home;
+  return `<form class="book-card reveal" data-book novalidate>
+    <div class="book-head"><p class="kicker">${esc(t(H.book.kicker, l))}</p><h2>${esc(t(H.book.title, l))}</h2><p>${esc(t(H.book.lead, l))}</p>${opts.page ? "" : `<p class="book-more"><a href="${P.book(l)}">${esc(t(H.book.pageLink, l))}${icon("arrow", "flip")}</a></p>`}<p class="appt-note appt-note--sm">${icon("clock")}<span>${esc(t(H.apptNote, l))}</span></p></div>
+    <fieldset class="book-field"><legend>${esc(t(H.book.service, l))}</legend><div class="chips-pick">${H.book.options.map((o, i) => `<label><input type="radio" name="service" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div></fieldset>
+    <fieldset class="book-field"><legend>${esc(t(H.book.branch, l))}</legend><div class="chips-pick">${biz.branches.filter((x) => x.whatsapp).map((x, i) => `<label><input type="radio" name="branch" value="${esc(x.whatsapp)}" data-name="${esc(t(x.name, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(x.name, l))}</span></label>`).join("")}</div></fieldset>
+    <fieldset class="book-field"><legend>${esc(t(H.book.day, l))}</legend><div class="chips-pick">${H.book.days.map((o, i) => `<label><input type="radio" name="day" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div></fieldset>
+    <fieldset class="book-field"><legend>${esc(t(H.book.period, l))}</legend><div class="chips-pick">${H.book.periods.map((o, i) => `<label><input type="radio" name="period" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div><p class="book-note">${esc(t(H.book.whenNote, l))}</p></fieldset>
+    <div class="book-inputs">
+      <label class="book-in"><span>${esc(t(H.book.name, l))}</span><input type="text" name="name" autocomplete="name" required maxlength="60"><em class="book-err">${esc(t(H.book.errName, l))}</em></label>
+      <label class="book-in"><span>${esc(t(H.book.phone, l))}</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01x xxxx xxxx" required maxlength="20"><em class="book-err">${esc(t(H.book.errPhone, l))}</em></label>
+    </div>
+    <button class="btn btn-primary btn-lg book-submit" type="submit">${icon("whatsapp")}<span>${esc(t(H.book.submit, l))}</span></button>
+    <p class="book-privacy">${icon("shield")}<span>${esc(t(H.book.privacy, l))}</span></p>
+    <script type="application/json" data-book-msg>${JSON.stringify(t(H.book.msg, l)).replace(/</g, "\\u003c")}</script>
+  </form>`;
+}
 function homePage(l) {
   const H = site.home;
   const doc = biz.team[0];
@@ -821,6 +787,18 @@ function homePage(l) {
           .join(""),
         "car--stories"
       )}
+    </div></section>`
+    : "";
+  const LV = biz.latestVideos || [];
+  const lvItem = (v) => {
+    const u = String(v.url || "").split("?")[0];
+    if (/facebook\.com\//.test(u)) return `<div class="lv-item lv-item--fb"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=320" title="${esc(t(H.videosTitle, l))}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+    return `<div class="lv-item lv-item--ig"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a class="lv-fallback" href="${esc(u)}" target="_blank" rel="noopener">${icon("instagram")}<span>${t(H.videosOpen, l)}</span></a></blockquote></div>`;
+  };
+  const latestVideos = LV.length
+    ? `<section class="section latest-videos" id="videos"><div class="wrap">${sectionHead(t(H.videosKicker, l), t(H.videosTitle, l), t(H.videosNote, l))}
+      <div class="lv-grid reveal"${LV.some((v) => /instagram\.com\//.test(v.url)) ? " data-ig-embeds" : ""}>${LV.map(lvItem).join("")}</div>
+      <div class="lv-more">${biz.social.instagram ? `<a class="btn btn-line btn-sm" href="${biz.social.instagram}" target="_blank" rel="noopener">${icon("instagram")}<span>${t(H.videosFollow, l)}</span></a>` : ""}${biz.social.facebook ? `<a class="btn btn-line btn-sm" href="${biz.social.facebook}" target="_blank" rel="noopener">${icon("facebook")}<span>${t(H.videosFollowFb, l)}</span></a>` : ""}</div>
     </div></section>`
     : "";
   const GR = biz.googleReviews || { items: [], profiles: {}, summary: {} };
@@ -878,7 +856,7 @@ function homePage(l) {
     : "";
 
   const implSvc = svcOf("dental-implants");
-  const whyImplant = `<section class="section why-impl" id="why-implants"><div class="wrap">
+  const whyImplant = `<section class="section why-impl fold-sec" id="why-implants"><div class="wrap">
     ${sectionHead(t(J.whyKicker, l), t(J.whyTitle, l), t(J.whyLead, l))}
     <div class="wi-layout">
       <ol class="wi-grid">${J.whyItems.map((x, i) => `<li class="wi-card reveal" style="--d:${(i % 3) * 70}ms"><span class="wi-ic">${icon(x.icon)}</span><h3>${esc(t(x.title, l))}</h3><p>${esc(t(x.body, l))}</p></li>`).join("")}</ol>
@@ -890,7 +868,7 @@ function homePage(l) {
     </div>
   </div></section>`;
   const orthoArts = articles.filter((a) => a.service === "orthodontics");
-  const ortho = `<section class="section ortho-sig" id="clear-aligners"><div class="wrap os-grid">
+  const ortho = `<section class="section ortho-sig fold-sec" id="clear-aligners"><div class="wrap os-grid">
     <div class="os-copy reveal">
       <p class="kicker">${esc(t(J.orthoKicker, l))}</p>
       <h2>${esc(t(J.orthoTitle, l))}</h2>
@@ -905,7 +883,7 @@ function homePage(l) {
     </div>
   </div></section>`;
   const devPhoto = (biz.photos.equipment || {}).anesthesia;
-  const comfort = `<section class="section comfort-sig" id="comfort"><div class="wrap cs-grid">
+  const comfort = `<section class="section comfort-sig fold-sec" id="comfort"><div class="wrap cs-grid">
     <div class="cs-media reveal">${devPhoto ? deviceVisual(l) : `<div class="cs-art" aria-hidden="true"><span class="cs-ring"></span>${icon("pen", "cs-pen")}<span class="cs-flow"><i></i><i></i><i></i></span></div>`}</div>
     <div class="cs-copy reveal" style="--d:80ms">
       <p class="kicker">${esc(t(J.comfortKicker, l))}</p>
@@ -930,6 +908,14 @@ function homePage(l) {
     <div class="ask-direct"><a class="btn btn-light btn-lg" href="#book">${icon("whatsapp")}<span>${esc(t(J.direct, l))}</span></a><a class="hero-founder" href="#doctor"><span class="hf-label">${esc(t(H.heroFounder, l))}</span><strong>${esc(t(doc.name, l))}</strong><span class="hf-members" dir="ltr">${doc.memberships.map((m) => esc(m.abbr)).join(" · ")}</span></a></div>
   </div>
 </section>
+
+<section class="feat-strip" aria-label="${l === "ar" ? "مميزات المركز" : "Why Tooth Shine"}"><div class="wrap"><ul class="fs-list">${[
+  ["center", "كل تخصص بأخصائي", "A specialist for every field", "#doctor"],
+  ["shield", "أحدث تقنيات التعقيم", "Up-to-date sterilisation", "#why-implants"],
+  ["scanner", "تخطيط رقمي وماسح ضوئي", "Digital planning & scanner", "#digital"],
+  ["pen", "بنج إلكتروني أخف", "Gentler electronic anaesthesia", "#comfort"],
+  ["doc", "تقسيط valU وأمان وسهولة", "Instalments: valU, Aman, Souhoola", P.book(l)],
+].map(([ic, ar, en, h]) => `<li><a href="${h}">${icon(ic)}<span>${l === "ar" ? ar : en}</span></a></li>`).join("")}</ul></div></section>
 
 <section class="section doctor doctor--early" id="doctor">
   <div class="wrap doctor-grid">
@@ -982,11 +968,16 @@ function homePage(l) {
   </div>
 </section>
 
+${latestVideos}
+
 ${cases}
+
+${reviews}
+${testimonials}
 
 ${whyImplant}
 
-<section class="section digital" id="digital">
+<section class="section digital fold-sec" id="digital">
   <div class="wrap">
     ${sectionHead(t(J.digitalKicker, l), t(J.digitalTitle, l), t(J.digitalLead, l))}
     <ol class="dg-steps">${J.digitalSteps.map((x, i) => `<li class="reveal" style="--d:${i * 70}ms"><span class="dg-n">${i + 1}</span>${icon(x.icon)}<strong>${esc(t(x.title, l))}</strong><span>${esc(t(x.body, l))}</span></li>`).join("")}</ol>
@@ -997,10 +988,8 @@ ${whyImplant}
 ${comfort}
 
 
-${reviews}
-${testimonials}
 
-<section class="section services-sec" id="services">
+<section class="section services-sec fold-sec" id="services">
   <div class="wrap">
     ${sectionHead(t(H.servicesKicker, l), t(H.servicesTitle, l), t(H.servicesLead, l), "s-head--split")}
     <div class="svc-tabs reveal" data-tabs>
@@ -1049,18 +1038,7 @@ ${ortho}
 ${offers}
 
 <section class="book-sec" id="book"><div class="wrap">
-  <form class="book-card reveal" data-book novalidate>
-    <div class="book-head"><p class="kicker">${esc(t(H.book.kicker, l))}</p><h2>${esc(t(H.book.title, l))}</h2><p>${esc(t(H.book.lead, l))}</p><p class="appt-note appt-note--sm">${icon("clock")}<span>${esc(t(H.apptNote, l))}</span></p></div>
-    <fieldset class="book-field"><legend>${esc(t(H.book.service, l))}</legend><div class="chips-pick">${H.book.options.map((o, i) => `<label><input type="radio" name="service" value="${esc(t(o, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(o, l))}</span></label>`).join("")}</div></fieldset>
-    <fieldset class="book-field"><legend>${esc(t(H.book.branch, l))}</legend><div class="chips-pick">${biz.branches.filter((x) => x.whatsapp).map((x, i) => `<label><input type="radio" name="branch" value="${esc(x.whatsapp)}" data-name="${esc(t(x.name, l))}"${i === 0 ? " checked" : ""}><span>${esc(t(x.name, l))}</span></label>`).join("")}</div></fieldset>
-    <div class="book-inputs">
-      <label class="book-in"><span>${esc(t(H.book.name, l))}</span><input type="text" name="name" autocomplete="name" required maxlength="60"><em class="book-err">${esc(t(H.book.errName, l))}</em></label>
-      <label class="book-in"><span>${esc(t(H.book.phone, l))}</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01x xxxx xxxx" required maxlength="20"><em class="book-err">${esc(t(H.book.errPhone, l))}</em></label>
-    </div>
-    <button class="btn btn-primary btn-lg book-submit" type="submit">${icon("whatsapp")}<span>${esc(t(H.book.submit, l))}</span></button>
-    <p class="book-privacy">${icon("shield")}<span>${esc(t(H.book.privacy, l))}</span></p>
-    <script type="application/json" data-book-msg>${JSON.stringify(t(H.book.msg, l)).replace(/</g, "\\u003c")}</script>
-  </form>
+  ${bookForm(l)}
 </div></section>
 
 <section class="section branches-sec" id="branches">
@@ -1128,6 +1106,7 @@ ${ctaBand(l, null)}`;
 function journeyPanel(l, x) {
   const sv = services.find((y) => y.slug === x.service);
   const c = x.caseIndex !== undefined ? biz.cases[x.caseIndex] : x.caseService ? biz.cases.find((k) => k.service === x.caseService) : null;
+  const more = (x.moreCases || []).map((key) => biz.cases.find((k) => String(k.images[0].src).includes(key))).filter((k) => k && k !== c);
   const media = x.x3d ? `<figure class="fig jr-x3d"><a href="#experience" data-open-x3d="${x.x3d}"><img src="/assets/img/3d/${x.x3dPoster}.webp" alt="${esc(t(x.caption, l))}" width="1200" height="800" loading="lazy" decoding="async"><span class="jr-x3d-btn">${icon("cube")}${esc(t(J.open3d, l))}</span></a><figcaption>${esc(t(x.caption, l))}<span class="fig-tag">${esc(t(X.ui.posterTag, l))}</span></figcaption></figure>`
     : x.diagram ? `<figure class="fig g-dg">${diagrams[x.diagram](l)}<figcaption>${esc(t(x.caption, l))}<span class="fig-tag">${l === "ar" ? "رسم توضيحي" : "Diagram"}</span></figcaption></figure>`
     : x.fig ? `<figure class="fig"><img src="/${esc(x.fig.src.replace(".webp", "-600.webp"))}" alt="${esc(t(x.fig.alt, l))}" width="600" height="450" loading="lazy" decoding="async"><figcaption>${esc(t(x.caption, l))}<span class="fig-tag">${l === "ar" ? "صورة توضيحية، وليست حالة مريض" : "Illustration, not a patient case"}</span></figcaption></figure>` : "";
@@ -1141,7 +1120,7 @@ function journeyPanel(l, x) {
       <div class="jr-cta">${btnSheet(l, esc(t(x.cta, l)), sv, "btn-primary btn-lg", "wa")}${sv ? `<a class="btn btn-line" href="${P.service(l, sv.slug)}">${esc(t(J.readMore, l))}${icon("arrow", "flip")}</a>` : ""}</div>
       <p class="jr-note">${icon("shield")}<span>${esc(t(J.journeyNote, l))}</span></p>
     </div>
-    <div class="jr-side">${media}${c ? `<p class="jr-label">${esc(t(J.caseLabel, l))}</p>${caseCard(l, c, false)}` : ""}</div>
+    <div class="jr-side">${media}${c ? `<p class="jr-label">${esc(t(more.length ? J.casesLabel || J.caseLabel : J.caseLabel, l))}</p>${caseCard(l, c, false)}${more.map((k) => caseCard(l, k, false)).join("")}` : ""}</div>
   </div>`;
 }
 
@@ -1168,7 +1147,7 @@ function extraSections(l, s) {
     ${x.note ? `<p class="svc-cases-note">${icon("shield")} ${esc(t(x.note, l))}</p>` : ""}${x.casesLink ? `<p><a class="ip-link" href="#cases">${esc(t(x.casesLink, l))}${icon("arrow", "flip")}</a></p>` : ""}</section>`).join("");
 }
 function serviceCases(l, s) {
-  const list = biz.cases.filter((c) => c.service === s.slug);
+  const list = biz.cases.filter((c) => c.service !== s.slug && (c.alsoIn || []).includes(s.slug)).concat(biz.cases.filter((c) => c.service === s.slug));
   if (!list.length) return "";
   return `<section class="svc-cases reveal" id="cases"><h2>${esc(t(site.home.casesTitle, l))}</h2><p class="svc-cases-note">${esc(t(site.home.casesNote, l))}</p><div class="cases-grid">${list.map((c) => caseCard(l, c, false)).join("")}</div></section>`;
 }
@@ -1316,7 +1295,9 @@ function implantPage(l, s) {
 
   const ED = IP.edu;
   const suit = `<section class="section ip-edu" id="suitability"><div class="wrap narrow"><div class="s-head"><h2>${esc(t(ED.suitTitle, l))}</h2></div><ul class="ip-suit ip-suit--wide">${ED.suit.map((x) => `<li class="reveal">${icon(x.icon)}<span>${esc(t(x, l))}</span></li>`).join("")}</ul><p class="ip-note">${esc(t(ED.suitNote, l))}</p></div></section>`;
+  const ivb = videoBlock(l, "services", s.slug);
   const body = `${hero}
+<div class="wrap">${mrLine(l)}</div>
 ${drIntro}
 ${exp}
 ${why}
@@ -1330,13 +1311,14 @@ ${compare}
 ${journey}
 ${suit}
 ${reviews}
+${ivb.html ? `<section class="section"><div class="wrap">${ivb.html}</div></section>` : ""}
 ${svcArts(s.slug).length ? `<section class="section ip-guide-arts" id="guide"><div class="wrap">${sectionHead("", t(site.ui.hubArticles, l).replace("{service}", t(s.title, l)), "")}<div class="art-grid">${svcArts(s.slug).map((a, i) => articleCard(l, a, i % 3)).join("")}</div></div></section>` : ""}
 ${faq}
 ${book}
 ${guide}
 <p class="wrap disclaimer">${esc(t(site.ui.disclaimer, l))}</p>`;
   const procLD = { "@context": "https://schema.org", "@type": "MedicalProcedure", name: t(s.title, l), procedureType: "https://schema.org/SurgicalProcedure", bodyLocation: l === "ar" ? "الفك والأسنان" : "Jaw and teeth", url: abs(P.service(l, s.slug)), description: t(IP.meta, l) };
-  return layout(l, { page: "service page-implant", title: t(IP.title, l), desc: t(IP.meta, l), pathAr: P.service("ar", s.slug), pathEn: P.service("en", s.slug), jsonld: [crumbLD(crumbs), faqLD(l, IP.faqs), procLD], extraSvc: { [IPKEY]: t(IP.waService, l) } }, body, s);
+  return layout(l, { page: "service page-implant", title: t(IP.title, l), desc: t(IP.meta, l), pathAr: P.service("ar", s.slug), pathEn: P.service("en", s.slug), jsonld: [crumbLD(crumbs), faqLD(l, IP.faqs), procLD, ...ivb.ld], extraSvc: { [IPKEY]: t(IP.waService, l) } }, body, s);
 }
 
 function servicePage(l, s) {
@@ -1349,7 +1331,8 @@ function servicePage(l, s) {
   const techItems = s.tech.map((id) => tech.find((x) => x.id === id)).filter(Boolean);
   const related = (s.featured ? featured.filter((x) => x.slug !== s.slug) : [...featured.slice(0, 2), ...others.filter((x) => x.slug !== s.slug).slice(0, 1)]).slice(0, 3);
   const extra = `<div class="hero-actions">${btnSheet(l, t(site.ui.chooseBranch, l), s)}<a class="btn btn-line" href="#faq">${t(site.ui.faqTitle, l)}</a></div>`;
-  const body = `${pageHero(l, crumbs, t(s.title, l), t(s.short, l), extra)}
+  const vb = videoBlock(l, "services", s.slug);
+  const body = `${pageHero(l, crumbs, t(s.title, l), t(s.short, l), extra + mrLine(l))}
 <section class="section svc"><div class="wrap svc-grid">
   <article class="svc-main">
     <div class="svc-intro reveal">${t(s.intro, l).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
@@ -1364,6 +1347,7 @@ function servicePage(l, s) {
     ${s.guide ? guideSections(l, s) : ""}
     ${(s.figures || []).length ? `<section class="svc-figs reveal"><div class="figs">${s.figures.map((f) => `<figure class="fig"><img src="/${esc(f.src)}" srcset="/${esc(f.src.replace(".webp", "-600.webp"))} 600w, /${esc(f.src)} 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 380px" alt="${esc(t(f.alt, l))}" width="1200" height="900" loading="lazy" decoding="async"><figcaption>${esc(t(f.caption, l))}<span class="fig-tag">${l === "ar" ? "صورة توضيحية، وليست حالة مريض" : "Illustration, not a patient case"}</span></figcaption></figure>`).join("")}</div></section>` : ""}
     ${serviceCases(l, s)}
+    ${vb.html}
     ${s.compare ? `<section class="svc-cmp reveal"><h2>${esc(t(s.compare.title, l))}</h2><div class="cmp-wrap"><table class="cmp"><thead><tr>${s.compare.cols.map((c) => `<th scope="col">${esc(t(c, l))}</th>`).join("")}</tr></thead><tbody>${s.compare.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(t(c, l))}</td>` : `<th scope="row">${esc(t(c, l))}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>${s.compare.note ? `<p class="cmp-note">${esc(t(s.compare.note, l))}</p>` : ""}</section>` : ""}
     ${(s.seeAlso || []).length ? `<nav class="see-also reveal" aria-label="${esc(t(site.ui.seeAlso, l))}"><span>${esc(t(site.ui.seeAlso, l))}</span>${s.seeAlso.map((x) => { const o = services.find((y) => y.slug === x); return o ? `<a href="${P.service(l, o.slug)}">${esc(t(o.title, l))}${icon("arrow", "flip")}</a>` : ""; }).join("")}</nav>` : ""}
     ${techItems.length ? `<section class="svc-tech reveal"><h2>${t(site.ui.techTitle, l)}</h2><div class="svc-tech-list">${techItems.map((x) => `<a class="svc-tech-item" href="${P.home(l)}#experience"><span class="mini-ic">${icon(x.icon)}</span><span><strong>${esc(t(x.title, l))}</strong><span>${esc(t(x.body, l))}</span></span></a>`).join("")}</div></section>` : ""}
@@ -1371,7 +1355,7 @@ function servicePage(l, s) {
     ${serviceReviews(l, s)}
     <section class="svc-faq" id="faq"><h2>${t(site.ui.faqTitle, l)}</h2>${faqList(l, s.faqs)}</section>
     ${s.guide && s.guide.reviewed ? `<p class="g-reviewed">${icon("check")}<span>${esc(t(s.guide.reviewed, l))}</span></p>` : ""}
-    ${articles.filter((a) => a.service === s.slug).length ? `<section class="svc-articles"><h2>${t(site.ui.articlesKicker, l)}</h2><div class="art-grid art-grid--2">${articles.filter((a) => a.service === s.slug).slice(0, 2).map((a, i) => articleCard(l, a, i)).join("")}</div></section>` : ""}
+    ${svcArts(s.slug).length ? `<section class="svc-articles" id="guide"><h2>${esc(t(site.ui.hubArticles, l).replace("{service}", t(s.title, l)))}</h2><div class="art-grid art-grid--2">${svcArts(s.slug).map((a, i) => articleCard(l, a, i % 2)).join("")}</div></section>` : ""}
     <p class="disclaimer">${esc(t(site.ui.disclaimer, l))}</p>
   </article>
   <aside class="svc-aside" aria-label="${t(site.ui.branches, l)}">
@@ -1397,7 +1381,7 @@ ${ctaBand(l, s)}`;
   const title = `${t(s.title, l)} ${l === "ar" ? "في الإسكندرية" : "in Alexandria"} | ${t(biz.brand.name, l)}`;
   return layout(
     l,
-    { page: "service", title, desc: t(s.meta, l), pathAr: P.service("ar", s.slug), pathEn: P.service("en", s.slug), jsonld: [crumbLD(crumbs), faqLD(l, s.faqs)] },
+    { page: "service", title, desc: t(s.meta, l), pathAr: P.service("ar", s.slug), pathEn: P.service("en", s.slug), jsonld: [crumbLD(crumbs), faqLD(l, s.faqs), ...vb.ld] },
     body,
     s
   );
@@ -1498,12 +1482,12 @@ ${ctaBand(l, null)}`;
   const org = orgLD(l);
   const ld = Object.assign({ "@context": "https://schema.org" }, org.department.find((d) => d["@id"] === abs(`/#${b.id}`)), {
     image: abs("/" + biz.brand.shareImage),
-    priceRange: undefined,
+    priceRange: b.priceRange || undefined,
     parentOrganization: { "@id": abs("/#org") },
     ...(X.areas ? { areaServed: X.areas.map((x) => ({ "@type": "Place", name: t(x, l) })) } : {}),
     ...(bs ? {} : {}),
   });
-  delete ld.priceRange;
+  if (!ld.priceRange) delete ld.priceRange;
   return layout(
     l,
     { page: "branches", title: t(X.title, l), desc: t(X.meta, l), pathAr: P.branch("ar", b.id), pathEn: P.branch("en", b.id), jsonld: [ld, crumbLD(crumbs)] },
@@ -1512,6 +1496,120 @@ ${ctaBand(l, null)}`;
   );
 }
 
+
+/* ---------- Nov 24 2026 brief: medical review line, videos, price box, doctor/cases/expat pages ---------- */
+const DOC = biz.team[0];
+const docPerson = (l) => ({ "@type": "Person", "@id": abs("/#beshay-mina"), name: t(DOC.name, l), url: abs(P.doctor(l)), jobTitle: t(DOC.role, l), image: abs("/" + (DOC.heroPhoto || DOC.photo)), memberOf: DOC.memberships.map((m) => ({ "@type": "Organization", name: t(m, "en").replace(/^Member of (the )?/, ""), alternateName: m.abbr })) });
+function mrLine(l, date) {
+  return `<p class="mr-line">${icon("check")}<span>${esc(t(XP.reviewed.label, l))} <a href="${P.doctor(l)}">${esc(t(DOC.name, l))}</a>${date ? ` · <time datetime="${date}">${fmtDate(l, date)}</time>` : ""}</span></p>`;
+}
+const DOC_AUTHORED = new Set(["tooth-decay-treatment-preventive-fillings-alexandria", "tooth-decay-filling-or-root-canal", "composite-veneers-cosmetic-fillings-alexandria", "yellow-teeth-whitening-or-veneers", "zirconia-vs-emax"]);
+function byDoctor(a) { return a.service !== "orthodontics"; } // every non-orthodontic article is written by Dr. Beshay (doctor, Dec 1 2026)
+function authorLine(l) { return `<p class="mr-line">${icon("check")}<span>${l === "ar" ? "كتابة" : "Written by"} <a href="${P.doctor(l)}">${esc(t(DOC.name, l))}</a></span></p>`; }
+const stagingNote = (txt) => (STAGING ? `<p class="ph-note">${esc(txt)}</p>` : "");
+function videoBlock(l, kind, slug) {
+  const list = XP.videos.filter((v) => (v[kind] || []).includes(slug));
+  const ready = list.filter((v) => v.youtubeId);
+  const items = list.map((v) => v.youtubeId
+    ? `<figure class="vid"><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}" title="${esc(t(v.title, l))}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>${esc(t(v.title, l))}</strong><span>${esc(t(v.desc, l))}</span></figcaption></figure>`
+    : STAGING ? `<figure class="vid vid--ph"><div class="vid-frame vid-ph">${icon("play")}<span>${esc(t(XP.videoUi.soon, l))}</span></div><figcaption><strong>${esc(t(v.title, l))}</strong><span>${esc(t(v.desc, l))}</span></figcaption></figure>` : "").filter(Boolean);
+  const html = items.length ? `<section class="vid-sec reveal" id="video"><h2>${icon("play")}${esc(t(XP.videoUi.title, l))}</h2><div class="vid-grid">${items.join("")}</div></section>` : "";
+  const ld = ready.map((v) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: t(v.title, l), description: t(v.desc, l), thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`, uploadDate: v.uploadDate, embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`, contentUrl: `https://www.youtube.com/watch?v=${v.youtubeId}`, publisher: { "@id": abs("/#org") } }));
+  return { html, ld };
+}
+function priceBox(l, key) {
+  const v = t(XP.prices[key] || {}, l);
+  if (!v && !STAGING) return "";
+  return `<aside class="price-box"><p class="kicker">${esc(t(XP.priceUi.label, l))}</p>${v ? `<p class="price-v">${esc(v)}</p>` : `<p class="ph-note">${esc(t(XP.priceUi.missing, l))}</p>`}<p class="price-n">${icon("check")}<span>${esc(t(XP.priceUi.note, l))}</span></p></aside>`;
+}
+function docReviews(l) {
+  const GR = biz.googleReviews || { items: [] };
+  const rv = (GR.items || []).filter((r) => !r.noStars && /بشا[يى]|beshay|bashey|bishai/i.test(r.text || "") && !/ليزر|laser/i.test(r.text || "")).slice(0, 8);
+  // doctor's request: the 3rd card is a real review that mentions the electronic anaesthesia device
+  const dev = (GR.items || []).find((r) => !r.noStars && /جهاز البنج|البنج الإلكتروني|البنج الالكتروني|بنج إلكتروني/.test(r.text || "") && !/ليزر|laser/i.test(r.text || ""));
+  if (dev) { const k = rv.indexOf(dev); if (k >= 0) rv.splice(k, 1); else rv.pop(); rv.splice(2, 0, dev); }
+  if (!rv.length) return "";
+  const bs = GR.branchSummary || {};
+  return `<section class="section"><div class="wrap"><section class="svc-reviews reveal" id="reviews"><h2>${icon("star")}${esc(l === "ar" ? "المرضى بيقولوا إيه عن د. بشاي" : "What patients say about Dr. Beshay")}</h2>
+    <div class="svc-rv-sum">${biz.branches.filter((b) => bs[b.id]).map((b) => `<a href="${GR.profiles[b.id]}" target="_blank" rel="noopener"><strong>${esc(bs[b.id].rating)}</strong><span class="stars">★★★★★</span><small>${esc(t(b.name, l))} · ${esc(t(site.home.reviewsBased, l).replace("{count}", bs[b.id].count))}</small></a>`).join("")}</div>
+    <div class="svc-rv-grid">${rv.map((r) => reviewCard(l, r)).join("")}</div>
+  </section></div></section>`;
+}
+function doctorPage(l) {
+  const D = XP.doctor;
+  const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(DOC.name, l), P.doctor(l)]];
+  const myCases = biz.cases.slice(0, 6);
+  const reviewedArts = articles.slice(0, 6);
+  const facts = [t(D.education, l), D.experienceYears ? (l === "ar" ? `${D.experienceYears} سنة خبرة` : `${D.experienceYears} years of experience`) : ""].filter(Boolean);
+  const body = `${pageHero(l, crumbs, t(DOC.name, l), t(DOC.role, l))}
+<section class="section doctor"><div class="wrap doctor-grid">
+  <div class="doc-portrait reveal">${DOC.photo ? photo(DOC.photo, t(DOC.name, l), "arch") : ""}</div>
+  <div class="doc-copy reveal">
+    <p class="kicker">${esc(t(D.kicker, l))}</p>
+    <h2>${esc(t(D.bioTitle, l))}</h2>
+    ${D.bio.map((x) => `<p>${esc(t(x, l))}</p>`).join("")}
+    ${facts.length ? `<ul class="quals">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${STAGING && !facts.length ? `<div class="ph-note"><strong>${l === "ar" ? "ناقص من د. بشاي:" : "Missing from Dr. Beshay:"}</strong> ${D.placeholders.map((x) => esc(t(x, l))).join(" · ")}</div>` : ""}
+    <blockquote class="doc-vision doc-vision--sm"><p>${esc(t(site.home.drVision, l))}</p><ul class="ticks doc-points">${(l === "ar" ? ["شرح واضح لكل الخيارات قبل أي إجراء", "خطة علاج تختار منها وإنت مطمّن", "كل تخصصات الأسنان في مكان واحد", "أحدث تقنيات طب الأسنان على مستوى العالم"] : ["A clear explanation of every option before any procedure", "A treatment plan you choose with confidence", "Every dental specialty under one roof", "The latest dental technology available worldwide"]).map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul><p class="hd-sign" dir="ltr" aria-hidden="true">Dr. Beshay Mina</p></blockquote>
+    <p class="mini-label">${t(site.home.membershipsLabel, l)}</p>
+    <ul class="members">${DOC.memberships.map((m) => `<li><span class="m-abbr" dir="ltr">${m.abbr}</span><span>${esc(t(m, l))}</span></li>`).join("")}</ul>
+    <p class="mini-label">${t(site.home.interestsLabel, l)}</p>
+    <ul class="chips">${DOC.interests[l].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    ${(biz.implantSystems || []).length ? `<p class="mini-label">${esc(t(D.systemsTitle, l))}</p><ul class="chips" dir="ltr">${biz.implantSystems.map((x) => `<li>${esc(x.name)}</li>`).join("")}</ul>` : ""}
+    <div class="doc-cta">${btnSheet(l, t(site.ui.chooseBranch, l), null, "btn-primary")}<a class="btn btn-line" href="${P.service(l, "dental-implants")}">${esc(t(site.ui.nav.implants, l))}${icon("arrow", "flip")}</a></div>
+  </div>
+</div></section>
+${docReviews(l)}
+<section class="section"><div class="wrap">
+  <div class="s-head s-head--row">${sectionHead("", t(D.casesTitle, l), t(site.home.casesNote, l))}<a class="btn btn-line" href="${P.cases(l)}">${esc(t(D.casesAll, l))}${icon("arrow", "flip")}</a></div>
+  <div class="cases-grid">${myCases.map((c) => caseCard(l, c, true)).join("")}</div>
+</div></section>
+<section class="section related"><div class="wrap"><h2 class="sub-title">${esc(t(D.articlesTitle, l))}</h2><div class="art-grid">${reviewedArts.map((a, i) => articleCard(l, a, i % 3)).join("")}</div></div></section>
+${ctaBand(l, null)}`;
+  const ld = Object.assign({ "@context": "https://schema.org" }, docPerson(l), {
+    alternateName: t(DOC.name, l === "ar" ? "en" : "ar"),
+    description: t(D.bio[0], l),
+    knowsAbout: DOC.interests[l],
+    worksFor: { "@id": abs("/#org") },
+    workLocation: biz.branches.map((b) => ({ "@id": abs(`/#${b.id}`) })),
+    mainEntityOfPage: abs(P.doctor(l)),
+  });
+  return layout(l, { page: "doctor", title: t(D.title, l), desc: t(D.meta, l), pathAr: P.doctor("ar"), pathEn: P.doctor("en"), jsonld: [ld, crumbLD(crumbs)] }, body, null);
+}
+function casesPage(l) {
+  const C = XP.cases;
+  const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(C.h1, l), P.cases(l)]];
+  const cats = [...new Set(biz.cases.map((c) => c.service))].filter((c) => services.find((x) => x.slug === c));
+  const body = `${pageHero(l, crumbs, t(C.h1, l), t(C.lead, l))}
+<section class="section cases cases-page"><div class="wrap">
+  <div class="case-filters" role="group" aria-label="${esc(t(C.h1, l))}"><button type="button" class="cf is-on" data-cf="" aria-pressed="true">${esc(t(C.all, l))}</button>${cats.map((c) => `<button type="button" class="cf" data-cf="${c}" aria-pressed="false">${esc(t(services.find((x) => x.slug === c).title, l))}</button>`).join("")}</div>
+  <div class="cases-grid">${biz.cases.map((c) => caseCard(l, c, true).replace('<figure class="case-card"', `<figure class="case-card" data-case="${c.service}"`)).join("")}</div>
+  <p class="svc-cases-note">${esc(t(site.home.casesNote, l))}</p>
+</div></section>
+${ctaBand(l, null)}`;
+  return layout(l, { page: "cases", title: t(C.title, l), desc: t(C.meta, l), pathAr: P.cases("ar"), pathEn: P.cases("en"), jsonld: [crumbLD(crumbs)] }, body, null);
+}
+function expatPage(l) {
+  const E = XP.expat;
+  const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(site.ui.nav.implants, l), P.service(l, "dental-implants")], [t(E.h1, l), P.expat(l)]];
+  const b = biz.branches.find((x) => x.priority) || biz.branches[0];
+  const wa = `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(t(E.waMsg, l))}`;
+  const waBtn = (cls) => `<a class="btn btn-wa ${cls}" href="${wa}" target="_blank" rel="noopener" data-track="wa_remote_consult">${icon("whatsapp")}<span>${esc(t(E.waCta, l))}</span></a>`;
+  const body = `${pageHero(l, crumbs, t(E.h1, l), t(E.lead, l), `<div class="hero-actions">${waBtn("btn-lg")}</div>`)}
+<section class="section svc"><div class="wrap svc-grid">
+  <article class="prose">
+    ${mrLine(l)}
+    ${E.sections.map((x) => `<h2>${esc(t(x.h, l))}</h2>${x.p ? `<p>${esc(t(x.p, l))}</p>` : ""}${x.list ? `<ul class="ticks">${x.list.map((y) => `<li>${icon("check")}<span>${esc(t(y, l))}</span></li>`).join("")}</ul>` : ""}${x.link && articles.find((a) => a.slug === x.link) ? `<p><a class="ip-link" href="${P.article(l, x.link)}">${esc(t(articles.find((a) => a.slug === x.link).title, l))}${icon("arrow", "flip")}</a></p>` : ""}`).join("")}
+    <div class="cases-grid">${biz.cases.filter((c) => c.service === "dental-implants").slice(0, 2).map((c) => caseCard(l, c, false)).join("")}</div>
+    <section class="svc-faq" id="faq"><h2>${t(site.ui.faqTitle, l)}</h2>${faqList(l, E.faqs, "xq")}</section>
+    <p>${waBtn("btn-lg")}</p>
+    <p class="disclaimer">${esc(t(site.ui.disclaimer, l))}</p>
+  </article>
+  <aside class="svc-aside"><div class="aside-card"><p class="kicker">${t(site.ui.contactVia, l)}</p><h2 class="h4">${esc(t(E.waCta, l))}</h2>${waBtn("btn-sm")}<a class="aside-link" href="${P.doctor(l)}">${icon("check")}${esc(t(DOC.name, l))}</a><a class="aside-link" href="${P.branches(l)}">${icon("pin")}${t(site.ui.nav.branches, l)}</a></div></aside>
+</div></section>
+${ctaBand(l, services.find((x) => x.slug === "dental-implants"))}`;
+  return layout(l, { page: "expat", title: t(E.title, l), desc: t(E.meta, l), pathAr: P.expat("ar"), pathEn: P.expat("en"), jsonld: [crumbLD(crumbs), faqLD(l, E.faqs)] }, body, services.find((x) => x.slug === "dental-implants"));
+}
 function articlesPage(l) {
   const A = site.articlesPage;
   const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(site.ui.articlesNav, l), P.articles(l)]];
@@ -1585,10 +1683,6 @@ function artFig(l, v) {
   return `<figure class="art-fig${srcs.length > 1 ? " art-fig--" + srcs.length : ""}${v.portrait ? " art-fig--portrait" : ""}"><div class="art-fig-in">${srcs.map(one).join("")}</div><figcaption>${v.cap ? `<span>${esc(v.cap)}</span>` : ""}<span class="fig-tag">${esc(tag)}</span></figcaption></figure>`;
 }
 // Q&A articles (faqLD: true): each ["h2", question?] followed by ["p", answer] becomes FAQPage structured data.
-const DOC_AUTHORED = new Set(["tooth-decay-treatment-preventive-fillings-alexandria", "tooth-decay-filling-or-root-canal", "composite-veneers-cosmetic-fillings-alexandria", "yellow-teeth-whitening-or-veneers", "zirconia-vs-emax"]);
-function byDoctor(a) { return a.service !== "orthodontics"; } // every non-orthodontic article is written by Dr. Beshay (doctor, Dec 1 2026)
-function docAuthorLine(l) { return `<a href="${P.doctor(l)}">${l === "ar" ? "كتابة د. بشاي مينا" : "Written by Dr. Beshay Mina"}</a>`; }
-function docAuthorLD(l) { return { "@type": "Person", "@id": abs("/#beshay-mina"), url: abs(P.doctor(l)), name: l === "ar" ? "د. بشاي مينا" : "Dr. Beshay Mina", jobTitle: l === "ar" ? "طبيب أسنان، مؤسس مركز أسنان شاين (Tooth Shine)" : "Dentist, founder of Tooth Shine Dental Center", memberOf: [{ "@type": "Organization", name: "International Team for Implantology (ITI)" }, { "@type": "Organization", name: "Egyptian Society of Oral Implantology (ESOI)" }] }; }
 function artFaq(l, a) {
   if (!a.faqLD) return [];
   const b = a.body[l] || a.body.ar, list = [];
@@ -1622,16 +1716,18 @@ function articlePage(l, a) {
   let qn = 0;
   const swaps = (ART_RV[a.slug] || {}).swap || {};
   const blocks = (a.lp ? lpBody(a.body[l]) : a.body[l])
-    .map(([type, v]) => type === "quote" && swaps[qn++] ? artReviewQuote(l, swaps[qn - 1]) : (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "cta" ? artCta(l, v, svc) : type === "links" ? `<ul class="ticks art-links">${v.map((x) => `<li>${icon("arrow", "flip")}<a href="${x.a ? P.article(l, x.a) : x.s ? P.service(l, x.s) : x.b ? P.branch(l, x.b) : x.d ? P.doctor(l) : "#"}">${esc(x.t)}</a></li>`).join("")}</ul>` : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
+    .map(([type, v]) => type === "quote" && swaps[qn++] ? artReviewQuote(l, swaps[qn - 1]) : (type === "h2" ? `<h2>${esc(v)}</h2>` : type === "ul" ? `<ul class="ticks">${v.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : type === "img" ? artFig(l, v) : type === "price" ? priceBox(l, v) : type === "cta" ? artCta(l, v, svc) : type === "links" ? `<ul class="ticks art-links">${v.map((x) => `<li>${icon("arrow", "flip")}<a href="${x.a ? P.article(l, x.a) : x.s ? P.service(l, x.s) : x.b ? P.branch(l, x.b) : x.d ? P.doctor(l) : "#"}">${esc(x.t)}</a></li>`).join("")}</ul>` : type === "quote" ? `<blockquote class="art-quote"><span class="art-quote-stars" aria-label="5/5">★★★★★</span><p>${esc(v.text)}</p><cite>${esc(v.by)}</cite></blockquote>` : `<p>${esc(v)}</p>`))
     .join("\n");
-  const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time>${byDoctor(a) ? ` · <span class="art-author">${docAuthorLine(l)}</span>` : ""}${a.reviewedBy ? ` · ${t(site.ui.reviewedBy, l)} ${esc(t(a.reviewedBy, l))}` : ""}</p>`;
-  const others = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
-  const impSvc = services.find((x) => x.slug === "dental-implants");
-  const hubNote = impSvc && (a.service === "dental-implants" || (a.alsoIn || []).includes("dental-implants")) ? `<p class="hub-note">${icon("check")}<span>${esc(t(site.ui.hubNote, l).replace("{service}", t(impSvc.title, l)))} <a href="${P.service(l, impSvc.slug)}#guide">${esc(t(site.ui.hubLink, l))}</a></span></p>` : "";
+  const meta = `<p class="art-head-meta"><time datetime="${a.date}">${t(site.ui.publishedOn, l)} ${fmtDate(l, a.date)}</time></p>${byDoctor(a) ? authorLine(l) : mrLine(l)}`;
+  const vb = videoBlock(l, "articles", a.slug);
+  const same = svc ? svcArts(svc.slug).filter((x) => x.slug !== a.slug) : [];
+  const others = [...same, ...articles.filter((x) => x.slug !== a.slug && !same.includes(x))].slice(0, 2);
+  const hubNote = svc ? `<p class="hub-note">${icon("check")}<span>${esc(t(site.ui.hubNote, l).replace("{service}", t(svc.title, l)))} <a href="${P.service(l, svc.slug)}#guide">${esc(t(site.ui.hubLink, l))}</a></span></p>` : "";
   const body = `${pageHero(l, crumbs, t(a.title, l), t(a.excerpt, l), meta)}
 <section class="section svc"><div class="wrap svc-grid">
   <article class="prose">${hubNote}${blocks}
     ${artReviews(l, a)}
+    ${vb.html}
     ${artInstal(l, a)}
     <aside class="art-book"><h2>${icon("whatsapp")}<span>${esc(t(site.ui.bookNow, l))}</span></h2><p>${esc(t(site.ui.artBookSub, l))}</p><div class="art-book-btns">${biz.branches.map((b) => `<a class="btn btn-wa" href="${waHref(l, b, svc)}" target="_blank" rel="noopener" data-act="wa" data-branch="${b.id}" data-service="${svc ? svc.slug : ""}">${icon("whatsapp")}<span>${esc(t(b.name, l))}</span></a>`).join("")}</div></aside>
     ${authorBox(l, a)}
@@ -1658,10 +1754,63 @@ ${ctaBand(l, svc)}`;
     dateModified: a.updated || a.date,
     mainEntityOfPage: abs(P.article(l, a.slug)),
     image: abs("/" + (a.cover || biz.brand.shareImage)),
-    author: byDoctor(a) ? docAuthorLD(l) : a.reviewedBy ? { "@type": "Person", name: t(a.reviewedBy, l) } : { "@type": "Organization", name: t(biz.brand.name, l) },
+    author: docPerson(l),
+    ...(byDoctor(a) ? {} : { reviewedBy: { "@id": abs("/#beshay-mina") } }),
     publisher: { "@type": "Organization", name: t(biz.brand.name, l), logo: { "@type": "ImageObject", url: abs("/assets/img/apple-touch-icon.png") } },
   };
-  return layout(l, { page: "article", title: `${t(a.title, l)} | ${t(biz.brand.name, l)}`, desc: t(a.excerpt, l), pathAr: P.article("ar", a.slug), pathEn: P.article("en", a.slug), jsonld: [crumbLD(crumbs), ld, ...artFaq(l, a)] }, body, svc);
+  return layout(l, { page: "article", title: `${t(a.title, l)} | ${t(biz.brand.name, l)}`, desc: t(a.excerpt, l), pathAr: P.article("ar", a.slug), pathEn: P.article("en", a.slug), jsonld: [crumbLD(crumbs), ld, ...vb.ld, ...artFaq(l, a)] }, body, svc);
+}
+
+/* ---------- Dec 11 2026: dedicated booking page /book/ (doctor asked for the best booking features; adapted, not copied) ---------- */
+const BK = {
+  title: { ar: "احجز موعدك في مركز أسنان شاين – سبورتنج والعجمي", en: "Book your appointment at Tooth Shine – Sporting & Agami" },
+  meta: { ar: "احجز كشف أسنان في مركز أسنان شاين بالإسكندرية في 3 خطوات: اختار الفرع والخدمة والميعاد المناسب، والفرع يأكد لك على واتساب. فرع سبورتنج وفرع العجمي الكيلو 21.", en: "Book a dental visit at Tooth Shine, Alexandria, in 3 steps: choose the branch, service and preferred time, and the branch confirms on WhatsApp. Sporting and Agami Km 21 branches." },
+  h1: { ar: "احجز موعدك", en: "Book your appointment" },
+  lead: { ar: "اختار الفرع والخدمة والميعاد المناسب ليك، وفريق الفرع هيتواصل معاك على واتساب لتأكيد الحجز.", en: "Choose your branch, service and preferred time, and the branch team will contact you on WhatsApp to confirm your booking." },
+  steps: [
+    { ar: "اختار الفرع والخدمة", en: "Choose branch and service", d: { ar: "سبورتنج أو العجمي. مش متأكد من الخدمة؟ اختار «كشف وتشخيص».", en: "Sporting or Agami. Not sure which service? Choose check-up." } },
+    { ar: "اختار الميعاد المناسب واكتب بياناتك", en: "Pick a time and add your details", d: { ar: "اليوم والوقت اللي يناسبوك، واسمك ورقم موبايلك.", en: "Your preferred day and time, your name and mobile." } },
+    { ar: "الفرع يأكد لك على واتساب", en: "The branch confirms on WhatsApp", d: { ar: "بنرد عليك بأقرب ميعاد متاح ونأكده معاك.", en: "We reply with the nearest available slot and confirm it with you." } },
+  ],
+  visitTitle: { ar: "في أول زيارة هيحصل إيه؟", en: "What happens at your first visit?" },
+  visit: [
+    { ar: "كشف كامل على الأسنان واللثة، وأشعة لو الحالة محتاجة.", en: "A full check of teeth and gums, with X-rays if needed." },
+    { ar: "د. بشاي أو الأخصائي بيشرحلك حالتك والاختيارات المتاحة.", en: "Dr. Beshay or the specialist explains your condition and the available options." },
+    { ar: "بتعرف خطة العلاج وتكلفة كل اختيار قبل ما تبدأ أي علاج، وتقرر براحتك.", en: "You get the plan and the cost of each option before any treatment, and decide in your own time." },
+    { ar: "تقدر تقسّط من خلال valU وأمان وسهولة، والتفاصيل بتتوضح في الفرع.", en: "Instalments are available through valU, Aman and Souhoola; details at the branch." },
+  ],
+  reviewsTitle: { ar: "قبل ما تحجز: آراء مرضانا على Google", en: "Before you book: our patients on Google" },
+  contactTitle: { ar: "تفضّل تكلّمنا على طول؟", en: "Prefer to talk to us directly?" },
+  faqTitle: { ar: "أسئلة عن الحجز", en: "Booking questions" },
+  faqs: [
+    { q: { ar: "إيه اللي بيحصل بعد ما أبعت الطلب؟", en: "What happens after I send the request?" }, a: { ar: "واتساب بيفتح برسالة جاهزة فيها بياناتك، تبعتها، والفرع بيرد عليك يأكد أقرب ميعاد متاح. الميعاد مش بيتأكد إلا بعد رد الفرع.", en: "WhatsApp opens with a ready message containing your details; send it and the branch replies to confirm the nearest available slot. The appointment is confirmed only once the branch replies." } },
+    { q: { ar: "المواعيد بالحجز المسبق؟", en: "Do I need to book in advance?" }, a: { ar: "أيوه، المواعيد بالحجز المسبق علشان ميبقاش فيه انتظار. ولو عندك ألم شديد قولّنا في الرسالة.", en: "Yes, visits are by appointment to avoid waiting. If you are in severe pain, say so in your message." } },
+    { q: { ar: "مواعيد الفروع إيه؟", en: "What are the branch hours?" }, a: { ar: "سبورتنج: من السبت للخميس من 2 الضهر لـ 10 بالليل، والجمعة إجازة. العجمي: من السبت للخميس من 12 الضهر لـ 11 بالليل، والجمعة من 2 لـ 8 بالليل.", en: "Sporting: Saturday–Thursday 2 PM–10 PM, closed Friday. Agami: Saturday–Thursday 12 PM–11 PM, Friday 2 PM–8 PM." } },
+    { q: { ar: "إيه طرق الدفع؟ وفيه تقسيط؟", en: "How can I pay? Are instalments available?" }, a: { ar: "نقدًا أو بالفيزا، والتقسيط متاح من خلال valU وأمان وسهولة. تفاصيل وشروط التقسيط بنوضحها لك في الفرع.", en: "Cash or Visa card, and instalments through valU, Aman and Souhoola. We explain the details and conditions at the branch." } },
+    { q: { ar: "مش عارف محتاج أنهي خدمة، أعمل إيه؟", en: "I don't know which service I need. What should I choose?" }, a: { ar: "اختار «كشف وتشخيص»، والدكتور هيحدد اللي محتاجه بعد الكشف.", en: "Choose check-up and diagnosis; the dentist decides what you need after the examination." } },
+    { q: { ar: "بياناتي بتتحفظ على الموقع؟", en: "Are my details stored on the website?" }, a: { ar: "لأ. البيانات بتتبعت من موبايلك لواتساب الفرع مباشرة، ومش بتتسجل على الموقع. ومتبعتش صور أشعة أو تفاصيل طبية في أول رسالة.", en: "No. Your details go from your phone straight to the branch's WhatsApp and are not stored on the site. Please don't send X-rays or medical details in the first message." } },
+  ],
+};
+function bookPage(l) {
+  const crumbs = [[t(site.ui.breadcrumbHome, l), P.home(l)], [t(BK.h1, l), P.book(l)]];
+  const revs = ((biz.googleReviews || {}).items || []).filter((r) => !r.noStars && String(r.text).length > 90).slice(0, 3);
+  const body = `${pageHero(l, crumbs, t(BK.h1, l), t(BK.lead, l))}
+<section class="section bk-steps-sec"><div class="wrap">
+  <ol class="bk-steps reveal">${BK.steps.map((x, i) => `<li><span class="bk-num">${i + 1}</span><strong>${esc(t(x, l))}</strong><small>${esc(t(x.d, l))}</small></li>`).join("")}</ol>
+</div></section>
+<section class="book-sec book-sec--page" id="book"><div class="wrap">
+  ${bookForm(l, { page: true })}
+</div></section>
+<section class="section"><div class="wrap bk-grid">
+  <div class="bk-visit reveal"><h2>${esc(t(BK.visitTitle, l))}</h2><ul class="ticks">${BK.visit.map((x) => `<li>${icon("check")}<span>${esc(t(x, l))}</span></li>`).join("")}</ul>
+    <p><a href="${P.doctor(l)}">${l === "ar" ? "اعرف أكتر عن د. بشاي مينا" : "More about Dr. Beshay Mina"}${icon("arrow", "flip")}</a></p></div>
+  <div class="bk-contact reveal"><h2>${esc(t(BK.contactTitle, l))}</h2>${biz.branches.map((b) => `<div class="aside-branch"><div class="ab-name"><strong>${esc(t(b.name, l))}</strong><small>${esc(t(b.hours, l))}</small></div><div class="ab-actions">${btnWA(l, b, null, "btn-sm")}${btnCall(l, b, "btn-sm")}${btnMap(l, b, "btn-sm")}</div></div>`).join("")}</div>
+</div></section>
+${revs.length ? `<section class="section reviews-sec"><div class="wrap"><h2 class="sub-title">${esc(t(BK.reviewsTitle, l))}</h2><div class="svc-rv-grid">${revs.map((r) => reviewCard(l, r)).join("")}</div></div></section>` : ""}
+<section class="section faq-sec"><div class="wrap bk-faq"><h2 class="sub-title">${esc(t(BK.faqTitle, l))}</h2>
+  ${faqList(l, BK.faqs, "bk")}
+</div></section>`;
+  return layout(l, { page: "book", title: t(BK.title, l), desc: t(BK.meta, l), pathAr: P.book("ar"), pathEn: P.book("en"), jsonld: [crumbLD(crumbs), faqLD(l, BK.faqs)] }, body, null);
 }
 
 function notFound() {
@@ -1713,12 +1862,15 @@ for (const l of LANGS) {
   write(P.articles(l), articlesPage(l));
   for (const a of articles) write(P.article(l, a.slug), articlePage(l, a));
   for (const s of services) write(P.service(l, s.slug), servicePage(l, s));
-  write(P.doctor(l), doctorPage(l));
   for (const pg of LP.pages) write(PLP(l, pg.slug), lpPage(l, pg));
+  write(P.doctor(l), doctorPage(l));
+  write(P.book(l), bookPage(l));
+  write(P.cases(l), casesPage(l));
+  write(P.expat(l), expatPage(l));
 }
 write("404.html", notFound());
 
-urls.push(["home"], ["services"], ["branches"], ...biz.branches.filter((b) => site.branchPages && site.branchPages.enabled && site.branchPages[b.id]).map((b) => ["branch", b.id]), ["articles"], ["doctor"], ...services.map((s) => ["service", s.slug]), ...articles.map((a) => ["article", a.slug]));
+urls.push(["home"], ["services"], ["branches"], ...biz.branches.filter((b) => site.branchPages && site.branchPages.enabled && site.branchPages[b.id]).map((b) => ["branch", b.id]), ["articles"], ["doctor"], ["book"], ["cases"], ["expat"], ...services.map((s) => ["service", s.slug]), ...articles.map((a) => ["article", a.slug]));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
