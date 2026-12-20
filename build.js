@@ -1648,10 +1648,15 @@ const ART_RV = (() => {
     for (const f of tiers) { const i = pool.findIndex((r, j) => ok(r, j) && f(r)); if (i >= 0) { used.add(i); return pool[i]; } }
     return null;
   };
-  const newest = src.slice().reverse(); // newest articles are promoted now, so they choose first
-  newest.forEach((a) => { const o = out[a.slug]; Object.keys(o.swap).forEach((qi) => { o.swap[qi] = pick(a); }); });
+  // Articles published up to RV_FREEZE keep their live reviews: newest-first among them, and later articles take what is left
+  // (so adding a new article never reshuffles reviews on pages that are already live).
+  const RV_FREEZE = "2026-12-13";
   const count = (a) => (a.body.ar || []).filter((b) => b[0] === "quote").length + out[a.slug].add.length;
-  [1, 2].forEach((target) => newest.forEach((a) => { if (count(a) < target) { const r = pick(a, target === 2); if (r) out[a.slug].add.push(r); } }));
+  const rev = src.slice().reverse(); // within each group, newest articles choose first
+  [rev.filter((a) => a.date <= RV_FREEZE), rev.filter((a) => a.date > RV_FREEZE)].forEach((newest) => {
+    newest.forEach((a) => { const o = out[a.slug]; Object.keys(o.swap).forEach((qi) => { o.swap[qi] = pick(a); }); });
+    [1, 2].forEach((target) => newest.forEach((a) => { if (count(a) < target) { const r = pick(a, target === 2); if (r) out[a.slug].add.push(r); } }));
+  });
   return out;
 })();
 const rvBranch = (l, r) => { const b = biz.branches.find((x) => x.id === (r.profile || r.branch)); return b ? t(b.name, l) : ""; };
