@@ -189,7 +189,7 @@ module.exports = {
       title: { ar: "فرعين في الإسكندرية", en: "Two branches in Alexandria" },
     },
     trustStrip: [
-      { icon: "shield", ar: "عضو ITI و ESOI", en: "ITI & ESOI member" },
+      { icon: "shield", ar: "عضو الفريق الدولي لزراعة الأسنان (ITI) وعضو الجمعية المصرية لزراعة الأسنان (ESOI)", en: "Member of the International Team for Implantology (ITI) and the Egyptian Society of Oral Implantology (ESOI)" },
       { icon: "pin", ar: "فرعين: سبورتينج والعجمي", en: "2 branches: Sporting & Agami" },
       { icon: "scanner", ar: "ماسح ضوئي وتخطيط رقمي", en: "Intraoral scanner & digital planning" },
       { icon: "doc", ar: "تقسيط من خلال valU وأمان وسهولة", en: "Instalments via valU, Aman & Souhoola" },

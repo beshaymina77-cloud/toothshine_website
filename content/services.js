@@ -105,8 +105,8 @@ module.exports = [
       en: "Replacing missing teeth with implants placed in the jawbone, after assessing the bone and general health and agreeing a clear plan.",
     },
     meta: {
-      ar: "زراعة الأسنان في الإسكندرية – سبورتينج والعجمي مع د. بشاي مينا، عضو ITI وESOI: زراعة بالدليل الجراحي، بدون فتح لثة، زراعة فورية وتحميل فوري في الحالات المناسبة.",
-      en: "Dental implants in Alexandria – Sporting and Agami with Dr. Beshay Mina, ITI and ESOI member: guided, flapless and immediate implants, and immediate loading in suitable cases.",
+      ar: "زراعة الأسنان في الإسكندرية – سبورتينج والعجمي مع د. بشاي مينا، عضو الفريق الدولي لزراعة الأسنان (ITI) وعضو الجمعية المصرية لزراعة الأسنان (ESOI): زراعة بالدليل الجراحي، بدون فتح لثة، زراعة فورية وتحميل فوري في الحالات المناسبة.",
+      en: "Dental implants in Alexandria – Sporting and Agami with Dr. Beshay Mina, member of the International Team for Implantology (ITI) and the Egyptian Society of Oral Implantology (ESOI): guided, flapless and immediate implants, and immediate loading in suitable cases.",
     },
     intro: {
       ar: [

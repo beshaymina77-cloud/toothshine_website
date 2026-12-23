@@ -930,7 +930,7 @@ function homePage(l) {
       <blockquote class="doc-vision doc-vision--sm"><p>${esc(t(H.drVision, l))}</p><p class="hd-sign" dir="ltr" aria-hidden="true">Dr. Beshay Mina</p></blockquote>
       ${doc.qualifications.length ? `<ul class="quals">${doc.qualifications.map((q) => `<li>${esc(t(q, l))}</li>`).join("")}</ul>` : ""}
       <p class="mini-label">${t(H.interestsLabel, l)}</p>
-      <ul class="chips">${doc.interests[l].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${interestChips(l, doc)}
       <p class="mini-label">${t(H.membershipsLabel, l)}</p>
       <ul class="members">${doc.memberships
         .map((m) => `<li><span class="m-abbr" dir="ltr">${m.abbr}</span><span>${esc(t(m, l))}</span></li>`)
@@ -1270,8 +1270,8 @@ function implantPage(l, s) {
   // Doctor introduction (after the hero, not replacing it)
   const D = IP.dr, E = IP.exp;
   const drIntro = `<section class="section ip-drsec" id="doctor"><div class="wrap ip-feat-in">
-    <figure class="ip-dr-photo reveal"><img src="/assets/img/dr-beshay-hero.webp" srcset="/assets/img/dr-beshay-hero-600.webp 600w, /assets/img/dr-beshay-hero.webp 900w" sizes="(max-width: 860px) 80vw, 420px" alt="${esc(t(D.alt, l))}" width="900" height="1165" loading="lazy" decoding="async"><figcaption><strong>${esc(t(doc.name, l))}</strong><span dir="ltr">ITI · ESOI</span></figcaption></figure>
-    <div class="ip-feat-copy reveal"><p class="kicker">${esc(t(D.kicker, l))}</p><h2>${esc(t(doc.name, l))}</h2><p>${esc(t(D.lead, l))}</p><p>${esc(t(site.home.drVision, l))}</p>
+    <figure class="ip-dr-photo reveal"><img src="/assets/img/dr-beshay-hero.webp" srcset="/assets/img/dr-beshay-hero-600.webp 600w, /assets/img/dr-beshay-hero.webp 900w" sizes="(max-width: 860px) 80vw, 420px" alt="${esc(t(D.alt, l))}" width="900" height="1165" loading="lazy" decoding="async"><figcaption><strong>${esc(t(doc.name, l))}</strong><span>${esc(t(doc.role, l))}</span></figcaption></figure>
+    <div class="ip-feat-copy reveal"><p class="kicker">${esc(t(D.kicker, l))}</p><h2>${esc(t(doc.name, l))}</h2><ul class="ip-members">${doc.memberships.map((m) => `<li>${icon("shield")}<span><strong>${esc(t(m, l))}</strong><em dir="ltr">${esc(m.abbr)}</em></span></li>`).join("")}</ul><p>${esc(t(D.lead, l))}</p><p>${esc(t(site.home.drVision, l))}</p>
       <div class="ip-hero-cta">${ipBookBtn(l, t(H.cta, l))}</div></div>
   </div></section>`;
   // 2. Experience & memberships
@@ -1554,7 +1554,7 @@ function doctorPage(l) {
     <p class="mini-label">${t(site.home.membershipsLabel, l)}</p>
     <ul class="members">${DOC.memberships.map((m) => `<li><span class="m-abbr" dir="ltr">${m.abbr}</span><span>${esc(t(m, l))}</span></li>`).join("")}</ul>
     <p class="mini-label">${t(site.home.interestsLabel, l)}</p>
-    <ul class="chips">${DOC.interests[l].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    ${interestChips(l, DOC)}
     ${(biz.implantSystems || []).length ? `<p class="mini-label">${esc(t(D.systemsTitle, l))}</p><ul class="chips" dir="ltr">${biz.implantSystems.map((x) => `<li>${esc(x.name)}</li>`).join("")}</ul>` : ""}
     <div class="doc-cta">${btnSheet(l, t(site.ui.chooseBranch, l), null, "btn-primary")}<a class="btn btn-line" href="${P.service(l, "dental-implants")}">${esc(t(site.ui.nav.implants, l))}${icon("arrow", "flip")}</a></div>
   </div>
@@ -1674,10 +1674,15 @@ function artInstal(l, a) {
   if (/valU(, Aman| وأمان)/.test(JSON.stringify(a.body[l] || ""))) return "";
   return `<aside class="art-inst"><p><strong>${l === "ar" ? "تقسيط مريح" : "Instalments"}</strong><span>${esc(INST[l])}</span></p></aside>`;
 }
+// Doctor interests as links to their service pages (doctor, Dec 23 2026)
+const INTEREST_SVC = { "تجميل الأسنان": "cosmetic-restorative-dentistry", "Cosmetic dentistry": "cosmetic-restorative-dentistry", "التركيبات الثابتة": "cosmetic-restorative-dentistry", "Fixed prosthodontics": "cosmetic-restorative-dentistry", "زراعة الأسنان": "dental-implants", "Implant dentistry": "dental-implants" };
+function interestChips(l, d) {
+  return `<ul class="chips chips--links">${d.interests[l].map((x) => INTEREST_SVC[x] ? `<li><a href="${P.service(l, INTEREST_SVC[x])}">${esc(x)}${icon("arrow", "flip")}</a></li>` : `<li>${esc(x)}</li>`).join("")}</ul>`;
+}
 function authorBox(l, a) {
   const bio = XP.doctor.bio[0], mem = DOC.memberships;
   const lbl = byDoctor(a) ? (l === "ar" ? "كتابة" : "Written by") : (l === "ar" ? "مراجعة طبية" : "Medically reviewed by");
-  return `<aside class="art-abox"><img src="/${esc(DOC.photo)}" alt="${esc(t(DOC.name, l))}" width="88" height="88" loading="lazy" decoding="async"><div><p class="aa-lbl">${lbl}</p><p class="aa-name" dir="ltr">Dr. Beshay Mina</p><p class="aa-role">${esc(t(DOC.role, l))}</p><p>${esc(t(bio, l))}</p><ul class="aa-mem">${mem.map((m) => `<li>${esc(m.abbr)}</li>`).join("")}</ul><a href="${P.doctor(l)}">${l === "ar" ? "اعرف أكتر عن د. بشاي مينا" : "More about Dr. Beshay Mina"}${icon("arrow", "flip")}</a></div></aside>`;
+  return `<aside class="art-abox"><img src="/${esc(DOC.photo)}" alt="${esc(t(DOC.name, l))}" width="88" height="88" loading="lazy" decoding="async"><div><p class="aa-lbl">${lbl}</p><p class="aa-name" dir="ltr">Dr. Beshay Mina</p><p class="aa-role">${esc(t(DOC.role, l))}</p><p>${esc(t(bio, l))}</p><ul class="aa-mem">${mem.map((m) => `<li>${esc(t(m, l))} (${esc(m.abbr)})</li>`).join("")}</ul><a href="${P.doctor(l)}">${l === "ar" ? "اعرف أكتر عن د. بشاي مينا" : "More about Dr. Beshay Mina"}${icon("arrow", "flip")}</a></div></aside>`;
 }
 
 /* article figure: { src | srcs: [..], labels: [..], alt, cap, tag: "case" | "ill" } */
