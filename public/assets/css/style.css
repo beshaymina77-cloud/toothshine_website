@@ -1731,3 +1731,7 @@ body { overflow-x: clip; } /* hidden turned body into a scroll box and broke the
 .fold-sec.is-folded > .wrap::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--fold-bg, #fff)); pointer-events: none; }
 .fold-btn { display: flex; margin: 14px auto 0; }
 @media (max-width: 760px) { .fold-sec { --fold-h: 620px; } }
+/* small phones: keep the menu button on screen (brand shrinks, header gaps tighten) */
+@media (max-width: 1020px) { .header-in { gap: 10px; } .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; } .header-actions { margin-inline-start: auto; } }
+@media (max-width: 400px) { .wm-sub { display: none; } .wm { gap: 6px; } .wm-mark { width: 36px; height: 36px; } .wm-mark img { width: 34px; } .header-actions { gap: 6px; } .lang, .menu-btn { width: 42px; height: 42px; } .lang { padding: 0; justify-content: center; } }
+@media (max-width: 330px) { .header-book { display: none !important; } }
